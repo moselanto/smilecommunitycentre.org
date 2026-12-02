@@ -65,7 +65,7 @@ Full detail is in `CHANGELOG.md` (2.49.0 to 2.54.0).
 4. **Paystack:** confirm live keys/approval for KES and USD card giving (`docs/paystack-donations.md`).
 
 ### Technical / SEO (can be done by the next agent)
-5. **2 Dec 2026 – Core Web Vitals validation.** A scheduled Town task fires 2 Dec 06:55 UTC: open Search Console > Core Web Vitals (mobile), and if field LCP is now under 4 s click "Validate fix" on the 33 URLs flagged "LCP longer than 4 s" (report dated 8 Nov predates releases 2.50-2.54; lab mobile LCP is now 2.7-3.0 s). Also check the Bing sitemap status. Log the result in `docs/SEO.md` and the AGENTS.md work log.
+5. **Mobile LCP under 2.5 s (Core Web Vitals).** Checked 2 Dec 2026: mobile 0 poor / 30 need improvement / 0 good, group LCP 3.4 s (was 4.2 s). The 4 s issue cleared by itself, so no validation was needed. The remaining 'LCP longer than 2.5s (mobile)' issue (30 URLs) should get "Validate fix" only once field LCP is under 2.5 s. Speed work should target mobile LCP: the hero/slider image size and priority, and the host's time to first byte. Desktop has too little field data. Bing sitemap: Success, 52 URLs, last crawl 29 Nov. See docs/performance.md.
 6. **Search Console 404 group:** click "Validate fix" (the URLs now 301).
 7. **Untested GA4 events:** `donation_start` / `donation_complete` (need a real or test-mode Paystack payment) and `partner_enquiry` / `enquiry_submit` (same code path as verified forms; confirm when a real enquiry arrives). Check GA4 > Reports > Engagement > Events after a few days for key-event counts.
 8. **Accessibility:** one mobile PageSpeed run showed Accessibility 96 from a contrast warning that did not repeat. Re-check the Home closing band if it appears again.

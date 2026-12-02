@@ -32,7 +32,7 @@ The full prioritised list is in `docs/HANDOVER.md` section 4. In short:
 
 1. **Google Business Profile:** the current owner must add peterwafulah@gmail.com as a manager. Owner action.
 2. **Content questions:** the 15 questions in `docs/content-drafts.md` and the launch confirmations in `docs/known-limitations.md` are unanswered. Nothing in the drafts goes live without approval.
-3. **Core Web Vitals:** on 2 Dec 2026, run Core Web Vitals "Validate fix" in Search Console (33 mobile URLs, LCP over 4 s) and check the Bing sitemap. A scheduled Town task is set for this.
+3. **Core Web Vitals:** the 4 s mobile LCP issue cleared on 2 Dec 2026 (field LCP 3.4 s). Next goal: get mobile field LCP under 2.5 s (30 URLs need improvement), then validate.
 4. **Search Console:** click "Validate fix" on the 404 group.
 5. **Untested GA4 events:** donation_start, donation_complete, partner_enquiry and enquiry_submit have not been seen in GA4 yet.
 6. **Paystack:** confirm the live keys for KES and USD card giving.
@@ -41,6 +41,12 @@ The full prioritised list is in `docs/HANDOVER.md` section 4. In short:
 
 ## Work log
 
+- **2 Dec 2026, 10:00 EAT (Ray / Town):** Scheduled Core Web Vitals and Bing check; no code change.
+  - **Search Console mobile** (report of 29 Nov): 0 poor (was 33), 30 need improvement, 0 good; group LCP 3.4 s (was 4.2 s).
+  - The 'LCP longer than 4s' issue now lists 0 URLs, so there was nothing to validate. The 2.5 s issue was left alone.
+  - **Desktop:** not enough field data.
+  - **Bing:** sitemap_index.xml Success, 52 URLs, last crawl 29 Nov.
+  - Logged in docs/performance.md, docs/SEO.md and docs/HANDOVER.md.
 - **12 Nov 2026, 02:45 EAT (Ray / Town):** Docs only. Added `docs/HANDOVER.md` (state, release steps, work done on 10-12 Nov, prioritised pending list, gotchas). Refreshed AGENTS.md (current state, open items), the README badges and `docs/known-limitations.md` (Paystack note).
 - **12 Nov 2026, 01:15 EAT (Ray / Town):** 2.54.0 is live.
   - **GA4 key events:** 8 events are sent by the theme's gtag and all are marked as key events in GA4. Four were verified in DebugView and Realtime; GTM still has 0 tags.

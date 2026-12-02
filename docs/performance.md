@@ -314,3 +314,17 @@ Cause of the remaining intermittent desktop care-strip shift (0.007 and 0.021, o
 
 - **Desktop:** CLS 0 in all three runs, with no culprits or root causes listed.
 - **Mobile:** the only shift is the slider pause button (0.001). Nunito is listed once as a possible cause, but it already has a metric-matched fallback.
+
+
+## Core Web Vitals field data (Search Console), check of 2 Dec 2026
+
+Domain property smilecommunitycentre.org, Search Console report last updated 29 Nov 2026 (checked 2 Dec 2026, 09:55 EAT, by Ray / Town).
+
+| Device | Poor | Needs improvement | Good | Group LCP |
+|---|---:|---:|---:|---|
+| Mobile | **0** (was 33 on 8 Nov) | 30 | 0 | **3.4 s** (was 4.2 s), group of 30 URLs led by https://smilecommunitycentre.org/ |
+| Desktop | n/a | n/a | n/a | "Not enough usage data in the last 90 days for this device type" |
+
+- **"LCP issue: longer than 4s (mobile)" has cleared by itself.** It now shows 0 affected URLs and no "Validate fix" button, so no validation was started; none is needed. The releases from 2.50 to 2.54 moved field LCP from 4.2 s to 3.4 s.
+- **Remaining issue: "LCP longer than 2.5s (mobile)", 30 URLs.** It was left untouched. Do not click Validate fix until field LCP is under 2.5 s. Lab mobile LCP on Home is 2.7-3.0 s (12 Nov), so the next speed work should target mobile LCP, mainly the hero/slider image and the time to first byte on the host.
+- **Bing Webmaster Tools:** `sitemap_index.xml` status Success, 52 URLs discovered, last crawl 29 Nov 2026.

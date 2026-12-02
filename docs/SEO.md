@@ -141,7 +141,7 @@ See `docs/qa-checklist.md`. Do not deploy until management facts, safeguarding, 
 
 ### Open
 1. **Google Business Profile:** Peter's account manages no businesses. The existing profile (managed by sc...@gmail.com) must add peterwafulah@gmail.com as a manager, or the owner must confirm that no profile exists so one can be created. **Owner action.**
-2. **Mobile Core Web Vitals:** Search Console shows 33 poor URLs ("LCP longer than 4s", group LCP 4.2 s, report dated 8 Nov). The field data predates releases 2.50-2.53, whose lab mobile LCP is 2.0-3.3 s. Validation is scheduled for 2 Dec 2026, once 28 days of new field data exist.
+2. **Mobile Core Web Vitals (updated 2 Dec 2026):** the 'LCP longer than 4s' issue cleared by itself, going from 33 poor URLs to 0 (field LCP 4.2 s to 3.4 s, report of 29 Nov). 30 URLs remain 'needs improvement' (LCP over 2.5 s). Validate that issue only once field LCP is under 2.5 s. Bing: sitemap Success, 52 URLs, crawled 29 Nov. Details in docs/performance.md.
 3. ~~GA4 key events~~ done in 2.54.0 (see below).
 4. **Content and AEO:** the 15 confirmation questions in `docs/content-drafts.md` are still unanswered. They block the FAQ and impact copy (child count with an "as at" date, volunteer status, partnership details).
 5. **External authority:** directory and partner listings with consistent name, address and phone (NAP), once the Google Business Profile details are confirmed.
