@@ -28,6 +28,8 @@
 
 ## Open items
 
+**Strategy:** the next stage follows `docs/GLOBAL-VISIBILITY-STRATEGY.md` (adopted 10 Dec 2026): positioning, keyword map, international donor trust centre, schema extensions, AI visibility, analytics dashboard, Business Profile recovery, external authority, 6-phase roadmap and KPIs. Facts and Business Profile access come before any new content.
+
 The full prioritised list is in `docs/HANDOVER.md` section 4. In short:
 
 1. **Google Business Profile:** the current owner must add peterwafulah@gmail.com as a manager. Owner action.
@@ -41,6 +43,7 @@ The full prioritised list is in `docs/HANDOVER.md` section 4. In short:
 
 ## Work log
 
+- **10 Dec 2026, 20:35 EAT (Nestor / Town):** Docs only, no code change. Added `docs/GLOBAL-VISIBILITY-STRATEGY.md` from Moses's strategy document (SMILE.docx): objective and honesty rule, baseline, positioning and four audiences, 12-priority keyword map plus international terms, international donor trust centre (5 sections and what each depends on), schema extension plan with status, AI platform targets, GA4 reporting dashboard, Search Console review list, Business Profile recovery steps, external authority programme (TU-K June 2025 coverage), page upgrade priorities, founding-timeline conflict, 6-phase roadmap, KPIs and the facts gate. Linked it from `docs/SEO.md`, `docs/HANDOVER.md` section 4 and the open items above.
 - **2 Dec 2026, 10:00 EAT (Ray / Town):** Scheduled Core Web Vitals and Bing check; no code change.
   - **Search Console mobile** (report of 29 Nov): 0 poor (was 33), 30 need improvement, 0 good; group LCP 3.4 s (was 4.2 s).
   - The 'LCP longer than 4s' issue now lists 0 URLs, so there was nothing to validate. The 2.5 s issue was left alone.

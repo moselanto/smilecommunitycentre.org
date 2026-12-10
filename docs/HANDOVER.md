@@ -58,6 +58,8 @@ Full detail is in `CHANGELOG.md` (2.49.0 to 2.54.0).
 
 ## 4. Pending, in priority order
 
+**Strategy for the next stage (added 10 Dec 2026):** `docs/GLOBAL-VISIBILITY-STRATEGY.md` sets the Smile Global Visibility Programme (6 phases). Work order: Business Profile access and the management-approved facts below first, then Phase 1 (technical and account audit), then the content and trust-centre work in Phase 2. The items below remain the concrete to-do list.
+
 ### Needs the owner or centre (blocked on people, not code)
 1. **Google Business Profile.** peterwafulah@gmail.com manages no businesses. The current profile owner (a sc...@gmail.com account) must add Peter as manager, or the centre must confirm no profile exists so one can be created. Then align name/address/phone with the site and add the website URL.
 2. **15 content questions** in `docs/content-drafts.md` Part 3 (founding year 2009 vs 2016, registration wording, Sunday hours, official Instagram, sponsorship, food list, feeding figure, child count with "as at" date, card giving/bank details, receipts, international platforms, safeguarding sentence, Resources location, reviewer, approval of Q&A blocks and Articles 1-3). Nothing in that file may be published until approved (no new site wording without approval).

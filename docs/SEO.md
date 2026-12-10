@@ -1,5 +1,7 @@
 # Smile Community Centre: SEO, AEO, GEO and structured data
 
+> **Next stage (10 Dec 2026):** the Global SEO, AEO, GEO and AI visibility strategy is in `docs/GLOBAL-VISIBILITY-STRATEGY.md` (positioning, 12-priority keyword map, international donor trust centre, schema extensions, AI platforms, GA4 dashboard, Business Profile recovery, external authority, 6-phase roadmap and KPIs). The rules in this file still apply.
+
 ## Verified organisation facts
 
 | Field | Verified value |
