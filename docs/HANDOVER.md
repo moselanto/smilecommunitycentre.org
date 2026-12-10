@@ -1,5 +1,7 @@
 # HANDOVER: Smile Community Centre website (state at 12 Nov 2026, 02:45 EAT)
 
+**Task list: `docs/NEXT-STEPS.md`** (updated 10 Dec 2026). Pick work from there and tick it off.
+
 Read this first, then `AGENTS.md` (rules + work log), `ARCHITECTURE-ESSENTIALS.md`, `docs/workflow.md`, `docs/redirects.md`, `docs/SEO.md` and `docs/performance.md`.
 
 ## 1. Where things stand

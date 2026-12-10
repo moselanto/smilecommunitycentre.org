@@ -108,10 +108,12 @@ Extend the existing theme graph (`inc/seo.php`) carefully. Do not add competing 
 | ContactPage | Address and contact information | Live |
 | BreadcrumbList | Site hierarchy | Live |
 | Article / BlogPosting | Stories and resources | Live (BlogPosting) |
-| Person | Founder, where properly documented | To add after approval |
-| ImageObject | Important original images (with photo consent) | To add |
-| DonateAction | Donation pathways, where appropriate | To consider |
+| Person | Founder, where properly documented | Live (`#founder`, name only; add more only after approval) |
+| ImageObject | Important original images (with photo consent) | Live for logo and page primary image; more only with photo consent |
+| DonateAction | Donation pathways, where appropriate | Live (Organization `potentialAction` to /donate/) |
 | Event | Genuine, dated public events only | Only when real events exist |
+
+Note: `inc/seo.php` currently sends `foundingDate: 2009` and "since 2009" in the description. Keep it until the founding timeline is confirmed (section 9), then update every place at once (`docs/NEXT-STEPS.md` task C2).
 
 Rules (unchanged from `docs/SEO.md`): keep `Organization` unless a more specific type is legally justified; never present CBO registration as NGO registration; accurate identity, address, contact and logo; every page connects to the same `https://smilecommunitycentre.org/#organization` ID.
 
