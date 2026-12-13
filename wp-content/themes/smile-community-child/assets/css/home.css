@@ -1952,3 +1952,38 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
 /* 2.56.2 (E): the older [smile_intro_media] badge no longer shows the unconfirmed founding year; the
    place name ("Soweto, Kayole", about 6.5em) is set smaller than the old 2.4rem year so it fits the 170px badge. */
 .smile-intro__badge--place .smile-intro__year { display: block; font-size: 1.2rem; line-height: 1.15; margin-bottom: .2rem; }
+
+/* 2.56.3: live check of 2.56.2 at 320px (phones only, <=767px; tablet and desktop unchanged).
+   (1) Care heading 43e0ae3 ("More than shelter. <em>A chance to move forward.</em>"): line 2 was clipped
+   ("A chance to move fo...") because the 2.56.2 size relied on cqi and the em was a nowrap box. The em may now
+   wrap (no clipping) and stays a block on its own line with fit-content width, so the swash stays under the
+   words. The size no longer uses container-query units: it is computed from the viewport and the section's
+   real phone side padding, 2 x 3vw (boxed container, clamp(.25rem, 3vw, 1.25rem)) + 2 x 15px (Elementor
+   "extended" column gap on the widget wrap), i.e. content width = 94vw - 30px up to 667px (and wider
+   above, where the container padding stops at 1.25rem).
+   Nunito 800 (nunito-latin.woff2): "A chance to move forward." 12.76em + em margin .12em + padding .04em
+   = 12.92em; divisor 13.2 leaves about 2% spare. Size and line 2 width (content width):
+   320px 20.5px -> 265px (271px); 360px 23.4px -> 302px (308px); 390px 25.5px -> 329px (337px);
+   414px 27.2px -> 351px (359px); capped at 2.2rem from about 526px. Below about 313px the 1.25rem floor
+   applies and line 2 may wrap to a third line (allowed). */
+@media (max-width: 767px) {
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) { container-type: normal; }
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 30px) / 13.2), 2.2rem) !important; overflow: visible !important; }
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { display: block !important; width: -moz-fit-content; width: fit-content; max-width: 100%; white-space: normal !important; overflow: visible !important; }
+	/* (2) Floating WhatsApp button (icon-only 56px, 14px from the right = 70px) over the care text: the
+	   eyebrow, the two text widgets (lead + body paragraphs 347e2be, tick list c8d09b8) keep the
+	   72px --smile-wa-safe column free, as Supporter voices did in 2.56.2. The buttons already have it.
+	   The heading is left at full width so its second line stays on one line from 360px (see (1)). */
+	.smile-intro2 .smile-intro2__text .elementor-widget-heading.smile-eyebrow,
+	.smile-intro2 .smile-intro2__text .elementor-widget-text-editor:not(.smile-intro2__badge) { box-sizing: border-box; padding-right: var(--smile-wa-safe, 72px) !important; }
+	/* (3) Supporter voices heading 348e58f used the same cqi pattern (9.8cqi) with text-wrap: nowrap, so
+	   it would clip the same way if cqi resolved wrongly. Same viewport-based size instead: content width
+	   = 94vw - 15px (left widget-wrap padding) - 72px (--smile-wa-safe) = 94vw - 87px; longest line
+	   "Experiences shared" 9.16em (line 2 "by our supporters" 8.45em + .16em em spacing = 8.61em);
+	   divisor 9.5 leaves about 3.6% spare: 320px 22.5px -> 206px (214px); 360px 26.5px -> 242px (251px);
+	   390px 29.4px -> 270px (280px); 414px 31.8px -> 291px (302px); capped at 2.2rem from about 448px.
+	   Lines may wrap rather than clip on very narrow screens. */
+	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) { container-type: normal; }
+	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 87px) / 9.5), 2.2rem) !important; text-wrap: wrap; overflow: visible !important; }
+	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { white-space: normal !important; max-width: 100%; }
+}
