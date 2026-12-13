@@ -28,6 +28,8 @@
 
 ## Open items
 
+**FAQ Knowledge Centre (13 Dec 2026):** 2.55.0 / Core 1.7.0 is built but not deployed; see `docs/FAQ-KNOWLEDGE-CENTRE.md` (deploy steps, gated facts) before touching FAQ or landing-page wording.
+
 **Strategy:** the next stage follows `docs/GLOBAL-VISIBILITY-STRATEGY.md` (adopted 10 Dec 2026): positioning, keyword map, international donor trust centre, schema extensions, AI visibility, analytics dashboard, Business Profile recovery, external authority, 6-phase roadmap and KPIs. Facts and Business Profile access come before any new content.
 
 The full prioritised list is in `docs/HANDOVER.md` section 4. In short:
@@ -42,6 +44,8 @@ The full prioritised list is in `docs/HANDOVER.md` section 4. In short:
 8. **Retired posts:** Agnes decided on 20 Oct to keep the 9 retired posts as redirects. No action needed.
 
 ## Work log
+
+- **13 Dec 2026, 22:10 EAT (Nestor / Town):** Built 2.55.0 / Core 1.7.0 in the repo (NOT deployed; deploy only after a cPanel backup): FAQ Knowledge Centre (60 + 15 FAQs from `demo/knowledge-centre.json`), 7 landing pages, Home H1 intro, FAQPage schema on /faq-page/ only, titles/metas for low-CTR pages, llms.txt guides, 11 redirects, Tools > Smile facts for gated facts. Everything recorded in `docs/FAQ-KNOWLEDGE-CENTRE.md`; off-site work in `docs/NEXT-STEPS.md` section E. PHP lint not run (no php in sandbox).
 
 - **10 Dec 2026, 20:50 EAT (Nestor / Town):** Docs only. Added `docs/NEXT-STEPS.md`: the full task list for the next agent, built from the strategy, HANDOVER, content-drafts Part 3, known-limitations and performance. Sections: A (7 items blocked on people, with who and what they unblock), B (11 tasks an agent can do now, each with files, steps and a done-when), C (7 publish-phase tasks after approval), D (monthly, per-release and quarterly routine). Corrected the schema status table in the strategy (Person founder, DonateAction and logo ImageObject are already live) and flagged that `inc/seo.php` sends foundingDate 2009 while the timeline is unconfirmed. AGENTS.md and HANDOVER.md now point to NEXT-STEPS.md first.
 - **10 Dec 2026, 20:35 EAT (Nestor / Town):** Docs only, no code change. Added `docs/GLOBAL-VISIBILITY-STRATEGY.md` from Moses's strategy document (SMILE.docx): objective and honesty rule, baseline, positioning and four audiences, 12-priority keyword map plus international terms, international donor trust centre (5 sections and what each depends on), schema extension plan with status, AI platform targets, GA4 reporting dashboard, Search Console review list, Business Profile recovery steps, external authority programme (TU-K June 2025 coverage), page upgrade priorities, founding-timeline conflict, 6-phase roadmap, KPIs and the facts gate. Linked it from `docs/SEO.md`, `docs/HANDOVER.md` section 4 and the open items above.

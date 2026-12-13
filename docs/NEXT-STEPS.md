@@ -118,6 +118,25 @@ Already live in `inc/seo.php`: Organization (with founder Person `#founder`, Don
 
 ---
 
+## E. FAQ Knowledge Centre: deploy, confirm facts, and the off-site work to reach top positions (added 13 Dec 2026)
+
+On-site work is built (2.55.0 / Core 1.7.0, `docs/FAQ-KNOWLEDGE-CENTRE.md`). Ranking first for "children's home Nairobi/Kenya" and being recommended by Maps and AI assistants now depends mostly on the items below. Nobody can guarantee position 1; these are the signals that drive it.
+
+- [ ] **E1. Deploy 2.55.0 / Core 1.7.0** after a full cPanel backup (`docs/FAQ-KNOWLEDGE-CENTRE.md` section 8). Do not click "Apply latest design". Then request indexing for Home, /faq-page/ and the 7 new URLs.
+- [ ] **E2. Confirm the gated facts** in Tools > Smile facts (section 7 of the FAQ doc): Children Act 2022 s.71 admission wording (safeguarding lead), CCI registration and exact designation (never "government rescue centre"), "more than 300" feeding figure, monthly card giving (Paystack live keys), individual sponsorship, TU-K article URL. Also answer founding 2009 vs 2016 wording, Sunday office hours, M-Pesa account name, Mzesa address wording for listings (same as A2/A3).
+- [ ] **E3. Google Business Profile (biggest lever for "near me" and Maps; 3,360 "near me" impressions at ~1% CTR).** The sc...@gmail.com manager adds peterwafulah@gmail.com (Owner or Manager); do not create a second profile. Then: address from "Mzesa, Nairobi" to the full site wording (Mzesa, Soweto-Kayole, near Donholm Phase 8, Nairobi) with the map pin checked; primary category "Children's home" (secondary: Orphanage, Non-profit organisation, Charity); hours exactly as confirmed in E2; website https://smilecommunitycentre.org/ with UTM `?utm_source=google&utm_medium=organic&utm_campaign=gbp`; description from the Home intro; services = the 5 programmes; photos only with consent (no identifiable children: buildings, meals, activities from behind, staff who agree).
+- [ ] **E4. Reviews (4.7 from 113):** reply to every review, oldest unanswered first (thank by first name, no child details); ask visitors, volunteers, partners and donors for an honest review with the Business Profile review link after each visit. Never pay for, gate or script reviews. Update Centre details > Google reviews count afterwards.
+- [ ] **E5. Bing Places and Apple Business Connect:** import/claim the listing with identical name, address, phone (0721 318 869), website, hours and category. Bing Places feeds Copilot and ChatGPT search; Apple feeds Siri and Apple Maps.
+- [ ] **E6. Consistent NAP everywhere:** Facebook page (20 of the 52 links), Idealist, Benevity, GlobalGiving-type and Kenyan charity directories, netzkraft.net, any church/university partner pages: same name "Smile Community Centre Children's Home", address, phone, email info@smilecommunitycentre.org and website. Remove or correct any listing still pointing to topnotchmall.co.ke (8 links).
+- [ ] **E7. Third-party mentions:** ask TU-K to link its 27 June 2025 article to https://smilecommunitycentre.org/ and add the URL in Tools > Smile facts; seek editorial mentions from partners (Rotary, Thrive Kenya, Lift the Children, universities, churches, local media). Editorial over paid; outreach by the centre or Pimofy.
+- [ ] **E8. Bing Webmaster Tools:** submit the new URLs, check IndexNow arrivals, record Bing/Copilot queries in `docs/search-baseline.md`.
+- [ ] **E9. Search Console:** retry Request indexing for /safeguarding/ (failed twice on 13 Dec with a Google-side error); check the 7 new URLs are indexed within 2-3 weeks; validate the 404 group.
+- [ ] **E10. Mobile LCP 3.4 s -> under 2.5 s** (task B4): smaller first-slide image for phones, leaner inline critical CSS, confirm WP Super Cache TTFB under 0.8 s, Cloudflare decision (A7). Then "Validate fix" on the 2.5 s issue.
+- [ ] **E11. Monthly measurement** per `docs/FAQ-KNOWLEDGE-CENTRE.md` section 9 (Search Console queries/pages, GA4 landing pages and AI referrals, 10 AI-assistant prompts logged in `docs/ai-visibility-log.md`).
+- [ ] **E12. Story links:** add a sentence linking to the matching new page in the posts what-you-need-to-know-about-childrens-homes-in-nairobi, orphanages-in-nairobi and how-to-sponsor-a-child-in-kenya...; paste `demo/post-seo.json` titles into Rank Math where those posts have hand-typed values.
+
 ## Progress log for this file
+
+- 13 Dec 2026: section E added with the FAQ Knowledge Centre release (2.55.0 / Core 1.7.0, built, not deployed). B5 (keyword map vs titles) and B7 (schema review for FAQ) addressed for the pages the repo controls; C1 partly superseded (FAQ answers live in `demo/knowledge-centre.json`, unconfirmed facts gated).
 
 - 10 Dec 2026: file created from `docs/GLOBAL-VISIBILITY-STRATEGY.md`, `docs/HANDOVER.md` section 4, `docs/content-drafts.md` Part 3, `docs/known-limitations.md` and `docs/performance.md`. Nothing in B started yet.

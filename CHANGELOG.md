@@ -2,6 +2,21 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.55.0 / Core 1.7.0 - 13 Dec 2026 (not yet deployed)
+
+FAQ Knowledge Centre from Moses's strategy ("smile 2.docx", `docs/strategy/FAQ-STRATEGY-SOURCE.md`). Full record: `docs/FAQ-KNOWLEDGE-CENTRE.md`.
+- **Single source of truth** `demo/knowledge-centre.json`: 60 FAQs (sections A-G), 15 conversational questions (section H), 7 landing pages, gated facts. Rendered by `inc/knowledge-centre.php`.
+- **/faq-page/** rebuilt with `[smile_faq_centre]`: contents list, 8 accessible `<details>` accordion sections, answer-first (25-62 words), each linked to its page, "Last reviewed" date. New title/description.
+- **7 new pages** (`demo/pages.json`, `[smile_landing]`): /childrens-home-in-nairobi/, /child-protection-in-kenya/, /donate-to-childrens-home-kenya/, /sponsor-childrens-education-kenya/, /volunteer-at-childrens-home-nairobi/, /feeding-programme-for-children-nairobi/, /child-health-and-wellbeing-kenya/, each with breadcrumb, one H1, SEO title/description, answer box, related FAQs and guides.
+- **Home H1** from strategy section 8 via `[smile_home_intro]` (inserted after the slider); the slider's first title becomes H2 when the intro is present (`inc/slider.php`).
+- **Schema:** FAQPage only on /faq-page/ (`["WebPage","FAQPage"]`, 75 Questions with stable `#faq-<id>` @ids matching the visible anchors); landing WebPages get `mentions` of those @ids, `lastReviewed`, `keywords`. Still one graph, Organization unchanged.
+- **Titles/metas:** About Us, Education Programme, Sports, Feeding Programme, Health and Wellbeing, Donate, FAQ (old values in `demo/seo-history.json` so the sync replaces them); 5 stories via `demo/post-seo.json` (only when no hand-typed Rank Math value).
+- **Gated facts** (Tools > Smile facts): section 71 admission wording, "more than 300" feeding figure, monthly card giving, individual sponsorship, CCI registration, TU-K article link. Hidden in pages and schema until confirmed.
+- **llms.txt:** "Guides and answers" section and a child-protection statement.
+- **One-off setup** (option `smile_kc_setup`): creates the pages, upgrades FAQ and Home (backups in `_smile_kc_previous_elementor`). No "Apply latest design" needed.
+- **Core 1.7.0:** 11 redirects for mistyped Search Console addresses and short URLs (`/faq/`, `/child-protection/`...).
+- CSS: `.smile-kc-*`, `.smile-home-intro*` in `main.css`; Home intro classes added to `scripts/front-used-tokens.txt`. Quality gate passed (PHP lint not run: no php binary in the build sandbox; run `php -l` on staging/CI).
+
 ## 2.54.0 - 12 Nov 2026
 
 - **GA4 key events** (`assets/js/main.js`, `inc/analytics.php`): sent with the theme's own gtag (GA4 `G-DJQ2PBW3YN`). Tag Manager stays empty, so nothing is counted twice. No names, emails, phone numbers or message text are sent.

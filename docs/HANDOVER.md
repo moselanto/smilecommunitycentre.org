@@ -1,6 +1,6 @@
 # HANDOVER: Smile Community Centre website (state at 12 Nov 2026, 02:45 EAT)
 
-**Task list: `docs/NEXT-STEPS.md`** (updated 10 Dec 2026). Pick work from there and tick it off.
+**Task list: `docs/NEXT-STEPS.md`** (updated 13 Dec 2026). **Pending release:** theme 2.55.0 / Core 1.7.0 (FAQ Knowledge Centre) is in `main` and the Town library but not deployed; follow `docs/FAQ-KNOWLEDGE-CENTRE.md` section 8 after a backup. Pick work from there and tick it off.
 
 Read this first, then `AGENTS.md` (rules + work log), `ARCHITECTURE-ESSENTIALS.md`, `docs/workflow.md`, `docs/redirects.md`, `docs/SEO.md` and `docs/performance.md`.
 

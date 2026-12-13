@@ -47,3 +47,7 @@ New URLs: `/our-programmes/`, `/child-care-and-shelter/`, `/health-and-wellbeing
 - When the new site goes live on smilecommunitycentre.org, keep the old `wp-content/uploads/` files on the server: old pages and other websites link straight to image files there.
 - If SEOPress sitemaps are switched on in production, `/sitemaps.xml` will be served by SEOPress and the sitemap redirects simply stop firing (fine).
 - After launch, re-run the check: every old sitemap URL must end on a 200 page.
+
+## Added in Core 1.7.0 (13 Dec 2026)
+
+Mistyped Search Console addresses of live stories (/5-things-to-do-while-visiting-a-childrnes-home/, five how-to-sponsor-a-child-in-kenya variants, /what-to-know-about-childrens-homes-in-nairobi) and short addresses (/faq/, /faqs/, /child-protection/, /childrens-home-nairobi/). Full table: `docs/FAQ-KNOWLEDGE-CENTRE.md` section 6.
