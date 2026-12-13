@@ -978,7 +978,13 @@
 "section": "smile_customize_register"
 },
 {
-"text": "Serving Soweto and Kayole since",
+"text": "Soweto, Kayole",
+"domain": "smile-community",
+"file": "inc/home-sections.php",
+"section": "smile_intro_media"
+},
+{
+"text": "Caring for children in Nairobi",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_intro_media"

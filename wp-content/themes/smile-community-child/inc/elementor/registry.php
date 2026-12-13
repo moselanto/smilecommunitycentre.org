@@ -257,9 +257,14 @@ return array(
 		'atts' => array(),
 		'texts' => array(
 			array(
-				'k' => '0cf7d42e6629ea78',
+				'k' => '1767a71448e937c3',
 				'd' => 'smile-community',
-				't' => 'Serving Soweto and Kayole since',
+				't' => 'Soweto, Kayole',
+			),
+			array(
+				'k' => 'df4765b73a961d12',
+				'd' => 'smile-community',
+				't' => 'Caring for children in Nairobi',
 			),
 		),
 		'images' => array(

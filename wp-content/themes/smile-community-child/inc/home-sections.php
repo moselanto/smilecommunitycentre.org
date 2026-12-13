@@ -51,7 +51,7 @@ add_shortcode(
 		return '<div class="smile-intro smile-reveal">'
 			. '<div class="smile-intro__main">' . smile_img( 'founder-school', 'large', 'smile-intro__img' ) . '</div>'
 			. '<div class="smile-intro__small">' . smile_img( 'centre-new', 'medium_large', 'smile-intro__img' ) . '</div>'
-			. '<div class="smile-intro__badge"><span class="smile-intro__year">2009</span><span>' . esc_html__( 'Serving Soweto and Kayole since', 'smile-community' ) . '</span></div>'
+			. '<div class="smile-intro__badge smile-intro__badge--place"><span class="smile-intro__year">' . esc_html__( 'Soweto, Kayole', 'smile-community' ) . '</span><span>' . esc_html__( 'Caring for children in Nairobi', 'smile-community' ) . '</span></div>'
 			. '</div>';
 	}
 );

@@ -1913,3 +1913,42 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
 .smile-voices2 blockquote footer strong { display: block; font-size: 1.05rem; }
 .smile-voices2 .swiper-pagination, .smile-voices2 .elementor-swiper-button, .smile-voices2 .smile-dots { position: static !important; display: flex; justify-content: center; gap: .5rem; margin-top: 1.5rem; }
 @media (min-width: 1025px) { .smile-voices2 .smile-quote-card blockquote, .smile-voices2 blockquote { padding: 56px 64px !important; } }
+
+/* 2.56.2: owner check of 2.56.1 in the WordPress mobile preview (320px) and on desktop (~1440px).
+   Phones only (<=767px); desktop layout from 2.56.1 is unchanged.
+   Measured from nunito-latin.woff2 at weight 800 (no letter-spacing): "A chance to move forward." 12.76em,
+   "More than shelter." 8.73em, "Experiences shared" 9.16em, "by our supporters" 8.45em.
+   Figtree 700: "Learn About Smile" 8.45em, "Support a Child" 7.15em.
+   The floating WhatsApp button on phones is icon-only (label hidden at <=767px): 56px wide, 14px from
+   the right edge = 70px, so the shared safe space stays 72px (--smile-wa-safe). */
+@media (max-width: 767px) {
+	:root { --smile-wa-safe: 72px; }
+	/* (B) "A home, care and opportunity" (.smile-intro2): button labels on one line. */
+	.smile-intro2 .elementor-widget-button .elementor-button { white-space: nowrap !important; }
+	/* (C1) care heading 43e0ae3 on exactly 2 lines: line 2 (the em) is a shrink-to-fit nowrap table box
+	   (the swash stays under its words) and the size is capped so 12.76em fits the heading's own width.
+	   Fallback for browsers without container queries: (100vw - 3.5rem) / 13.4 (320px: 20.1px). */
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) { container-type: inline-size; width: 100%; }
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { max-width: none !important; width: 100%; font-size: min(2.2rem, calc((100vw - 3.5rem) / 13.4)) !important; font-size: min(clamp(1.75rem, 1.2rem + 3vw, 2.2rem), 7.4cqi) !important; line-height: 1.12 !important; }
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { display: table !important; white-space: nowrap !important; }
+	/* (D) Supporter voices (.smile-voices2): header and quote card keep the WhatsApp button's column
+	   free on the right, so the fixed button never covers the heading or the quote while scrolling. */
+	.smile-voices2 > .elementor-container > .elementor-column > .elementor-widget-wrap { box-sizing: border-box; padding-right: var(--smile-wa-safe, 72px) !important; }
+	/* (C2) voices heading 348e58f on exactly 2 lines ("Experiences shared" / "by our supporters"),
+	   swash centred under line 2. Width already excludes the WhatsApp safe space above.
+	   Fallback: (100vw - 3.5rem - 72px) / 10 (320px: 19.2px). */
+	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) { container-type: inline-size; }
+	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { font-size: min(2.2rem, calc((100vw - 3.5rem - 72px) / 10)) !important; font-size: min(clamp(1.75rem, 1.2rem + 3vw, 2.2rem), 9.8cqi) !important; line-height: 1.12 !important; text-wrap: nowrap; }
+	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { display: table !important; white-space: nowrap !important; margin-inline: auto !important; }
+}
+@media (max-width: 414px) {
+	/* (B) slightly smaller labels and padding so "Learn About Smile" (8.45em) fits beside the 72px safe space:
+	   15px text + 2 x 15px padding + 4px border = about 161px, inside the ~199px button at 320px. */
+	.smile-intro2 .elementor-widget-button .elementor-button { font-size: .9375rem !important; padding-inline: 1em !important; }
+}
+@media (max-width: 340px) {
+	.smile-intro2 .elementor-widget-button .elementor-button { font-size: .9rem !important; padding-inline: .85em !important; }
+}
+/* 2.56.2 (E): the older [smile_intro_media] badge no longer shows the unconfirmed founding year; the
+   place name ("Soweto, Kayole", about 6.5em) is set smaller than the old 2.4rem year so it fits the 170px badge. */
+.smile-intro__badge--place .smile-intro__year { display: block; font-size: 1.2rem; line-height: 1.15; margin-bottom: .2rem; }

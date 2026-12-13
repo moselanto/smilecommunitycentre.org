@@ -1875,3 +1875,9 @@ a.skip-link.screen-reader-text:not(.smile-skip-link):not(:focus) { position: abs
 .smile-home-intro p.smile-lead{font-size:clamp(1.15rem,1.1rem + .2vw,1.2rem) !important;line-height:1.65;margin-top:0;margin-bottom:1rem !important;color:var(--smile-ink,#24312D)}
 .smile-home-intro .smile-home-intro__body{font-size:1rem;line-height:1.7;margin-top:0;margin-bottom:0;color:var(--smile-muted,#5B6B64)}
 .smile-home-intro__links{margin-top:1.5rem}
+
+/* 2.56.2: Home SEO intro (owner check of 2.56.1 at ~1440px): the lead (1.15-1.2rem) and the muted
+   body paragraph (1rem) both had max-width 68ch, but ch follows each paragraph's own font size, so
+   the body measured narrower than the lead. Both now share one absolute measure (44rem = 704px),
+   centred, so their left and right edges line up; narrower screens keep 100% width. */
+.smile-home-intro p.smile-lead,.smile-home-intro .smile-home-intro__body{width:100%;max-width:min(44rem,100%) !important;margin-inline:auto;box-sizing:border-box}

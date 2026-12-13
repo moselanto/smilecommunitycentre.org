@@ -338,3 +338,164 @@ function smile_voices2_fix_2561() {
 	update_option( 'smile_voices2_fix_log', array( 'time' => time(), 'log' => $log ), false );
 }
 add_action( 'admin_init', 'smile_voices2_fix_2561', 46 );
+
+
+
+/* -------------------------------------------------------------------------
+ * 2.56.2: remove the unconfirmed founding year "since 2009" from two places
+ * the setup wizard wrote into the live database (the founding date is not
+ * confirmed; the Home intro already says "For many years" since 2.56.1):
+ *   1. About Us (page about-us) fallback content: "Since 2009, Smile has grown
+ *      ..." -> "For many years, Smile has grown ..." in post_content and, if it
+ *      is there, in any Elementor text of the page.
+ *   2. Our Impact (page our-impact) meta description in Rank Math
+ *      (rank_math_description) and the old SEOPress key (_seopress_titles_desc):
+ *      replaced ONLY when the stored value still equals the old theme text, so a
+ *      hand-typed description is never touched.
+ * One-off, versioned and idempotent like smile_voices2_fix_2561(): runs once
+ * per stamp for an administrator (option smile_since2009_fix = 2.56.2), backs
+ * up every value it changes in post meta _smile_since2009_previous (array of
+ * field => old value), logs to option smile_since2009_fix_log, and skips
+ * missing pages or values that were already changed. Filter smile_since2009_fix
+ * (return false) switches it off.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Old and new wording for the 2.56.2 founding-year fix.
+ *
+ * @return array
+ */
+function smile_since2009_2562_pairs() {
+	return array(
+		'about'  => array(
+			'Since 2009, Smile has grown from one woman’s commitment to her neighbours into a children’s home serving orphaned and vulnerable children in Soweto, Kayole.',
+			'For many years, Smile has grown from one woman’s commitment to her neighbours into a children’s home serving orphaned and vulnerable children in Soweto, Kayole.',
+		),
+		'impact' => array(
+			'How Smile Community Centre has grown since 2009 and what support makes possible for orphaned and vulnerable children in Soweto, Kayole, Nairobi.',
+			'How Smile Community Centre has grown over the years and what support makes possible for orphaned and vulnerable children in Soweto, Kayole, Nairobi.',
+		),
+	);
+}
+
+/**
+ * Replace a sentence in every string of an Elementor tree (by reference).
+ *
+ * @param mixed  $node Elementor data.
+ * @param string $old  Old text.
+ * @param string $new  New text.
+ * @return bool True when something changed.
+ */
+function smile_since2009_2562_tree( &$node, $old, $new ) {
+	$changed = false;
+	if ( is_string( $node ) ) {
+		if ( false !== strpos( $node, $old ) ) {
+			$node    = str_replace( $old, $new, $node );
+			$changed = true;
+		}
+		return $changed;
+	}
+	if ( is_array( $node ) ) {
+		foreach ( $node as &$child ) {
+			if ( smile_since2009_2562_tree( $child, $old, $new ) ) {
+				$changed = true;
+			}
+		}
+		unset( $child );
+	}
+	return $changed;
+}
+
+/**
+ * Keep a backup of a value before it is changed (first backup wins).
+ *
+ * @param int    $id    Post ID.
+ * @param string $field Field name.
+ * @param string $value Old value.
+ */
+function smile_since2009_2562_backup( $id, $field, $value ) {
+	$backup = get_post_meta( $id, '_smile_since2009_previous', true );
+	$backup = is_array( $backup ) ? $backup : array();
+	if ( ! array_key_exists( $field, $backup ) ) {
+		$backup[ $field ] = $value;
+		update_post_meta( $id, '_smile_since2009_previous', wp_slash( $backup ) );
+	}
+}
+
+/**
+ * Run once per stamp for an administrator.
+ */
+function smile_since2009_fix_2562() {
+	$stamp = '2.56.2';
+	if ( get_option( 'smile_since2009_fix' ) === $stamp || ! current_user_can( 'manage_options' ) || ! apply_filters( 'smile_since2009_fix', true ) ) {
+		return;
+	}
+	$pairs = smile_since2009_2562_pairs();
+	$log   = array();
+
+	// 1. About Us fallback content (and Elementor text, if the sentence was copied there).
+	$about = get_page_by_path( 'about-us' );
+	if ( ! $about ) {
+		$log['about'] = 'skipped: page about-us not found';
+	} else {
+		$done = array();
+		if ( false !== strpos( (string) $about->post_content, $pairs['about'][0] ) ) {
+			smile_since2009_2562_backup( $about->ID, 'post_content', (string) $about->post_content );
+			$res = wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $about->ID,
+						'post_content' => str_replace( $pairs['about'][0], $pairs['about'][1], (string) $about->post_content ),
+					)
+				),
+				true
+			);
+			$done[] = is_wp_error( $res ) ? 'post_content failed: ' . $res->get_error_message() : 'post_content updated';
+		}
+		$raw  = (string) get_post_meta( $about->ID, '_elementor_data', true );
+		$tree = $raw ? json_decode( $raw, true ) : null;
+		if ( is_array( $tree ) && smile_since2009_2562_tree( $tree, $pairs['about'][0], $pairs['about'][1] ) ) {
+			$new = wp_json_encode( $tree );
+			if ( $new && null !== json_decode( $new ) ) {
+				smile_since2009_2562_backup( $about->ID, '_elementor_data', $raw );
+				update_post_meta( $about->ID, '_elementor_data', wp_slash( $new ) );
+				delete_post_meta( $about->ID, '_elementor_css' );
+				$done[] = '_elementor_data updated';
+			} else {
+				$done[] = '_elementor_data skipped: could not encode the new data';
+			}
+		}
+		$log['about'] = $done ? implode( '; ', $done ) : 'unchanged: old sentence not present';
+	}
+
+	// 2. Our Impact meta description, only where it still equals the old theme text.
+	$impact = get_page_by_path( 'our-impact' );
+	if ( ! $impact ) {
+		$log['impact'] = 'skipped: page our-impact not found';
+	} else {
+		$done = array();
+		foreach ( array( 'rank_math_description', '_seopress_titles_desc' ) as $key ) {
+			$current = (string) get_post_meta( $impact->ID, $key, true );
+			if ( $current === $pairs['impact'][0] ) {
+				smile_since2009_2562_backup( $impact->ID, $key, $current );
+				update_post_meta( $impact->ID, $key, $pairs['impact'][1] );
+				$done[] = $key . ' updated';
+			} else {
+				$done[] = $key . ' unchanged (' . ( '' === $current ? 'empty' : 'different value' ) . ')';
+			}
+		}
+		$log['impact'] = implode( '; ', $done );
+	}
+
+	if ( ( false !== strpos( wp_json_encode( $log ), 'updated' ) ) ) {
+		if ( class_exists( '\Elementor\Plugin' ) ) {
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
+		if ( function_exists( 'wp_cache_clear_cache' ) ) {
+			wp_cache_clear_cache();
+		}
+	}
+	update_option( 'smile_since2009_fix', $stamp, false );
+	update_option( 'smile_since2009_fix_log', array( 'time' => time(), 'log' => $log ), false );
+}
+add_action( 'admin_init', 'smile_since2009_fix_2562', 47 );
