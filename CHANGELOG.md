@@ -2,6 +2,13 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.57.0 - 2026-12-14
+
+- Tablets (768-1024px): the care heading "More than shelter. / A chance to move forward." wrapped to 4 lines at 768-800px and 3 lines at 834-1024px because it kept a desktop-sized font (37.8-42.9px) inside a ~314-439px column. It is now sized from the column width, `clamp(1.4rem, calc((48vw - 55px) / 13.8), 2.4rem)`, with higher-specificity selectors so it applies.
+- Verified with headless Chromium on the live site (CSS injected before release): exactly 2 lines at 768 (22.7px), 800 (23.8px), 834 (25.0px), 900 (27.3px) and 1024px (31.6px). Phones (<=767px) and desktop (>=1025px) are unchanged.
+- CSS only; no PHP logic, migrations or Elementor data changes. Rollback: re-upload 2.56.4.
+- Not in this release: the planned Christmas visit/giving page - waiting for the centre's confirmed Christmas dates, visiting arrangements, wish list/meal cost and M-Pesa confirmation.
+
 ## 2.56.4 - 2026-12-14
 
 - Phones (<=767px): the 2.56.3 viewport-based sizes for the care heading ("More than shelter. / A chance to move forward.") and the Supporter Voices heading were being overridden by the shared `.smile-sec .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title` phone rule (specificity 0,4,1 beats 0,4,0), which kept both at `clamp(1.75rem, 1.2rem + 3vw, 2.2rem)` (30px at 360px) and wrapped them to 3-4 lines. Added higher-specificity selectors (`.smile-intro2.smile-intro2 ... h2.elementor-heading-title`, `.smile-voices2.smile-voices2 ... h2.elementor-heading-title`) in home.css, home.min.css and home-front.min.css.

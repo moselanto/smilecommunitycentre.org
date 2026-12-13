@@ -1993,3 +1993,10 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
   .smile-intro2.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 30px) / 13.2), 2.2rem) !important; }
   .smile-voices2.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 87px) / 9.5), 2.2rem) !important; }
 }
+
+/* 2.57.0 - tablets (768-1024px): the care heading sits in a ~314-439px column and wrapped to 3-4 lines.
+   Size it from the column width (about 48vw - 55px) so "A chance to move forward." (12.92em incl. em spacing) fits on one line. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .smile-intro2.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title { font-size: clamp(1.4rem, calc((48vw - 55px) / 13.8), 2.4rem) !important; overflow: visible !important; }
+  .smile-intro2.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title em { display: block !important; white-space: normal !important; max-width: 100%; }
+}
