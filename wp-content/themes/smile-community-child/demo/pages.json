@@ -1231,6 +1231,7 @@
         "elType": "widget",
         "settings": {
          "title": "Supporter voices",
+         "align": "center",
          "header_size": "p",
          "_css_classes": "smile-eyebrow"
         },
@@ -1241,7 +1242,8 @@
         "id": "348e58f",
         "elType": "widget",
         "settings": {
-         "title": "Experiences shared <em>by our supporters</em>"
+         "title": "Experiences shared <em>by our supporters</em>",
+         "align": "center"
         },
         "elements": [],
         "widgetType": "heading"
@@ -1250,6 +1252,7 @@
         "id": "dc68d82",
         "elType": "widget",
         "settings": {
+         "align": "center",
          "editor": "<blockquote><p>“Awesome place with awesome people for awesome kids. Definitely donate if you can, it’s been a pleasure meeting the team/family behind this place and seeing the good use they put the donations to.”</p><footer><strong>Melissa Nz</strong>Guest · Google review</footer></blockquote><div hidden=\"\" data-jw-selection-toolbar=\"\"> </div>",
          "_css_classes": "smile-quote-card"
         },

@@ -3078,13 +3078,19 @@
 "section": "smile_kc_sc_home_intro"
 },
 {
-"text": "Children’s Home in Nairobi, Kenya – Smile Community Centre",
+"text": "Welcome to Smile",
 "domain": "smile-community",
 "file": "inc/knowledge-centre.php",
 "section": "smile_kc_sc_home_intro"
 },
 {
-"text": "Smile Community Centre is a children’s home in Soweto, Kayole, Nairobi, Kenya, supporting orphaned and vulnerable children through safe shelter, education, daily meals, healthcare and child development programmes. Since 2009, the centre has worked to give children opportunities to grow, learn and build brighter futures.",
+"text": "Children’s Home in Nairobi, Kenya",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Smile Community Centre is a children’s home in Soweto, Kayole, Nairobi, Kenya, supporting orphaned and vulnerable children through safe shelter, education, daily meals, healthcare and child development programmes. For many years, the centre has worked to give children opportunities to grow, learn and build brighter futures.",
 "domain": "smile-community",
 "file": "inc/knowledge-centre.php",
 "section": "smile_kc_sc_home_intro"

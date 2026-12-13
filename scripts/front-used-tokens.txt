@@ -668,8 +668,13 @@ smile-help4__title
 smile-home-css
 smile-home-intro
 smile-home-intro-sec
+smile-home-intro__body
+smile-home-intro__dash
+smile-home-intro__eyebrow
 smile-home-intro__h1
 smile-home-intro__links
+smile-home-intro__main
+smile-home-intro__sub
 smile-ico
 smile-icon
 smile-intro2

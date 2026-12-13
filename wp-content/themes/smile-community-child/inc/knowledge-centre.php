@@ -290,10 +290,14 @@ function smile_kc_sc_home_intro() {
 	foreach ( $links as $l ) {
 		$nav .= '<li><a href="' . esc_url( home_url( $l[0] ) ) . '">' . esc_html( $l[1] ) . '</a></li>';
 	}
-	return '<div class="smile-home-intro smile-measure">'
-		. '<h1 class="smile-home-intro__h1">' . esc_html__( 'Children’s Home in Nairobi, Kenya – Smile Community Centre', 'smile-community' ) . '</h1>'
-		. '<p class="smile-lead">' . esc_html__( 'Smile Community Centre is a children’s home in Soweto, Kayole, Nairobi, Kenya, supporting orphaned and vulnerable children through safe shelter, education, daily meals, healthcare and child development programmes. Since 2009, the centre has worked to give children opportunities to grow, learn and build brighter futures.', 'smile-community' ) . '</p>'
-		. '<p>' . esc_html__( 'Through its education, feeding, child care, health and community outreach work, Smile welcomes individuals, families, businesses, churches and organisations who want to support vulnerable children in Nairobi and across Kenya: by donating, volunteering, visiting by arrangement or partnering with the centre.', 'smile-community' ) . '</p>'
+	return '<div class="smile-home-intro">'
+		. '<p class="smile-eyebrow smile-home-intro__eyebrow">' . esc_html__( 'Welcome to Smile', 'smile-community' ) . '</p>'
+		// 2.56.1: same H1 text for search engines ("Children’s Home in Nairobi, Kenya – Smile Community Centre"),
+		// set as a main line plus a softer brand-green subline; the dash stays in the text but is visually hidden.
+		. '<h1 class="smile-home-intro__h1"><span class="smile-home-intro__main">' . esc_html__( 'Children’s Home in Nairobi, Kenya', 'smile-community' ) . '</span> '
+		. '<span class="smile-home-intro__sub"><span class="smile-home-intro__dash">– </span>' . esc_html__( 'Smile Community Centre', 'smile-community' ) . '</span></h1>'
+		. '<p class="smile-lead">' . esc_html__( 'Smile Community Centre is a children’s home in Soweto, Kayole, Nairobi, Kenya, supporting orphaned and vulnerable children through safe shelter, education, daily meals, healthcare and child development programmes. For many years, the centre has worked to give children opportunities to grow, learn and build brighter futures.', 'smile-community' ) . '</p>'
+		. '<p class="smile-home-intro__body">' . esc_html__( 'Through its education, feeding, child care, health and community outreach work, Smile welcomes individuals, families, businesses, churches and organisations who want to support vulnerable children in Nairobi and across Kenya: by donating, volunteering, visiting by arrangement or partnering with the centre.', 'smile-community' ) . '</p>'
 		. '<ul class="smile-home-intro__links">' . $nav . '</ul></div>';
 }
 add_shortcode( 'smile_home_intro', 'smile_kc_sc_home_intro' );

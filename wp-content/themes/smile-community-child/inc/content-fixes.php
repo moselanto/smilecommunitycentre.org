@@ -243,3 +243,98 @@ function smile_intro2_fix_2560() {
 	update_option( 'smile_intro2_fix_log', array( 'time' => time(), 'log' => $log ), false );
 }
 add_action( 'admin_init', 'smile_intro2_fix_2560', 45 );
+
+
+/* -------------------------------------------------------------------------
+ * 2.56.1: centre the Home "Supporter voices" header (Elementor section
+ * 4f56137, .smile-voices2). The theme CSS centres it as well; this sets the
+ * Elementor alignment of the eyebrow ce5f826, the heading 348e58f and the quote
+ * text dc68d82 to "center" (desktop, tablet and mobile) so a left alignment set
+ * in the editor cannot pull the H2 to the left. One-off, versioned and
+ * idempotent like smile_intro2_fix_2560(): backup in post meta
+ * _smile_voices2_previous_elementor, log smile_voices2_fix_log, stamp
+ * smile_voices2_fix. Missing ids are logged and skipped. Filter
+ * smile_voices2_fix (return false) switches it off.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Apply the 2.56.1 alignment to an Elementor tree (by reference).
+ *
+ * @param array $nodes Elementor elements.
+ * @param array $log   Log (by reference).
+ * @return bool True when something changed.
+ */
+function smile_voices2_2561_apply( array &$nodes, array &$log ) {
+	$targets = array( 'ce5f826', '348e58f', 'dc68d82' );
+	$changed = false;
+	foreach ( $nodes as &$node ) {
+		if ( ! is_array( $node ) ) {
+			continue;
+		}
+		$id = isset( $node['id'] ) ? (string) $node['id'] : '';
+		if ( in_array( $id, $targets, true ) ) {
+			$log['found'][] = $id;
+			if ( ! isset( $node['settings'] ) || ! is_array( $node['settings'] ) ) {
+				$node['settings'] = array();
+			}
+			foreach ( array( 'align', 'align_tablet', 'align_mobile' ) as $key ) {
+				$current = isset( $node['settings'][ $key ] ) ? (string) $node['settings'][ $key ] : '';
+				// Desktop is always set; tablet/mobile only when an editor value overrides it.
+				if ( 'align' === $key ? 'center' !== $current : ( '' !== $current && 'center' !== $current ) ) {
+					$node['settings'][ $key ] = 'center';
+					$changed                  = true;
+				}
+			}
+		}
+		if ( ! empty( $node['elements'] ) && is_array( $node['elements'] ) && smile_voices2_2561_apply( $node['elements'], $log ) ) {
+			$changed = true;
+		}
+	}
+	unset( $node );
+	return $changed;
+}
+
+/**
+ * Run once per stamp for an administrator.
+ */
+function smile_voices2_fix_2561() {
+	$stamp = '2.56.1';
+	if ( get_option( 'smile_voices2_fix' ) === $stamp || ! current_user_can( 'manage_options' ) || ! apply_filters( 'smile_voices2_fix', true ) ) {
+		return;
+	}
+	$log     = array( 'found' => array(), 'missing' => array(), 'home' => '' );
+	$home_id = (int) get_option( 'page_on_front' );
+	$raw     = $home_id ? (string) get_post_meta( $home_id, '_elementor_data', true ) : '';
+	$tree    = $raw ? json_decode( $raw, true ) : null;
+	if ( ! is_array( $tree ) ) {
+		$log['home'] = 'skipped: no Elementor data on the front page';
+	} elseif ( false === strpos( $raw, '4f56137' ) ) {
+		$log['home'] = 'skipped: section 4f56137 not found';
+	} else {
+		$changed        = smile_voices2_2561_apply( $tree, $log );
+		$log['found']   = array_values( array_unique( $log['found'] ) );
+		$log['missing'] = array_values( array_diff( array( 'ce5f826', '348e58f', 'dc68d82' ), $log['found'] ) );
+		if ( $changed ) {
+			$new = wp_json_encode( $tree );
+			if ( $new && null !== json_decode( $new ) ) {
+				update_post_meta( $home_id, '_smile_voices2_previous_elementor', wp_slash( $raw ) );
+				update_post_meta( $home_id, '_elementor_data', wp_slash( $new ) );
+				delete_post_meta( $home_id, '_elementor_css' );
+				$log['home'] = 'updated';
+				if ( class_exists( '\Elementor\Plugin' ) ) {
+					\Elementor\Plugin::$instance->files_manager->clear_cache();
+				}
+				if ( function_exists( 'wp_cache_clear_cache' ) ) {
+					wp_cache_clear_cache();
+				}
+			} else {
+				$log['home'] = 'skipped: could not encode the new data';
+			}
+		} else {
+			$log['home'] = 'unchanged: already centred or widgets missing';
+		}
+	}
+	update_option( 'smile_voices2_fix', $stamp, false );
+	update_option( 'smile_voices2_fix_log', array( 'time' => time(), 'log' => $log ), false );
+}
+add_action( 'admin_init', 'smile_voices2_fix_2561', 46 );

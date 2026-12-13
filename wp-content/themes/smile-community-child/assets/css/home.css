@@ -1877,3 +1877,39 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
 @media (max-width: 1024px) {
 	.smile-intro2__media .smile-photo img { max-height: 460px !important; }
 }
+
+/* 2.56.1: owner review of 2.56.0 on desktop (1270-1440px) and phone preview.
+   (1) "More than shelter. A chance to move forward." (heading 43e0ae3) wrapped to 3 lines:
+   the 17ch max-width (about 10.2em in Nunito 800) was narrower than the em line
+   ("A chance to move forward." = 12.4em). Full column width now; the em line sits on its
+   own line as a shrink-to-fit table box (so the yellow swash stays the width of the words,
+   not the column) and never wraps from 1025px. The size is capped at 7.6% of the
+   heading's own width (container query), so line 2 (12.5em with the em spacing) always
+   fits the text column; browsers without container queries use the clamp alone. */
+@media (min-width: 1025px) {
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) { container-type: inline-size; }
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { max-width: none !important; width: 100%; font-size: clamp(2rem, 1rem + 1.9vw, 2.75rem) !important; font-size: min(clamp(2rem, 1rem + 1.9vw, 2.75rem), 7.6cqi) !important; text-wrap: wrap; }
+	.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { display: table !important; white-space: nowrap !important; }
+}
+/* (2) Phones: keep the stacked full-width buttons clear of the floating WhatsApp button
+   (fixed bottom-right). Same sections that share the stacked-button rule above. */
+@media (max-width: 767px) {
+	.smile-appeal .elementor-widget-button, .smile-closing .elementor-widget-button, .smile-intro2 .elementor-widget-button, .smile-founder2 .elementor-widget-button { box-sizing: border-box; padding-right: var(--smile-wa-safe, 72px) !important; }
+}
+/* (4) "Supporter voices" (section 4f56137): one centred header (eyebrow ce5f826, H2 348e58f
+   on 2 lines with the swash centred under line 2) above a centred 860px quote card. */
+.smile-voices2 > .elementor-container { justify-content: center; flex-wrap: wrap; }
+.smile-voices2 > .elementor-container > .elementor-column, .smile-voices2 > .elementor-container > .elementor-column > .elementor-widget-wrap { width: 100% !important; max-width: 100% !important; }
+.smile-voices2 .elementor-widget-wrap { justify-content: center !important; text-align: center !important; }
+.smile-voices2 .elementor-widget-heading, .smile-voices2 .elementor-widget-text-editor { width: 100% !important; max-width: 100% !important; margin-inline: auto !important; text-align: center !important; }
+.smile-voices2 .smile-eyebrow .elementor-heading-title { display: flex !important; justify-content: center !important; margin: 0 auto .75rem !important; text-align: center !important; }
+.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { max-width: none !important; width: 100%; margin: 0 auto !important; text-align: center !important; text-wrap: balance; }
+.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { display: table !important; margin-inline: auto !important; margin-right: auto !important; }
+@media (min-width: 601px) { .smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { white-space: nowrap !important; } }
+.smile-voices2 .smile-quote-card blockquote, .smile-voices2 blockquote { max-width: 860px !important; width: 100%; box-sizing: border-box; margin: 3.25rem auto 0 !important; text-align: center !important; }
+.smile-voices2 blockquote::before { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+.smile-voices2 blockquote p { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.35rem) !important; line-height: 1.6 !important; margin: 0 auto 1.5rem !important; max-width: 62ch; }
+.smile-voices2 blockquote footer { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; text-align: center !important; }
+.smile-voices2 blockquote footer strong { display: block; font-size: 1.05rem; }
+.smile-voices2 .swiper-pagination, .smile-voices2 .elementor-swiper-button, .smile-voices2 .smile-dots { position: static !important; display: flex; justify-content: center; gap: .5rem; margin-top: 1.5rem; }
+@media (min-width: 1025px) { .smile-voices2 .smile-quote-card blockquote, .smile-voices2 blockquote { padding: 56px 64px !important; } }
