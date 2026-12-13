@@ -1987,3 +1987,9 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
 	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 87px) / 9.5), 2.2rem) !important; text-wrap: wrap; overflow: visible !important; }
 	.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { white-space: normal !important; max-width: 100%; }
 }
+
+/* 2.56.4 - phones: out-rank the .smile-sec h2 phone rule (0,4,1) so the 2.56.3 viewport sizes apply */
+@media (max-width: 767px) {
+  .smile-intro2.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 30px) / 13.2), 2.2rem) !important; }
+  .smile-voices2.smile-voices2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title { font-size: clamp(1.25rem, calc((94vw - 87px) / 9.5), 2.2rem) !important; }
+}

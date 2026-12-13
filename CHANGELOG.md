@@ -2,6 +2,13 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.56.4 - 2026-12-14
+
+- Phones (<=767px): the 2.56.3 viewport-based sizes for the care heading ("More than shelter. / A chance to move forward.") and the Supporter Voices heading were being overridden by the shared `.smile-sec .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title` phone rule (specificity 0,4,1 beats 0,4,0), which kept both at `clamp(1.75rem, 1.2rem + 3vw, 2.2rem)` (30px at 360px) and wrapped them to 3-4 lines. Added higher-specificity selectors (`.smile-intro2.smile-intro2 ... h2.elementor-heading-title`, `.smile-voices2.smile-voices2 ... h2.elementor-heading-title`) in home.css, home.min.css and home-front.min.css.
+- Verified with headless Chromium against the live site (CSS injected before release): both headings exactly 2 lines with no horizontal overflow at 320, 360, 390 and 414px (care 20.5 / 23.4 / 25.5 / 27.2px; Supporter Voices 22.5 / 26.5 / 29.4 / 31.8px); 600px and 1440px unchanged.
+- Known, unchanged: at tablet widths (~768-1024px) the care heading column is narrow (about 330px at 800px) and the heading wraps to 4 lines - candidate for a later tablet pass.
+- CSS only; no PHP logic, migrations or Elementor data changes. Rollback: re-upload 2.56.3.
+
 ## 2.56.3 - 14 Dec 2026 (not yet deployed)
 
 Phone fixes from the live check of 2.56.2 at 320px. CSS only (`assets/css/home.css` + rebuilt `home.min.css` / `home-front.min.css`): no new one-off migrations, no Elementor data or `demo/` changes, Core stays 1.7.0. All rules are inside `@media (max-width: 767px)`, so tablet and desktop (>=1025px: care heading on 2 lines, centred Supporter voices) are exactly as in 2.56.2.
