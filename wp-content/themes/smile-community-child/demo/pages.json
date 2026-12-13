@@ -49,6 +49,37 @@
     "isInner": false
    },
    {
+    "id": "a55e001",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-home-intro-sec"
+    },
+    "elements": [
+     {
+      "id": "a55e002",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "a55e003",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_home_intro]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "0635476",
     "elType": "section",
     "settings": {
@@ -1424,14 +1455,14 @@
     "isInner": false
    }
   ],
-  "html": "[smile_hero_slider]<h2>More than shelter. A chance to move forward.</h2><p>We work with children’s officers, local chiefs and the police to support children who have nowhere safe to go.</p><h2>Rooted in the Soweto community.</h2><h2>Help keep meals on the table.</h2><h2>A mission that began with opening her own home.</h2><h2>Choose how you would like to give a smile.</h2>[smile_stories]<h2>Help make everyday care possible.</h2>"
+  "html": "[smile_hero_slider][smile_home_intro]<h2>More than shelter. A chance to move forward.</h2><p>We work with children’s officers, local chiefs and the police to support children who have nowhere safe to go.</p><h2>Rooted in the Soweto community.</h2><h2>Help keep meals on the table.</h2><h2>A mission that began with opening her own home.</h2><h2>Choose how you would like to give a smile.</h2>[smile_stories]<h2>Help make everyday care possible.</h2>"
  },
  {
   "slug": "about-us",
   "title": "About Us",
   "order": 10,
-  "seo_title": "About Us | Children's Home in Kayole, Nairobi | Smile",
-  "seo_desc": "Since 2009 Smile Community Centre has grown from one woman's commitment into a children's home in Soweto, Kayole, Nairobi. Our story and mission.",
+  "seo_title": "About Smile Community Centre | Children's Home, Kayole Nairobi",
+  "seo_desc": "Founded by Margret Nekesa Khaemba, Smile Community Centre gives orphaned and vulnerable children in Soweto, Kayole a safe home, meals and school. Our story.",
   "image": "founder-children",
   "elementor": [
    {
@@ -2873,8 +2904,8 @@
   "slug": "education-program",
   "title": "Education Programme",
   "order": 21,
-  "seo_title": "Sponsor a Child's Education in Kenya | Smile Nairobi",
-  "seo_desc": "Help a child in Kayole, Nairobi stay in school. Support school fees, uniforms, books and mentoring through Smile Community Centre's education programme.",
+  "seo_title": "Education Programme for Children in Kayole, Nairobi | Smile",
+  "seo_desc": "Every child in our care goes to school. How Smile pays school fees, uniforms and books in Kayole, Nairobi, and how former residents reached university.",
   "image": "edu-uniforms",
   "elementor": [
    {
@@ -3285,7 +3316,7 @@
   "slug": "feeding-program",
   "title": "Feeding Programme",
   "order": 22,
-  "seo_title": "Feeding Programme for Children in Nairobi | Smile",
+  "seo_title": "Our Feeding Programme in Soweto and Kayole, Nairobi | Smile",
   "seo_desc": "Daily meals and clean water for orphaned and vulnerable children in Soweto, Kayole, Nairobi. See how food and water donations support Smile's feeding programme.",
   "image": "feeding-tables",
   "elementor": [
@@ -4198,7 +4229,7 @@
   "slug": "health-and-wellbeing",
   "title": "Health and Wellbeing",
   "order": 24,
-  "seo_title": "Health Support for Vulnerable Children in Kenya | Smile",
+  "seo_title": "Health and HIV/AIDS Support Programme, Kayole | Smile",
   "seo_desc": "Medical care, hygiene, nutrition and counselling for the children at Smile Community Centre in Kayole, Nairobi. Learn how you can help.",
   "image": "doctors",
   "elementor": [
@@ -4575,8 +4606,8 @@
   "slug": "sports",
   "title": "Sports and Talent",
   "order": 25,
-  "seo_title": "Sports and Talent for Children in Kayole, Nairobi | Smile",
-  "seo_desc": "Football, games and talent development for children at Smile Community Centre, Nairobi. Support sports kit and coaching for vulnerable children.",
+  "seo_title": "Football and Sports for Children in Kayole, Nairobi | Smile",
+  "seo_desc": "Football, basketball and play build confidence and teamwork for children at Smile Community Centre in Soweto, Kayole. Support sports or coach.",
   "image": "sports-court",
   "elementor": [
    {
@@ -6627,7 +6658,7 @@
   "slug": "donate",
   "title": "Donate",
   "order": 53,
-  "seo_title": "Donate to a Children's Home in Kenya | M-Pesa | Smile",
+  "seo_title": "Donate Now by M-Pesa or Card | Smile Community Centre, Nairobi",
   "seo_desc": "Donate to Smile Community Centre Children's Home in Nairobi by M-Pesa Paybill 247247, bank transfer or in kind. Your gift provides meals, school and care.",
   "image": "feeding3",
   "elementor": [
@@ -7976,12 +8007,12 @@
   "slug": "faq-page",
   "title": "FAQ",
   "order": 61,
-  "seo_title": "FAQ | Supporting a Children's Home in Nairobi | Smile",
-  "seo_desc": "Answers to common questions about donating, volunteering, visiting and how Smile Community Centre cares for children in Nairobi, Kenya.",
+  "seo_title": "Children's Home FAQ: Nairobi and Kenya | Smile Community Centre",
+  "seo_desc": "Answers about Smile Community Centre Children's Home in Kayole, Nairobi: visiting, M-Pesa giving, volunteering, child protection and how children are placed.",
   "image": null,
   "elementor": [
    {
-    "id": "6d17abf",
+    "id": "3d6dcf9",
     "elType": "section",
     "isInner": false,
     "settings": {
@@ -7998,7 +8029,7 @@
     },
     "elements": [
      {
-      "id": "193e1ff",
+      "id": "0056d4b",
       "elType": "column",
       "isInner": false,
       "settings": {
@@ -8007,7 +8038,7 @@
       },
       "elements": [
        {
-        "id": "1513642",
+        "id": "a0ed08d",
         "elType": "widget",
         "widgetType": "shortcode",
         "settings": {
@@ -8016,7 +8047,7 @@
         "elements": []
        },
        {
-        "id": "6760136",
+        "id": "d58e3da",
         "elType": "widget",
         "widgetType": "heading",
         "settings": {
@@ -8027,21 +8058,21 @@
         "elements": []
        },
        {
-        "id": "56d050c",
+        "id": "e3d9acf",
         "elType": "widget",
         "widgetType": "heading",
         "settings": {
-         "title": "Frequently asked questions",
+         "title": "Frequently asked questions about Smile Community Centre",
          "header_size": "h1"
         },
         "elements": []
        },
        {
-        "id": "6bd8c67",
+        "id": "7a00951",
         "elType": "widget",
         "widgetType": "text-editor",
         "settings": {
-         "editor": "<p>Answers to common questions about our home, our children and how to help.</p>",
+         "editor": "<p>Clear answers about our children's home in Soweto, Kayole, Nairobi: visiting, giving, volunteering, child protection and how we work.</p>",
          "_css_classes": "smile-lead smile-measure"
         },
         "elements": []
@@ -8051,98 +8082,29 @@
     ]
    },
    {
-    "id": "8d4e0ce",
+    "id": "ceaebbf",
     "elType": "section",
     "isInner": false,
     "settings": {
      "gap": "extended",
-     "css_classes": "smile-sec smile-gap-lg",
-     "structure": "20"
+     "css_classes": "smile-sec smile-kc-sec"
     },
     "elements": [
      {
-      "id": "762a854",
+      "id": "2460f58",
       "elType": "column",
       "isInner": false,
       "settings": {
-       "_column_size": 66,
-       "_inline_size": 66
+       "_column_size": 100,
+       "_inline_size": null
       },
       "elements": [
        {
-        "id": "b401ba8",
-        "elType": "widget",
-        "widgetType": "accordion",
-        "settings": {
-         "tabs": [
-          {
-           "_id": "518ae45",
-           "tab_title": "How many children do you care for?",
-           "tab_content": "<p>We provide full-time care to orphaned, abandoned and vulnerable children in our home, and our outreach feeding programme benefits more than 300 children. We hope to care for more children once we have more space and resources.</p>"
-          },
-          {
-           "_id": "179a071",
-           "tab_title": "How old are the children?",
-           "tab_content": "<p>Our children range from very young children to teenagers in secondary school.</p>"
-          },
-          {
-           "_id": "b8dee08",
-           "tab_title": "Where do the children come from?",
-           "tab_content": "<p>Most children who are abandoned come to us through the police, the children’s office or the local chief’s office, who work with us to identify children in urgent need of rescue. Some are identified by community social workers. We also take part in reuniting children with capable family members, in line with Kenya’s care reform.</p>"
-          },
-          {
-           "_id": "5daf106",
-           "tab_title": "Do you have an outreach programme?",
-           "tab_content": "<p>Yes. Our outreach feeding programme supports more than 300 children in Soweto and Kayole. We also provide food support to widows and single parents who come to the centre. We welcome partners for this programme.</p>"
-          },
-          {
-           "_id": "04fcd55",
-           "tab_title": "Do you sell donated clothes?",
-           "tab_content": "<p>No. Extra donations are given to people in need during our outreach programmes, and some clothes go to people in need in rural Kenya.</p>"
-          },
-          {
-           "_id": "5685d62",
-           "tab_title": "Can I adopt a child from Smile?",
-           "tab_content": "<p>We do not offer children for adoption. Please visit your nearest children’s office or a certified adoption agency for guidance under Kenyan law.</p>"
-          },
-          {
-           "_id": "8dd63cb",
-           "tab_title": "Do you support children after secondary school?",
-           "tab_content": "<p>Our core educational support covers primary and secondary school. Some former residents are at university through scholarships and help from well-wishers, and we work with technical institutions to help others gain skills for work. We are looking for partners to support this transition.</p>"
-          },
-          {
-           "_id": "756b728",
-           "tab_title": "How can I donate by M-Pesa?",
-           "tab_content": "<p>Go to Lipa na M-Pesa, choose Pay Bill and enter business number <strong>[smile_setting key=\"mpesa_paybill\"]</strong> and account number <strong>[smile_setting key=\"mpesa_account\"]</strong>. See the <a href=\"/donate/\">Donate page</a> for full steps.</p>"
-          },
-          {
-           "_id": "70c1dca",
-           "tab_title": "Can I visit?",
-           "tab_content": "<p>Yes, by arrangement. Please call or WhatsApp us, or use the visit request form on our <a href=\"/contact-us/\">Contact page</a>.</p>"
-          }
-         ],
-         "_css_classes": "smile-faq",
-         "title_html_tag": "h3"
-        },
-        "elements": []
-       }
-      ]
-     },
-     {
-      "id": "94784cc",
-      "elType": "column",
-      "isInner": false,
-      "settings": {
-       "_column_size": 34,
-       "_inline_size": 34
-      },
-      "elements": [
-       {
-        "id": "89bec93",
+        "id": "7525fdf",
         "elType": "widget",
         "widgetType": "shortcode",
         "settings": {
-         "shortcode": "[smile_help_card]"
+         "shortcode": "[smile_faq_centre]"
         },
         "elements": []
        }
@@ -8151,7 +8113,7 @@
     ]
    }
   ],
-  "html": "<section><p>FAQ</p><h1>Frequently asked questions</h1><p>Answers to common questions about our home, our children and how to help.</p></section><section><h3>How many children do you care for?</h3><p>We provide full-time care to orphaned, abandoned and vulnerable children in our home, and our outreach feeding programme benefits more than 300 children. We hope to care for more children once we have more space and resources.</p><h3>How old are the children?</h3><p>Our children range from very young children to teenagers in secondary school.</p><h3>Where do the children come from?</h3><p>Most children who are abandoned come to us through the police, the children’s office or the local chief’s office, who work with us to identify children in urgent need of rescue. Some are identified by community social workers. We also take part in reuniting children with capable family members, in line with Kenya’s care reform.</p><h3>Do you have an outreach programme?</h3><p>Yes. Our outreach feeding programme supports more than 300 children in Soweto and Kayole. We also provide food support to widows and single parents who come to the centre. We welcome partners for this programme.</p><h3>Do you sell donated clothes?</h3><p>No. Extra donations are given to people in need during our outreach programmes, and some clothes go to people in need in rural Kenya.</p><h3>Can I adopt a child from Smile?</h3><p>We do not offer children for adoption. Please visit your nearest children’s office or a certified adoption agency for guidance under Kenyan law.</p><h3>Do you support children after secondary school?</h3><p>Our core educational support covers primary and secondary school. Some former residents are at university through scholarships and help from well-wishers, and we work with technical institutions to help others gain skills for work. We are looking for partners to support this transition.</p><h3>How can I donate by M-Pesa?</h3><p>Go to Lipa na M-Pesa, choose Pay Bill and enter business number <strong>[smile_setting key=\"mpesa_paybill\"]</strong> and account number <strong>[smile_setting key=\"mpesa_account\"]</strong>. See the <a href=\"/donate/\">Donate page</a> for full steps.</p><h3>Can I visit?</h3><p>Yes, by arrangement. Please call or WhatsApp us, or use the visit request form on our <a href=\"/contact-us/\">Contact page</a>.</p></section>"
+  "html": "<section><p>FAQ</p><h1>Frequently asked questions about Smile Community Centre</h1></section><section><h3>Where can I find a children&#x27;s home in Nairobi, Kenya?</h3><p>Smile Community Centre Children&#x27;s Home is in Mzesa, Soweto, Kayole, near Donholm Phase 8 in Nairobi&#x27;s Eastlands. It gives orphaned and vulnerable children a safe home, daily meals, schooling and health care. You can arrange a visit, donate or ask about volunteering by calling or WhatsApping .</p><h3>Which children&#x27;s homes are there in Nairobi?</h3><p>Nairobi has many charitable children&#x27;s institutions and child-protection services. When choosing one to support, check its registration, safeguarding policy, programmes and how it accounts for donations. Smile Community Centre is one option, located in Soweto, Kayole, and is happy to answer these questions before you give.</p><h3>Are there children&#x27;s homes in Kayole, Nairobi?</h3><p>Yes. Smile Community Centre Children&#x27;s Home is in Mzesa, Soweto, Kayole. It cares for children who live in the home and runs community programmes for families in Soweto and Kayole, including seasonal community feeding and links to schools and health facilities.</p><h3>What is the difference between an orphanage and a children&#x27;s home in Kenya?</h3><p>In everyday speech the words are used interchangeably. Kenyan law speaks of charitable children&#x27;s institutions and other forms of alternative care, and many children in a children&#x27;s home are not orphans: they may have family but cannot live safely at home. Kenya&#x27;s care reform puts safe family-based care first wherever possible.</p><h3>How do I find a reputable children&#x27;s home in Kenya?</h3><p>Look for verifiable registration, transparent management, a written safeguarding policy, clear programmes and official donation channels. A reputable home protects children&#x27;s privacy, does not let visitors photograph children freely and can confirm that your gift was received. Ask questions before you give; a good home will welcome them.</p><h3>What services do children&#x27;s homes in Nairobi provide?</h3><p>Depending on their mandate and resources, children&#x27;s homes provide shelter, food, clothing, schooling, medical care, counselling, life skills and support to return safely to family. At Smile this means care and shelter, education, feeding, health and wellbeing, and sports and talent programmes.</p><h3>Does Smile Community Centre support orphaned and vulnerable children?</h3><p>Yes. Smile Community Centre supports orphaned and vulnerable children through safe care and shelter, education, daily meals, health and wellbeing and sports. It also supports families in Soweto and Kayole through community feeding and referrals to schools and health facilities.</p><h3>Where is Smile Community Centre Children&#x27;s Home located?</h3><p>Smile Community Centre is at Mzesa, Soweto-Kayole, near Donholm Phase 8 in Nairobi&#x27;s Eastlands, about 24 minutes&#x27; drive from Jomo Kenyatta International Airport. Visits are by arrangement, so please call or WhatsApp  first. Directions and a map are on the Contact page.</p><h3>How can I contact a children&#x27;s home in Nairobi?</h3><p>Use the home&#x27;s official website, phone number or email. For Smile Community Centre, call or WhatsApp  or email . Office hours: . If a child is in immediate danger, call 116 (Childline Kenya, free, 24 hours) or 999 / 112 instead.</p><h3>How can I support children living in children&#x27;s homes in Kenya?</h3><p>You can give money, food, clothing, bedding, school supplies or help with medical costs, or volunteer professional skills. Contact the home first to learn its current priorities. At Smile the biggest needs are school fees and learning materials, clean water, daily meals and medical care.</p><h3>Where can I find a children&#x27;s rescue centre in Nairobi?</h3><p>For emergency child protection, call the National Child Helpline 116 (free, 24 hours) or contact the police or the sub-county children&#x27;s officer, who arrange a safe placement. Smile Community Centre is a children&#x27;s home, not a government rescue centre. It shelters children only with the authorisation documents required from the police, the court or the children&#x27;s office.</p><h3>What is a children&#x27;s rescue centre in Kenya?</h3><p>Under the Children Act 2022, a children&#x27;s rescue centre is a facility established by the government for the temporary care of children in need of care and protection while an appropriate intervention is arranged. It is different from a charitable children&#x27;s institution or a community children&#x27;s home such as Smile Community Centre.</p><h3>What should I do if I find an abandoned or vulnerable child in Nairobi?</h3><p>Make sure the child is safe, then call the National Child Helpline 116 (free, 24 hours), the police (999 or 112) or the local children&#x27;s officer straight away. Do not take the child to a children&#x27;s home yourself: placement must follow the official child-protection referral procedure.</p><h3>Can I take an abandoned child directly to Smile Community Centre?</h3><p>No. Please report the child to the police, the children&#x27;s office or Childline Kenya on 116, and call Smile on  if you want advice. Smile shelters children only with the authorisation documents required from the police, the court or the children&#x27;s office, and does not accept informal placements.</p><h3>How are children admitted to Smile Community Centre?</h3><p>Police officers, children&#x27;s officers, local chiefs and community social workers contact Smile when a child has nowhere safe to go. Smile shelters a child only with the authorisation documents required from the police, the court or the children&#x27;s office, and then provides shelter, meals, clothing, medical care and school enrolment.</p><h3>Does Smile Community Centre provide temporary shelter for vulnerable children?</h3><p>Smile provides residential care for children referred through the proper child-protection process, with the required authorisation documents. Whether a place is available depends on the centre&#x27;s capacity and the child&#x27;s assessed needs. In an emergency, call 116 or the police first; they arrange a safe placement.</p><h3>What happens to children rescued from unsafe living conditions?</h3><p>A child should first be made safe and receive any urgent medical care, then be assessed and given a care plan. At Smile each child receives shelter, daily meals, clothing, medical care and a school place. Where it is safe and in the child&#x27;s best interests, tracing and return to family follows.</p><h3>Does Smile Community Centre help reunite children with their families?</h3><p>Yes. In line with the Government of Kenya&#x27;s care reform, Smile takes part in reintegrating children with capable family members in their communities, where it is safe and following the relevant child-protection procedures. This lets the centre focus on children who urgently need a safe home.</p><h3>How can I report child abuse or neglect in Kenya?</h3><p>Call the National Child Helpline 116 (Childline Kenya), free and open 24 hours, or WhatsApp 0722 116 116. You can also report to the police (999 or 112) or a children&#x27;s officer. If the concern involves Smile, use the Safeguarding page or call the centre&#x27;s management directly.</p><h3>Does Smile Community Centre offer child adoption services?</h3><p>No. Smile Community Centre does not arrange adoptions or offer children for adoption. Anyone who wishes to adopt should contact their nearest children&#x27;s office or a certified adoption agency, as Kenyan law requires.</p><h3>Where can I donate to a children&#x27;s home in Nairobi?</h3><p>You can give to Smile Community Centre Children&#x27;s Home in Kayole, Nairobi through its official Donate page: by M-Pesa Paybill , account , or by the other options shown there. Gifts pay for meals, clean water, school fees and medical care for the children.</p><h3>How can I donate to Smile Community Centre through M-Pesa?</h3><p>On your phone open M-Pesa, choose Lipa na M-Pesa, then Pay Bill. Enter business number  and account number , enter the amount and your PIN, and confirm. Keep the confirmation message; if you would like us to confirm receipt, send the reference through the Donate page form or WhatsApp .</p><h3>What is the M-Pesa Paybill number for Smile Community Centre?</h3><p>Smile Community Centre&#x27;s M-Pesa Paybill business number is  and the account number is . These are the only M-Pesa details the centre uses; always check them against the official Donate page at smilecommunitycentre.org/donate/ before you give.</p><h3>What can I donate to children&#x27;s homes in Kenya?</h3><p>Useful items include food and cooking essentials, clean drinking water, clothing and shoes, bedding, toiletries and sanitary products, school stationery and books, and medical supplies. Needs change, so contact the home before buying or delivering anything. Smile does not sell donated goods.</p><h3>Does Smile Community Centre accept food donations?</h3><p>Yes. Food is one of the centre&#x27;s biggest needs: flour, cereals and cooking essentials support daily meals for the children and community feeding days. Please call or WhatsApp  before delivery to confirm which items and quantities are needed and a suitable delivery time.</p><h3>Can I donate clothes and shoes to children in Nairobi?</h3><p>Yes. Smile welcomes clean, usable clothes and shoes in suitable sizes. Contact the centre before delivery so it can tell you what sizes are needed. Smile does not sell donated clothes; extra items are given to families in need during outreach, including in rural Kenya.</p><h3>Can I sponsor a child&#x27;s education in Kenya?</h3><p>Yes, you can support children&#x27;s schooling at Smile by contributing to school fees, uniforms, books, stationery and other required school costs. Gifts go to the education programme for the children in the centre&#x27;s care. Contact Smile to discuss current education needs and how to direct your gift.</p><h3>How much does it cost to support a child in a children&#x27;s home in Kenya?</h3><p>It depends on each child&#x27;s needs: food, schooling, clothing, health care and accommodation all vary. Rather than quote a fixed monthly figure, Smile shows indicative examples on its Donate page and will discuss current priorities with you. Every amount helps, including small regular gifts.</p><h3>Can I make a monthly donation to Smile Community Centre?</h3><p>Yes. Contact the centre by phone, WhatsApp or the Donate page form to arrange regular giving, for example a monthly M-Pesa gift. Regular support helps Smile plan meals, school fees and medical care through the year.</p><h3>How can I be sure my donation reaches the children?</h3><p>Give only through the official channels on smilecommunitycentre.org/donate/, keep your confirmation and ask the centre to confirm receipt. Ask how funds are used and for programme updates. Smile uses donations for the daily care of the children and its community programmes, or for the area you request.</p><h3>How can I volunteer at a children&#x27;s home in Nairobi?</h3><p>Contact the home, describe your skills and availability, and follow its application and safeguarding steps. At Smile, volunteer opportunities are considered periodically depending on current needs and capacity; send an enquiry through the Volunteer page and the team will reply.</p><h3>Does Smile Community Centre accept volunteers?</h3><p>Yes, when a suitable opportunity is available. Volunteers must be 18 or over, are approved by the centre, sign a volunteer agreement and code of conduct, and work under staff supervision. References or a police clearance certificate may be requested.</p><h3>Can international volunteers work at children&#x27;s homes in Kenya?</h3><p>International volunteers can enquire. Any arrangement must follow Kenyan immigration requirements, the centre&#x27;s application process and its child-safeguarding rules. At Smile, international volunteer enquiries are considered periodically; please ask before booking travel.</p><h3>What skills are useful when volunteering at a children&#x27;s home?</h3><p>Helpful skills include teaching and tutoring, mentoring, health care, counselling (for qualified volunteers), administration and record keeping, proposal writing, fundraising, sports coaching and practical maintenance. Patience, good listening and respect for children&#x27;s privacy matter most.</p><h3>Can companies organise corporate volunteering at Smile Community Centre?</h3><p>Yes. Companies and organisations can contact Smile to plan structured volunteering, a feeding day, an education drive or a donation campaign that fits the centre&#x27;s current needs. All activities are arranged in advance and follow the centre&#x27;s safeguarding rules.</p><h3>Can I visit Smile Community Centre Children&#x27;s Home?</h3><p>Yes, by arrangement. Contact the centre by phone, WhatsApp or the visit request form to agree a date and time, and say how many people are coming and what you plan to bring. Arranged visits protect the children&#x27;s routine and privacy.</p><h3>Can schools, churches and universities organise visits?</h3><p>Yes. Schools, churches, universities and community groups can request an organised visit or outreach activity. Visits must be booked in advance and follow the centre&#x27;s safeguarding and privacy rules, including no photographs of children without permission.</p><h3>Where is Smile Community Centre in Kayole and how do I get there?</h3><p>The centre is at Mzesa, Soweto-Kayole, near Donholm Phase 8 in Nairobi&#x27;s Eastlands. A Google Maps link and directions are on the Contact page. Please arrange your visit first, and call or WhatsApp  if you need help finding the centre on the day.</p><h3>Can I celebrate a birthday or organise an event at a children&#x27;s home?</h3><p>Please contact the centre first. Celebrations and events can sometimes be arranged, but they must fit around the children&#x27;s wellbeing, privacy, safety and school routine. Sharing a meal or donating something the children need is often the most helpful way to mark the day.</p><h3>Can I take photographs or videos when visiting a children&#x27;s home?</h3><p>Only with the centre&#x27;s permission. Smile never publishes children&#x27;s names, locations or identifying details, and visitors must not photograph, film or post about children without approval. If you see an image of a child from Smile that should be removed, use the photo-removal request on the Safeguarding page.</p><h3>Do children&#x27;s homes in Nairobi provide education?</h3><p>Many do, usually by enrolling children in local schools and supporting learning. At Smile every child in care goes to school, and the education programme pays fees and required costs and provides uniforms, books, stationery and mentoring. Some former residents have gone on to Kenyan universities.</p><h3>Does Smile Community Centre provide meals to children?</h3><p>Yes. Children in the home receive daily meals. Smile also runs a seasonal community feeding programme in Soweto and Kayole when enough food is donated, mainly reaching women and children who cannot afford a meal.</p><h3>How can I support feeding programmes for vulnerable children in Nairobi?</h3><p>Give money for food and clean water, donate flour, cereals and cooking essentials, or organise a feeding day with your group or company. Contact Smile first to confirm the current food list and a delivery time.</p><h3>Does Smile Community Centre support children with medical needs?</h3><p>Yes. Some children arrive needing urgent treatment. Smile makes sure each child receives medical care and is linked to health facilities, and volunteer doctors have supported the children. Gifts towards medical care help the centre respond to individual needs.</p><h3>Does Smile Community Centre support children affected by HIV/AIDS?</h3><p>Yes. Children orphaned or affected by HIV/AIDS receive counselling, shelter, education, food and referrals for group therapy and medical care. The red ribbon in Smile&#x27;s logo represents its solidarity with affected families.</p><h3>Does Smile Community Centre organise sports and recreational activities?</h3><p>Yes. Sports and talent development are part of the programmes, including football, basketball and play, which build teamwork, confidence and wellbeing. Sports coaches can enquire about volunteering.</p><h3>How can an organisation partner with a children&#x27;s home in Kenya?</h3><p>Organisations can fund programmes, support education, run medical outreach or feeding days, offer skills training or volunteer, always based on the home&#x27;s actual needs. Contact Smile through the Partner With Us page to discuss a partnership in Kayole, Nairobi.</p><h3>Can a company sponsor education for children at Smile Community Centre?</h3><p>Yes. Companies can support school fees, uniforms, books and learning materials through a structured partnership, or help young people move from secondary school into college, technical training and work. Contact Smile to agree the scope and reporting.</p><h3>Can churches and religious organisations support Smile Community Centre?</h3><p>Yes. Churches and faith-based groups can donate food and supplies, mentor young people, organise outreach or give financially. Smile was founded through its founder&#x27;s faith and community work and welcomes church partnerships arranged in advance.</p><h3>How can international donors support vulnerable children in Nairobi?</h3><p>International supporters can give through the options on the Donate page or contact Smile to discuss education support, partnerships and the most suitable way to send funds from abroad. Always use the official channels on smilecommunitycentre.org.</p><h3>Does Smile Community Centre accept corporate donations?</h3><p>Yes. Businesses can make financial gifts, in-kind donations or longer-term partnerships linked to the centre&#x27;s programmes. Use the Partner With Us page or call  to discuss what fits your organisation and the centre&#x27;s priorities.</p><h3>Can I organise a fundraising campaign for Smile Community Centre?</h3><p>Please contact the centre first so that it can agree the campaign. Money must go through Smile&#x27;s official channels, and the centre should approve how it is described and how results are reported. Never share children&#x27;s photos or stories in a campaign without the centre&#x27;s permission.</p><h3>What are the biggest current needs at Smile Community Centre?</h3><p>The needs published on the Donate page are school fees and learning materials, clean water (water reaches Soweto about once a week), daily meals and school supplies, and medical care for children who need urgent treatment. Please check the Donate page for the latest priorities.</p><h3>When was Smile Community Centre established?</h3><p>According to the centre&#x27;s published history, its founder registered the Smile self-help group in 2009, and in 2016 the group was registered with the Ministry of Labour, Social Security and Services as a Community Based Organisation.</p><h3>Who founded Smile Community Centre?</h3><p>Smile Community Centre was founded by Margret Nekesa Khaemba. After recovering from a serious spinal injury, she began serving her community in Kayole and Soweto, first taking children with nowhere safe to go into her own family home.</p><h3>How does Smile Community Centre protect the privacy of children?</h3><p>Smile never publishes children&#x27;s names, case histories, locations or identifying details. Visitors and volunteers may not photograph, film or post about children without permission, and the centre reviews any request to remove an image of a child.</p><h3>Does Smile Community Centre work with children&#x27;s officers and community authorities?</h3><p>Yes. Smile works with children&#x27;s officers, the police, local chiefs and community social workers, who contact the centre when a child has nowhere safe to go, and it follows their authorisation and child-protection procedures.</p><h3>Can I request the removal of a photograph of a child published online?</h3><p>Yes. Use the photo-removal request form on the Safeguarding page, or contact the centre. Smile reviews every request about images of children it has published and acts on it.</p><h3>How can I verify a children&#x27;s home before donating in Kenya?</h3><p>Ask for its registration or approval details, its safeguarding policy, its official donation details and how it reports on funds, and check its address and phone number match its official website. Where needed, confirm its status with the relevant government office.</p><h3>Why should I support Smile Community Centre?</h3><p>Your support keeps practical programmes running for children in Soweto, Kayole: a safe home, daily meals, school fees, medical care, child protection and sports. Smile only shares results it can verify, and every gift should go through its official channels and current priorities.</p><h3>Are there children&#x27;s homes near Donholm, Nairobi?</h3><p>Yes. Smile Community Centre Children&#x27;s Home is at Mzesa, Soweto-Kayole, near Donholm Phase 8 in Nairobi&#x27;s Eastlands. Visits are by arrangement; call or WhatsApp  for directions.</p><h3>Where can I donate food to vulnerable children in Nairobi?</h3><p>Smile Community Centre in Kayole accepts food donations such as flour, cereals and cooking essentials for daily meals and community feeding days. Call or WhatsApp  first to confirm what is needed and arrange delivery.</p><h3>How can I help a child who cannot afford school fees in Kenya?</h3><p>Contribute to a recognised education programme. At Smile, gifts to the education programme pay school fees and required costs, uniforms and books for the children in its care. Contact the centre to direct your gift to education.</p><h3>What organisations help abandoned children in Nairobi?</h3><p>Abandoned children are protected by the Directorate of Children Services, children&#x27;s officers and the police, who arrange placement; call 116 for help. Children&#x27;s homes such as Smile Community Centre then care for children placed with the required authorisation.</p><h3>How do I report an abandoned child in Kenya?</h3><p>Keep the child safe and call the National Child Helpline 116 (free, 24 hours), the police on 999 or 112, or the nearest children&#x27;s officer. Do not take the child to a children&#x27;s home yourself.</p><h3>Can I donate sanitary towels to children&#x27;s homes?</h3><p>Yes. Sanitary towels and toiletries are useful donations for girls and young women in care. Contact Smile first to confirm current needs and quantities before you buy.</p><h3>Which children&#x27;s homes need school supplies in Nairobi?</h3><p>Most do. Smile Community Centre in Kayole welcomes textbooks, exercise books, pens, other stationery and uniforms for the children in its care. Ask the centre for the current list before buying.</p><h3>How can I organise a school outreach programme in Kayole?</h3><p>Contact Smile Community Centre with your school&#x27;s plans, numbers and dates. Outreach must be arranged in advance and follow the centre&#x27;s safeguarding rules; useful activities include reading, sports and donation drives.</p><h3>How do children&#x27;s homes support vulnerable families in Kenya?</h3><p>Beyond residential care, homes like Smile support families through community feeding, food support for widows and single parents, links to schools and health facilities, and safe return of children to capable relatives.</p><h3>How can I donate towards medical treatment for children in Nairobi?</h3><p>Give to Smile&#x27;s medical-care need through the Donate page and mention it in the donation form, or call the centre. Gifts help children who arrive needing urgent treatment and ongoing care.</p><h3>What should I bring when visiting a children&#x27;s home?</h3><p>Ask first. Helpful items are usually food, clean water, school supplies, toiletries and clean clothes in the sizes needed. Leave cameras away unless the centre agrees, and plan around the children&#x27;s routine.</p><h3>Can professionals volunteer their services at children&#x27;s homes?</h3><p>Yes, where the skills match a need. Doctors, counsellors, teachers, accountants and other professionals can enquire through Smile&#x27;s Volunteer page; approval, supervision and the code of conduct apply.</p><h3>How can I support children transitioning to university in Kenya?</h3><p>Smile&#x27;s core support covers primary and secondary school. Former residents have gone to university through scholarships and well-wishers, and the centre is looking for partners to support college, technical training and work.</p><h3>What is the role of children&#x27;s officers in child rescue in Kenya?</h3><p>Children&#x27;s officers in the Directorate of Children Services assess children in need of care and protection, arrange safe placement, work with the courts and police, and oversee family tracing and reintegration.</p><h3>What is the difference between foster care, adoption and residential care in Kenya?</h3><p>Foster care places a child temporarily with an approved family; adoption is a permanent legal transfer of parental responsibility through the court; residential care, such as a children&#x27;s home, is a temporary option when family-based care is not yet safe or available.</p></section>"
  },
  {
   "slug": "safeguarding",
@@ -8687,5 +8649,789 @@
    }
   ],
   "html": "<section><p>Privacy Policy</p><h1>How we handle your information</h1><p>Last updated: October 2026. This draft needs to be reviewed by the centre before launch.</p></section><section><h2>Who we are</h2><p>Smile Community Centre Children’s Home (\"Smile\", \"we\") is a Community Based Organisation in Soweto, Kayole, Nairobi, Kenya. Contact: [smile_setting key=\"email\"], [smile_setting key=\"postal_address\"].</p>\n<h2>What we collect</h2><ul><li><strong>Forms:</strong> when you use our contact, visit, volunteer, partnership, donation or removal request forms, we collect what you enter, such as your name, email, phone number and message.</li><li><strong>Donations:</strong> M-Pesa and bank payments are processed by Safaricom and your bank, not by this website. We never see or store your PIN or card details. If you send us a payment reference, we use it only to confirm your gift.</li><li><strong>Technical data:</strong> our hosting provider keeps standard server logs. Our forms use a one-way coded version of your IP address to limit spam; we do not store your IP address with your message.</li><li><strong>Cookies:</strong> this website uses only the cookies WordPress needs to work. We do not use advertising cookies. If we add analytics in future, we will update this policy.</li><li><strong>Embedded content:</strong> our Contact page shows a Google Map, and some pages may show content from Instagram or Facebook. These services may collect data under their own policies.</li></ul>\n<h2>How we use it</h2><p>We use your information only to respond to you, to arrange visits, volunteering or partnerships, and to confirm donations. We do not sell or rent your information.</p>\n<h2>Who can see it</h2><p>Messages are stored securely in our website’s admin area and sent by email to authorised Smile staff. Only staff with permission can view them.</p>\n<h2>How long we keep it</h2><p>Form messages are deleted automatically after 12 months unless we need them for an ongoing volunteer, partnership or legal matter.</p>\n<h2>Your rights</h2><p>Under Kenya’s Data Protection Act, 2019, you can ask to see, correct or delete the information we hold about you, or object to how we use it. Email us at [smile_setting key=\"email\"] and we will respond promptly.</p>\n<h2>Children’s privacy</h2><p>We do not knowingly collect information from children through this website. We protect the identities of the children in our care as described in our <a href=\"/safeguarding/\">Safeguarding statement</a>.</p></section>"
+ },
+ {
+  "slug": "childrens-home-in-nairobi",
+  "title": "Children's Home in Nairobi",
+  "order": 70,
+  "seo_title": "Children's Home in Kayole, Nairobi | Smile Community Centre",
+  "seo_desc": "Smile Community Centre is a children's home in Soweto, Kayole, near Donholm, Nairobi: safe care, meals, school and health care. Visit, give or partner.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "b9acd0f",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:schoolkids",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "38a4206",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "f5ccf51",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "c59f828",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Children's home in Nairobi",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "a442e03",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Children's Home in Kayole, Nairobi: Location, Services and Visits",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "0f7bc44",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>A safe home, daily meals, school and care for orphaned and vulnerable children in Nairobi's Eastlands.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b3433a",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "2b4e0c9",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "5b181c3",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"childrens-home-in-nairobi\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Children&#x27;s home in Nairobi</p><h1>Children&#x27;s Home in Kayole, Nairobi: Location, Services and Visits</h1><p>A safe home, daily meals, school and care for orphaned and vulnerable children in Nairobi&#x27;s Eastlands.</p></section><section><p>Smile Community Centre Children&#x27;s Home is a children&#x27;s home at Mzesa, Soweto-Kayole, near Donholm Phase 8 in Nairobi, Kenya. It gives orphaned and vulnerable children a safe home, daily meals, schooling, health care and sports, and supports families in Soweto and Kayole. Visits are by arrangement; donations and partnerships are welcome.</p><h2>Who we are</h2><p>Smile Community Centre began with its founder, Margret Nekesa Khaemba, taking children with nowhere safe to go into her own family home. According to the centre's published history, she registered the Smile self-help group in 2009, and in 2016 the group was registered with the Ministry of Labour, Social Security and Services as a Community Based Organisation. Since then the centre has moved from an iron-sheet room with no water or electricity to a safer rented building at Mzesa, Soweto.</p><h2>What children receive at Smile</h2><ul><li><strong>Care and shelter:</strong> a stable, caring home for children referred through the proper child-protection process (<a href=\"/child-care-and-shelter/\">child care and shelter</a>).</li><li><strong>Education:</strong> every child in care goes to school, with fees, uniforms, books and mentoring (<a href=\"/sponsor-childrens-education-kenya/\">education support</a>).</li><li><strong>Daily meals:</strong> meals every day, plus community feeding days when food is donated (<a href=\"/feeding-programme-for-children-nairobi/\">feeding programme</a>).</li><li><strong>Health and wellbeing:</strong> medical care, counselling and referrals (<a href=\"/child-health-and-wellbeing-kenya/\">health and wellbeing</a>).</li><li><strong>Sports and talent:</strong> football, basketball and play (<a href=\"/sports/\">sports</a>).</li></ul><h2>Where we are</h2><p>The centre is at <strong>Mzesa, Soweto-Kayole, near Donholm Phase 8</strong> in Nairobi's Eastlands, about 24 minutes' drive from Jomo Kenyatta International Airport. It serves children and families in Soweto, Kayole, Donholm and neighbouring areas. A map and directions are on the <a href=\"/contact-us/\">Contact page</a>.</p><h2>How to choose a children&#x27;s home to support</h2><p>Whichever home you support, ask about its registration, safeguarding policy, programmes and how it accounts for donations, and give only through official channels. A trustworthy home protects children's privacy and welcomes your questions. Smile never publishes children's names or identifying details and will confirm receipt of your gift on request.</p><h2>Visit, give or partner</h2><p>Visits are welcome by arrangement so the children's routine and privacy are protected: <a href=\"/contact-us/\">request a visit</a>. You can <a href=\"/donate-to-childrens-home-kenya/\">donate</a>, <a href=\"/volunteer-at-childrens-home-nairobi/\">volunteer or bring a group</a>, or <a href=\"/partner-with-us/\">partner with the centre</a>.</p></section>"
+ },
+ {
+  "slug": "child-protection-in-kenya",
+  "title": "Child Protection in Kenya",
+  "order": 71,
+  "seo_title": "Child Protection in Kenya: Report a Concern, Call 116 | Smile",
+  "seo_desc": "What to do if a child in Kenya is in danger, how to report abuse on 116, how placements and referrals work, and how Smile protects children in Nairobi.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "4c01f0c",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:founder-children",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "957f08c",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "73cf0bd",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "0f14284",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Child protection",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "84c4f0a",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Child Protection in Kenya: Referrals, Reporting and Safe Care",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "188d179",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>What to do if a child is in danger, how placements work under Kenyan law, and how Smile Community Centre protects children.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3c20229",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "306083e",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "80bc463",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"child-protection-in-kenya\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Child protection</p><h1>Child Protection in Kenya: Referrals, Reporting and Safe Care</h1><p>What to do if a child is in danger, how placements work under Kenyan law, and how Smile Community Centre protects children.</p></section><section><p>If a child in Kenya is in danger, call the National Child Helpline 116 (free, 24 hours) or the police on 999 or 112. Children&#x27;s officers and the police arrange safe placements. Smile Community Centre is a children&#x27;s home, not a government rescue centre: it shelters children only with the authorisation documents required from the police, the court or the children&#x27;s office.</p><h2>If a child is in danger now</h2><ul><li>Make sure the child is safe.</li><li>Call <a href=\"tel:116\"><strong>116</strong></a> (National Child Helpline / Childline Kenya, free, 24 hours) or WhatsApp 0722 116 116.</li><li>If there is immediate danger, call the police on <a href=\"tel:999\">999</a> or 112.</li><li>Contact the nearest children's officer or the local chief.</li><li>Do not take the child to a children's home yourself. Placement must follow the official referral procedure.</li></ul><h2>Children&#x27;s homes, institutions and rescue centres</h2><p>Under the Children Act 2022, a children's rescue centre is a facility established by the government for the temporary care of children in need of care and protection while an intervention is arranged. Charitable children's institutions and community children's homes are different. Smile Community Centre is a community children's home and does not describe itself as a rescue centre.</p><h2>How children come to Smile</h2><p>Police officers, children's officers, local chiefs and community social workers contact Smile when a child has nowhere safe to go. Smile shelters children only with the authorisation documents required from the police, the court or the children's office, and does not accept informal placements from the public. Each child receives shelter, daily meals, clothing, medical care and a school place.</p><h2>Family first, where it is safe</h2><p>In line with the Government of Kenya's care reform, Smile takes part in reintegrating children with capable family members in their communities where it is safe and in the child's best interests. Smile does not arrange adoptions; anyone wishing to adopt should contact a children's office or a certified adoption agency.</p><h2>Our safeguarding commitment</h2><p>Smile never publishes children's names, case histories, locations or identifying details. Visitors and volunteers follow a code of conduct and may not photograph children without permission. Concerns about a child, or a request to remove a photo, can be raised on the <a href=\"/safeguarding/\">Safeguarding page</a>.</p></section>"
+ },
+ {
+  "slug": "donate-to-childrens-home-kenya",
+  "title": "Donate to a Children's Home in Kenya",
+  "order": 72,
+  "seo_title": "Donate to a Children's Home in Kenya | M-Pesa, Food, School",
+  "seo_desc": "Give to Smile Community Centre Children's Home in Nairobi by M-Pesa, food, clothes or school supplies. What is needed now and how to give safely.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "f96d16b",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:feeding-tables",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "a08c8a0",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "e0f021c",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "44f27d8",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Donate",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "08ef00b",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Donate to a Children's Home in Kenya",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "84e812f",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Every way to give to Smile Community Centre in Nairobi, from M-Pesa to food and school supplies, and how to give with confidence.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "00b972f",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "bc591da",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "45c6d9b",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"donate-to-childrens-home-kenya\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Donate</p><h1>Donate to a Children&#x27;s Home in Kenya</h1><p>Every way to give to Smile Community Centre in Nairobi, from M-Pesa to food and school supplies, and how to give with confidence.</p></section><section><p>You can donate to Smile Community Centre Children&#x27;s Home in Kayole, Nairobi by M-Pesa Paybill , account , or with the other options on the Donate page. Gifts pay for daily meals, clean water, school fees and medical care. Food, clothes and school supplies are also welcome; please call  first.</p><h2>Give by M-Pesa</h2><ol><li>Open M-Pesa and choose <strong>Lipa na M-Pesa</strong>, then <strong>Pay Bill</strong>.</li><li>Business number: <strong></strong></li><li>Account number: <strong></strong></li><li>Enter the amount and your PIN, then confirm.</li></ol><p>Keep your confirmation SMS. To have the centre confirm receipt, send your reference through the form on the <a href=\"/donate/\">Donate page</a>.</p><h2>Where help is needed now</h2><ul><li><strong>School fees and learning materials</strong> so children do not miss school.</li><li><strong>Clean water:</strong> water reaches Soweto about once a week, so tanks must be refilled.</li><li><strong>Daily meals and school supplies</strong> for the children in care.</li><li><strong>Medical care</strong> for children who arrive needing urgent treatment.</li></ul><h2>Give food, clothes or supplies</h2><p>Useful items include flour, cereals and cooking essentials; clean clothes and shoes in suitable sizes; bedding; toiletries and sanitary products; textbooks, exercise books and stationery. Needs change, so call or WhatsApp  before buying or delivering. Smile does not sell donated goods; extra items go to families in need during outreach.</p><h2>Regular and international giving</h2><p>Regular gifts help the centre plan meals and school fees through the year: contact Smile to arrange one. Supporters abroad can use the options on the <a href=\"/donate/\">Donate page</a> or contact the centre to agree the best way to send funds.</p><h2>Give with confidence</h2><p>Use only the official details on smilecommunitycentre.org, keep your confirmation and ask the centre to confirm receipt. Donations are used for the daily care of the children and the community programmes, or for the area you request, such as education or meals.</p></section>"
+ },
+ {
+  "slug": "sponsor-childrens-education-kenya",
+  "title": "Sponsor a Child's Education in Kenya",
+  "order": 73,
+  "seo_title": "Sponsor a Child's Education in Kenya | School Fees | Smile",
+  "seo_desc": "Keep children in Kayole, Nairobi in school: school fees, uniforms, books and mentoring at Smile Community Centre. How education support works.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "a28206f",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:edu-uniforms",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "8bf64d1",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "86fc4cb",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "56e00df",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Education support",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "3de6417",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Sponsor a Child's Education in Kenya",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "23f0038",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>How your support keeps children at Smile Community Centre in school, from primary to secondary and beyond.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "144499a",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "baaec0c",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "5fb8865",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"sponsor-childrens-education-kenya\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Education support</p><h1>Sponsor a Child&#x27;s Education in Kenya</h1><p>How your support keeps children at Smile Community Centre in school, from primary to secondary and beyond.</p></section><section><p>You can support children&#x27;s education in Kenya through Smile Community Centre&#x27;s education programme in Kayole, Nairobi. Gifts pay school fees and required school costs, uniforms, textbooks and stationery for the children in the centre&#x27;s care, and help young people move on to college, technical training and work.</p><h2>Why it matters</h2><p>In Nairobi's informal settlements, poverty and difficult living conditions make it hard for children to stay in school. Every child in Smile's care is enrolled in school, and the education programme helps them stay there. The centre began in an iron-sheet room where children studied at night by kerosene lamp.</p><h2>What your support pays for</h2><ul><li>School fees and required school costs</li><li>Uniforms and shoes</li><li>Textbooks, exercise books, pens and other stationery</li><li>Tutoring and mentoring by approved volunteers</li></ul><h2>From secondary school to university</h2><p>Two of the first teenagers Smile cared for completed secondary school and qualified for university. Former residents continue their studies through scholarships, well-wishers and part-time work. Smile's core support covers primary and secondary school, and the centre is looking for partners to help young people into college, technical training and work.</p><h2>How sponsorship works</h2><p>Smile currently offers general education support: your gift goes to the education programme for the children in care, or to education specifically if you say so on the Donate form. Companies and foundations can agree a structured education partnership with reporting.</p></section>"
+ },
+ {
+  "slug": "volunteer-at-childrens-home-nairobi",
+  "title": "Volunteer at a Children's Home in Nairobi",
+  "order": 74,
+  "seo_title": "Volunteer and Visit a Children's Home in Nairobi | Groups",
+  "seo_desc": "Volunteer, visit or bring a school, church, university or company group to Smile Community Centre, Kayole. Requirements, safeguarding and how to apply.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "f26217e",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:sports-court",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "845ea16",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "3ca11a3",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "21a2187",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Volunteer and visit",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "a3fc1fb",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Volunteer and Visit a Children's Home in Nairobi",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "cbde2b4",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>How individuals, professionals and groups can volunteer or visit Smile Community Centre, safely and by arrangement.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "50af4e8",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "bdd6644",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "25f0d24",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"volunteer-at-childrens-home-nairobi\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Volunteer and visit</p><h1>Volunteer and Visit a Children&#x27;s Home in Nairobi</h1><p>How individuals, professionals and groups can volunteer or visit Smile Community Centre, safely and by arrangement.</p></section><section><p>To volunteer at Smile Community Centre Children&#x27;s Home in Kayole, Nairobi, send an enquiry through the Volunteer page. Opportunities are considered periodically, depending on the centre&#x27;s needs, capacity and safeguarding requirements. Volunteers are 18 or over, sign a volunteer agreement and code of conduct, and work under staff supervision.</p><h2>Ways to help</h2><ul><li>Teaching, tutoring and mentoring</li><li>Counselling and health care (qualified professionals)</li><li>Sports coaching and youth activities</li><li>Proposal writing, record keeping and fundraising</li><li>Cooking, cleaning and daily care alongside staff</li></ul><h2>Groups: schools, churches, universities and companies</h2><p>Groups can request an organised visit, a feeding day, an education drive or a corporate volunteering day. Past visitors include university volunteers, the Rotary Club, IEBC staff, the AFC Leopards fans Kayole branch and volunteer doctors. Visits are booked in advance through the <a href=\"/contact-us/\">visit request form</a>.</p><h2>International volunteers</h2><p>International volunteer enquiries are considered periodically. Any arrangement must follow Kenyan immigration requirements, the centre's application process and its safeguarding rules. Please ask before booking travel; details are on the <a href=\"/volunteer/\">Volunteer page</a>.</p><h2>Safeguarding and conduct</h2><ul><li>Never be alone with a child out of sight of staff.</li><li>Never photograph, film or post about children without the centre's permission.</li><li>Never share children's names, locations or stories online, or give children personal contact details.</li><li>Report any concern about a child's safety to management immediately.</li></ul><p>References or a police clearance certificate may be requested.</p><h2>Planning a visit</h2><p>Tell the centre how many people are coming and what you plan to bring. Helpful items are food, clean water, school supplies, toiletries and clean clothes in the sizes needed. Visits fit around the children's school and daily routine.</p></section>"
+ },
+ {
+  "slug": "feeding-programme-for-children-nairobi",
+  "title": "Feeding Programme for Children in Nairobi",
+  "order": 75,
+  "seo_title": "Donate Food: Feeding Programme for Children in Nairobi",
+  "seo_desc": "Daily meals at Smile Community Centre and community feeding days in Soweto and Kayole, Nairobi. What food is needed and how to give or run a feeding day.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "10898f3",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:feeding2",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "2901ad3",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "d3b3485",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "6c44eab",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Feeding programme",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "0963f7b",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Feeding Programme for Children in Nairobi",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "f128e3b",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Daily meals for the children in our home and community feeding in Soweto and Kayole when food is donated.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b63f709",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "42d35e2",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "08e2635",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"feeding-programme-for-children-nairobi\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Feeding programme</p><h1>Feeding Programme for Children in Nairobi</h1><p>Daily meals for the children in our home and community feeding in Soweto and Kayole when food is donated.</p></section><section><p>Smile Community Centre feeds the children in its home every day and runs a community feeding programme in Soweto and Kayole, Nairobi, when enough food is donated. You can help by giving money for food and clean water, donating flour, cereals and cooking essentials, or organising a feeding day with your group.</p><h2>Why meals matter</h2><p>Malnutrition is common among children in informal settlements and affects both growth and learning. Many families struggle to afford a single meal a day. A reliable meal helps children concentrate in school and stay healthy.</p><h2>How the community programme works</h2><p>The programme runs seasonally with the support of well-wishers and mainly reaches women and children who cannot afford a meal, working alongside other children's homes in Kayole, Donholm and Soweto. When enough food is donated, families come to the centre for a meal and receive cereals or flour to take home. Smile also gives food support to widows and single parents.</p><h2>What to give</h2><ul><li>Money for food and clean water (water reaches Soweto about once a week)</li><li>Flour, cereals and other dry foods</li><li>Cooking oil and cooking essentials</li></ul><p>Please call or WhatsApp  before delivering to confirm what is needed.</p><h2>Organise a feeding day</h2><p>Companies, churches, schools and groups can organise a feeding day, arranged in advance with the centre and following its safeguarding rules. The centre hopes to run the programme regularly and to reach Sabasaba, Kayole One and Matopeni, which depends on steady support.</p></section>"
+ },
+ {
+  "slug": "child-health-and-wellbeing-kenya",
+  "title": "Child Health and Wellbeing in Kenya",
+  "order": 76,
+  "seo_title": "Child Health and Wellbeing in Kenya | Medical Care | Smile",
+  "seo_desc": "Medical care, counselling, HIV/AIDS support and clean water for vulnerable children at Smile Community Centre, Nairobi. How to support children's health.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "c0c7582",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:hygiene-kits",
+      "id": ""
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "be38747",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "49e3d9a",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "76a184b",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Health and wellbeing",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "8c69135",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Child Health and Wellbeing in Kenya",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "2e094e6",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Medical care, counselling, clean water and play for the children in our care and families in Soweto and Kayole.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0a3c49c",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "fc289e9",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "e4b811e",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"child-health-and-wellbeing-kenya\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Health and wellbeing</p><h1>Child Health and Wellbeing in Kenya</h1><p>Medical care, counselling, clean water and play for the children in our care and families in Soweto and Kayole.</p></section><section><p>Smile Community Centre makes sure every child in its care in Kayole, Nairobi receives medical care and is linked to health facilities. It offers counselling, HIV/AIDS support and referrals, works to keep clean water available, and uses sports and play for wellbeing. Gifts towards medical care help children who arrive needing urgent treatment.</p><h2>Medical care</h2><p>Some children arrive needing urgent treatment. Smile makes sure each child receives medical care and is linked to health facilities, and volunteer doctors have supported the children. Qualified health professionals can enquire about volunteering.</p><h2>HIV/AIDS counselling and support</h2><p>Children orphaned or affected by HIV/AIDS receive counselling, shelter, education, food and referrals for group therapy and medical care. Women affected by abuse are referred for counselling and other help within the centre's reach; Smile does not provide shelter for adults. The red ribbon in Smile's logo represents its solidarity with affected families.</p><h2>Clean water and hygiene</h2><p>Clean water is a constant challenge in Soweto. Water arrives about once a week and barely fills the centre's 1,500-litre and 3,000-litre tanks, which are used for drinking, cooking and hygiene. Toiletries, sanitary products and hygiene kits are useful donations.</p><h2>Wellbeing, play and sport</h2><p>Football, basketball and play build confidence, teamwork and a sense of belonging. See <a href=\"/sports/\">sports and talent</a>.</p></section>"
  }
 ]

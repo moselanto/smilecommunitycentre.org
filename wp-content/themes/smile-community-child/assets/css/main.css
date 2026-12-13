@@ -1829,3 +1829,34 @@ a.skip-link.screen-reader-text:not(.smile-skip-link):not(:focus) { position: abs
    size never decides the layout. Looks the same: the photo still fills the box (object-fit: cover). */
 .smile-pcard .elementor-widget-image.smile-pcard__img { position: relative; aspect-ratio: 16 / 11; overflow: hidden; }
 .smile-pcard .elementor-widget-image.smile-pcard__img > img, .smile-pcard .elementor-widget-image.smile-pcard__img > a > img, .smile-pcard .elementor-widget-image.smile-pcard__img > .elementor-widget-container > img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; }
+
+/* 2.55.0 FAQ Knowledge Centre (inc/knowledge-centre.php) */
+.smile-kc{max-width:860px;margin-inline:auto}
+.smile-kc h2{margin:2.2rem 0 1rem}
+.smile-kc-answer{border-left:4px solid var(--smile-teal,#146C3C);background:#f6faf8;padding:1rem 1.25rem;border-radius:0 12px 12px 0;font-size:1.08rem;margin-bottom:1.5rem}
+.smile-kc-answer p{margin:0}
+.smile-kc-urgent{background:#fff6e0;border-radius:12px;padding:.9rem 1.1rem;margin-bottom:1.5rem}
+.smile-kc-toc{background:#f6faf8;border-radius:12px;padding:1rem 1.25rem}
+.smile-kc-toc__h{font-size:1.1rem;margin:0 0 .5rem}
+.smile-kc-toc ol{margin:0;padding-left:1.25rem;columns:2;column-gap:2rem}
+.smile-kc-toc li{margin:.2rem 0;break-inside:avoid}
+.smile-kc-section{scroll-margin-top:96px}
+.smile-kc-faq{border-bottom:1px solid #e3e8e5}
+.smile-kc-faq>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;min-height:48px}
+.smile-kc-faq>summary::-webkit-details-marker{display:none}
+.smile-kc-faq>summary::after{content:"+";font-size:1.5rem;line-height:1;flex:none}
+.smile-kc-faq[open]>summary::after{content:"\2212"}
+.smile-kc-faq>summary:focus-visible{outline:3px solid var(--smile-sun,#F2B705);outline-offset:2px}
+.smile-kc-faq__q{font-size:1.05rem;margin:0;font-family:inherit;font-weight:700}
+.smile-kc-faq__a{padding:0 0 1rem}
+.smile-kc-faq__a p{margin:0 0 .6rem}
+.smile-kc-faq__more a{font-weight:700;text-decoration:underline}
+.smile-kc-block ul,.smile-kc-block ol{padding-left:1.25rem}
+.smile-kc-actions{margin:2rem 0}
+.smile-kc-guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem 1.5rem;padding-left:1.25rem}
+.smile-kc-reviewed{font-size:.9rem;opacity:.8;margin-top:2rem}
+.smile-home-intro{margin-inline:auto;text-align:center}
+.smile-home-intro__h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 1rem}
+.smile-home-intro__links{list-style:none;padding:0;margin:1.25rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem}
+.smile-home-intro__links a{font-weight:700;text-decoration:underline}
+@media (max-width:640px){.smile-kc-toc ol{columns:1}}

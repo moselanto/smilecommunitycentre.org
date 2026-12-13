@@ -3000,6 +3000,138 @@
 "section": "smile_intl"
 },
 {
+"text": "Worried about a child right now?",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_centre"
+},
+{
+"text": "Call 116 (Childline Kenya, free, 24 hours) or the police on 999 or 112.",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_centre"
+},
+{
+"text": "FAQ sections",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_centre"
+},
+{
+"text": "Jump to a topic",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_centre"
+},
+{
+"text": "Guides",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_centre"
+},
+{
+"text": "Last reviewed:",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_reviewed"
+},
+{
+"text": "Questions people ask",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_list"
+},
+{
+"text": "See all frequently asked questions",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_faq_list"
+},
+{
+"text": "Related guides",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_landing"
+},
+{
+"text": "About our home in Kayole",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Ways to give",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Volunteer or visit",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Questions and answers",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Children’s Home in Nairobi, Kenya – Smile Community Centre",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Smile Community Centre is a children’s home in Soweto, Kayole, Nairobi, Kenya, supporting orphaned and vulnerable children through safe shelter, education, daily meals, healthcare and child development programmes. Since 2009, the centre has worked to give children opportunities to grow, learn and build brighter futures.",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Through its education, feeding, child care, health and community outreach work, Smile welcomes individuals, families, businesses, churches and organisations who want to support vulnerable children in Nairobi and across Kenya: by donating, volunteering, visiting by arrangement or partnering with the centre.",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_sc_home_intro"
+},
+{
+"text": "Smile facts to confirm",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_admin_menu"
+},
+{
+"text": "Smile facts",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_admin_menu"
+},
+{
+"text": "Saved. Clear the page cache if a change does not show.",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_admin_page"
+},
+{
+"text": "These statements stay hidden on the website and in search data until the centre confirms them. Tick a box only when the named person has confirmed the fact in writing.",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_admin_page"
+},
+{
+"text": "Confirm with:",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_admin_page"
+},
+{
+"text": "TU-K article URL",
+"domain": "smile-community",
+"file": "inc/knowledge-centre.php",
+"section": "smile_kc_admin_page"
+},
+{
 "text": "Update pages, stories and photos",
 "domain": "smile-community",
 "file": "inc/login.php",
@@ -3114,7 +3246,7 @@
 "section": "smile_login_gettext"
 },
 {
-"text": "Smile Community Centre Children's Home in Soweto, Kayole, Nairobi gives orphaned and vulnerable children shelter, daily meals, education and care. Donate, volunteer or partner with us.",
+"text": "Children's home in Soweto, Kayole, Nairobi giving orphaned and vulnerable children shelter, daily meals, schooling and healthcare. Donate, partner or visit.",
 "domain": "smile-community",
 "file": "inc/seo.php",
 "section": "smile_seo_description"

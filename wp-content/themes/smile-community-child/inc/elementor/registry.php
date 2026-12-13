@@ -2646,6 +2646,75 @@ return array(
 		'images' => array(),
 	),
 	array(
+		'tag' => 'smile_faq_centre',
+		'title' => 'Faq centre',
+		'group' => 'Sections',
+		'file' => 'inc/knowledge-centre.php',
+		'atts' => array(),
+		'texts' => array(
+			array(
+				'k' => 'c11e3290d3d7af18',
+				'd' => 'smile-community',
+				't' => 'Worried about a child right now?',
+			),
+			array(
+				'k' => 'cfde6387b1bea082',
+				'd' => 'smile-community',
+				't' => 'Call 116 (Childline Kenya, free, 24 hours) or the police on 999 or 112.',
+			),
+			array(
+				'k' => 'f532a7360df094ab',
+				'd' => 'smile-community',
+				't' => 'FAQ sections',
+			),
+			array(
+				'k' => 'ed7ada3fd75762f0',
+				'd' => 'smile-community',
+				't' => 'Jump to a topic',
+			),
+			array(
+				'k' => '2f24ebee707330dc',
+				'd' => 'smile-community',
+				't' => 'Guides',
+			),
+			array(
+				'k' => '6142a719a737cf5a',
+				'd' => 'smile-community',
+				't' => 'Last reviewed:',
+			),
+		),
+		'images' => array(),
+	),
+	array(
+		'tag' => 'smile_faq_list',
+		'title' => 'Faq list',
+		'group' => 'Sections',
+		'file' => 'inc/knowledge-centre.php',
+		'atts' => array(
+			array(
+				'n' => 'page',
+				'v' => '',
+			),
+			array(
+				'n' => 'title',
+				'v' => 'Questions people ask',
+			),
+		),
+		'texts' => array(
+			array(
+				'k' => 'c3617da44dd69373',
+				'd' => 'smile-community',
+				't' => 'Questions people ask',
+			),
+			array(
+				'k' => 'f7ef089b8f553380',
+				'd' => 'smile-community',
+				't' => 'See all frequently asked questions',
+			),
+		),
+		'images' => array(),
+	),
+	array(
 		'tag' => 'smile_form',
 		'title' => 'Enquiry form',
 		'group' => 'Sections',
@@ -4125,6 +4194,51 @@ return array(
 		'images' => array(),
 	),
 	array(
+		'tag' => 'smile_home_intro',
+		'title' => 'Home intro',
+		'group' => 'Sections',
+		'file' => 'inc/knowledge-centre.php',
+		'atts' => array(),
+		'texts' => array(
+			array(
+				'k' => '3001d7e426edf0cc',
+				'd' => 'smile-community',
+				't' => 'About our home in Kayole',
+			),
+			array(
+				'k' => '36ac21c89c27af88',
+				'd' => 'smile-community',
+				't' => 'Ways to give',
+			),
+			array(
+				'k' => '508d83fedc71ee07',
+				'd' => 'smile-community',
+				't' => 'Volunteer or visit',
+			),
+			array(
+				'k' => '4d63a2b43290c587',
+				'd' => 'smile-community',
+				't' => 'Questions and answers',
+			),
+			array(
+				'k' => '0342976ba86e7d3a',
+				'd' => 'smile-community',
+				't' => 'Children’s Home in Nairobi, Kenya – Smile Community Centre',
+			),
+			array(
+				'k' => '637ca70c4e7a3fd6',
+				'd' => 'smile-community',
+				't' => 'Smile Community Centre is a children’s home in Soweto, Kayole, Nairobi, Kenya, supporting orphaned and vulnerable children through safe shelter, education, daily meals, healthcare and child development programmes. Since 2009, the centre has worked to give children opportunities to grow, learn and build brighter futures.',
+			),
+			array(
+				'k' => '37c4c782598b17c5',
+				'd' => 'smile-community',
+				't' => 'Through its education, feeding, child care, health and community outreach work, Smile welcomes individuals, families, businesses, churches and organisations who want to support vulnerable children in Nairobi and across Kenya: by donating, volunteering, visiting by arrangement or partnering with the centre.',
+			),
+		),
+		'images' => array(),
+	),
+	array(
 		'tag' => 'smile_icon',
 		'title' => 'Icon',
 		'group' => 'Sections',
@@ -4136,6 +4250,55 @@ return array(
 			),
 		),
 		'texts' => array(),
+		'images' => array(),
+	),
+	array(
+		'tag' => 'smile_kc_fact',
+		'title' => 'Kc fact',
+		'group' => 'Sections',
+		'file' => 'inc/knowledge-centre.php',
+		'atts' => array(
+			array(
+				'n' => 'key',
+				'v' => '',
+			),
+		),
+		'texts' => array(),
+		'images' => array(),
+	),
+	array(
+		'tag' => 'smile_landing',
+		'title' => 'Landing',
+		'group' => 'Sections',
+		'file' => 'inc/knowledge-centre.php',
+		'atts' => array(
+			array(
+				'n' => 'slug',
+				'v' => '',
+			),
+		),
+		'texts' => array(
+			array(
+				'k' => '924c7fa0a73b0439',
+				'd' => 'smile-community',
+				't' => 'Related guides',
+			),
+			array(
+				'k' => 'c3617da44dd69373',
+				'd' => 'smile-community',
+				't' => 'Questions people ask',
+			),
+			array(
+				'k' => 'f7ef089b8f553380',
+				'd' => 'smile-community',
+				't' => 'See all frequently asked questions',
+			),
+			array(
+				'k' => '6142a719a737cf5a',
+				'd' => 'smile-community',
+				't' => 'Last reviewed:',
+			),
+		),
 		'images' => array(),
 	),
 	array(

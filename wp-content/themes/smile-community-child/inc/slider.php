@@ -214,7 +214,7 @@ function smile_hero_slider() {
 					<div class="smile-slide__shade" aria-hidden="true"></div>
 					<div class="smile-container smile-slide__content">
 						<p class="smile-slide__eyebrow"><?php echo esc_html( $s['eyebrow'] ); ?></p>
-						<?php $tag = 0 === $i ? 'h1' : 'h2'; ?>
+						<?php $tag = ( 0 === $i && ! ( function_exists( 'smile_kc_home_has_intro' ) && smile_kc_home_has_intro() ) ) ? 'h1' : 'h2'; // 2.55.0: the Home intro carries the H1 when present. ?>
 						<<?php echo esc_html( $tag ); ?> class="smile-slide__title"><?php
 						if ( 'split' === $s['layout'] ) {
 							$lines = preg_split( '/(?<=[.!?])\s+/', trim( $s['title'] ) );

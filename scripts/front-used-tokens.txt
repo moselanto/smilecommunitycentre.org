@@ -666,6 +666,10 @@ smile-help4__notice
 smile-help4__text
 smile-help4__title
 smile-home-css
+smile-home-intro
+smile-home-intro-sec
+smile-home-intro__h1
+smile-home-intro__links
 smile-ico
 smile-icon
 smile-intro2

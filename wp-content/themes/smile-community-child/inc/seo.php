@@ -257,7 +257,7 @@ function smile_seo_page_type() {
 			'gallery'      => 'CollectionPage',
 		);
 		if ( isset( $map[ $slug ] ) ) {
-			return 'faq-page' === $slug ? 'WebPage' : $map[ $slug ]; // FAQ rich results are limited to authoritative sites; plain WebPage is accurate.
+			return 'faq-page' === $slug ? 'WebPage' : $map[ $slug ]; // 2.55.0: inc/knowledge-centre.php turns the FAQ page node into [WebPage, FAQPage] with the visible questions.
 		}
 	}
 	return 'WebPage';

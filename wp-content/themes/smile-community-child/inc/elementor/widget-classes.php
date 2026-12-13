@@ -225,6 +225,16 @@ final class Smile_EW_donate_form extends Smile_Elementor_Section_Widget {
 	const TAG = 'smile_donate_form';
 }
 
+/** Smile widget: Faq centre. */
+final class Smile_EW_faq_centre extends Smile_Elementor_Section_Widget {
+	const TAG = 'smile_faq_centre';
+}
+
+/** Smile widget: Faq list. */
+final class Smile_EW_faq_list extends Smile_Elementor_Section_Widget {
+	const TAG = 'smile_faq_list';
+}
+
 /** Smile widget: Enquiry form. */
 final class Smile_EW_form extends Smile_Elementor_Section_Widget {
 	const TAG = 'smile_form';
@@ -260,9 +270,24 @@ final class Smile_EW_hero_slider extends Smile_Elementor_Section_Widget {
 	const TAG = 'smile_hero_slider';
 }
 
+/** Smile widget: Home intro. */
+final class Smile_EW_home_intro extends Smile_Elementor_Section_Widget {
+	const TAG = 'smile_home_intro';
+}
+
 /** Smile widget: Icon. */
 final class Smile_EW_icon extends Smile_Elementor_Section_Widget {
 	const TAG = 'smile_icon';
+}
+
+/** Smile widget: Kc fact. */
+final class Smile_EW_kc_fact extends Smile_Elementor_Section_Widget {
+	const TAG = 'smile_kc_fact';
+}
+
+/** Smile widget: Landing. */
+final class Smile_EW_landing extends Smile_Elementor_Section_Widget {
+	const TAG = 'smile_landing';
 }
 
 /** Smile widget: Latest posts. */
