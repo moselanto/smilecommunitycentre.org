@@ -153,7 +153,7 @@
         "id": "347e2be",
         "elType": "widget",
         "settings": {
-         "editor": "<p>At Smile Community Centre, we align with Kenya’s Care Reform Strategy by prioritising family and community-based care for orphaned, abandoned and vulnerable children. We work with child protection partners to identify and rescue children at risk, providing a safe shelter, education, nutritious meals and essential healthcare while supporting their long-term wellbeing.</p><p>Some of the first children supported by Smile have gone on to university and employment. With help from people like you, we can continue providing care and opportunities for children who need them.</p><div hidden=\"\" data-jw-selection-toolbar=\"\"> </div>"
+         "editor": "<p class=\"smile-lead\">Smile Community Centre gives orphaned, abandoned and vulnerable children in Soweto, Kayole, Nairobi a safe, caring home. In line with Kenya's national care reform, we put family and community-based care first and work alongside children's officers and child protection partners to keep every child safe.</p><p>Each child receives schooling, nutritious meals and healthcare, with the long-term support they need to grow with confidence. Some of the first children we cared for have gone on to university and employment.</p>"
         },
         "elements": [],
         "widgetType": "text-editor"
@@ -162,7 +162,7 @@
         "id": "c8d09b8",
         "elType": "widget",
         "settings": {
-         "editor": "<ul><li>Children referred by children’s officers, local chiefs and the police</li><li>A safe place to stay, nutritious meals and schooling</li><li>Access to essential healthcare</li></ul>",
+         "editor": "<ul><li>Referrals from children's officers, local chiefs and the police</li><li>Safe accommodation, nutritious meals and schooling</li><li>Healthcare and long-term wellbeing support</li></ul>",
          "_css_classes": "smile-ticks"
         },
         "elements": [],
@@ -179,6 +179,21 @@
           "nofollow": ""
          },
          "_css_classes": "smile-btn-el smile-btn-el--teal"
+        },
+        "elements": [],
+        "widgetType": "button"
+       },
+       {
+        "id": "5a56b01",
+        "elType": "widget",
+        "settings": {
+         "text": "Support a Child",
+         "link": {
+          "url": "/donate/",
+          "is_external": "",
+          "nofollow": ""
+         },
+         "_css_classes": "smile-btn-el smile-btn-el--ghost"
         },
         "elements": [],
         "widgetType": "button"

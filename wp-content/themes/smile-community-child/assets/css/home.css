@@ -1844,3 +1844,36 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
 	.smile-slider .smile-slide--split .smile-slide__eyebrow { height: 1.1em; line-height: 1.1 !important; white-space: nowrap; overflow: visible; }
 	.smile-slider .smile-slide__note { height: 1em; line-height: 1 !important; white-space: nowrap; overflow: visible; }
 }
+
+/* 2.56.0: "A home, care and opportunity" (790dc57) rebalanced. The text column was much
+   taller than the photo, so the photo floated low with empty space top-right. Now a
+   52/48 split, both columns centred, a 4/5 framed photo that matches the text height,
+   the badge anchored bottom-left over the frame and one vertical rhythm for the text. */
+.smile-intro2 .smile-eyebrow { margin-bottom: 0 !important; }
+.smile-intro2 .smile-eyebrow .elementor-heading-title { margin: 0 0 1rem !important; }
+.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title { font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem) !important; line-height: 1.1 !important; max-width: 17ch; margin: 0 0 1.25rem !important; text-wrap: balance; }
+.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) .elementor-heading-title em { display: block; }
+.smile-intro2 .elementor-widget-heading, .smile-intro2 .elementor-widget-text-editor { margin-bottom: 0 !important; }
+.smile-intro2 .elementor-widget-text-editor:not(.smile-intro2__badge) p { max-width: 58ch; margin: 0 0 1rem !important; }
+.smile-intro2 .elementor-widget-text-editor:not(.smile-intro2__badge) p:last-child { margin-bottom: 0 !important; }
+.smile-intro2 p.smile-lead { font-size: clamp(1.15rem, 1.05rem + .3vw, 1.25rem) !important; line-height: 1.6 !important; color: #24312D !important; }
+.smile-intro2 p.smile-lead + p { font-size: 1rem !important; line-height: 1.7 !important; color: var(--smile-muted, #5B6B64) !important; }
+.smile-intro2 .smile-ticks ul { margin: 1.5rem 0 0 !important; max-width: 58ch; }
+.smile-intro2 .elementor-widget-button { margin-top: 1.75rem !important; }
+@media (min-width: 768px) {
+	.smile-intro2__text .elementor-widget-button { width: auto !important; flex: 0 0 auto !important; max-width: none; }
+	.smile-intro2__text .elementor-widget-button + .elementor-widget-button { margin-left: .75rem !important; }
+}
+@media (min-width: 1025px) {
+	.smile-intro2 > .elementor-container { align-items: center !important; }
+	.smile-intro2 > .elementor-container > .elementor-column:first-child { width: 52% !important; }
+	.smile-intro2 > .elementor-container > .elementor-column:last-child { width: 48% !important; }
+	.smile-intro2 > .elementor-container > .elementor-column { align-self: center !important; }
+	.smile-intro2__media > .elementor-widget-wrap { align-content: center; }
+	.smile-intro2__media .smile-photo, .smile-intro2__media .smile-photo .elementor-widget-container { width: 100%; }
+	.smile-intro2__media .smile-photo img { aspect-ratio: 4 / 5 !important; height: auto !important; max-height: none !important; object-fit: cover; }
+	.smile-intro2__badge { left: -1.5rem; bottom: 2.5rem; }
+}
+@media (max-width: 1024px) {
+	.smile-intro2__media .smile-photo img { max-height: 460px !important; }
+}

@@ -101,7 +101,145 @@ function smile_strip_editor_junk( $content ) {
 	if ( false === strpos( $content, 'jw-selection-toolbar' ) ) {
 		return $content;
 	}
-	return preg_replace( '#<div id="jw-selection-toolbar-host"[^>]*>\s*</div>#', '', $content );
+	$content = preg_replace( '#<div id="jw-selection-toolbar-host"[^>]*>\s*</div>#', '', $content );
+	// 2.56.0: the variant without an id (<div hidden="" data-jw-selection-toolbar="">&nbsp;</div>).
+	return preg_replace( '#<div\b[^>]*\bdata-jw-selection-toolbar\b[^>]*>(?:\s|&nbsp;|\xC2\xA0)*</div>#', '', $content );
 }
 add_filter( 'elementor/widget/render_content', 'smile_strip_editor_junk', 30 );
 add_filter( 'the_content', 'smile_strip_editor_junk', 30 );
+
+
+/* -------------------------------------------------------------------------
+ * 2.56.0: rebalance the Home "A home, care and opportunity" section
+ * (Elementor section 790dc57, .smile-intro2). One-off, versioned and
+ * idempotent, same pattern as smile_kc_setup() in 2.55.0: the previous
+ * _elementor_data is kept in post meta _smile_intro2_previous_elementor and
+ * only the widgets below are touched, by Elementor id. Missing ids are logged
+ * and skipped. Result: option smile_intro2_fix_log; stamp: smile_intro2_fix.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Target content for the intro section widgets (kept in step with demo/pages.json).
+ *
+ * @return array
+ */
+function smile_intro2_2560_targets() {
+	return array(
+		'text'   => '<p class="smile-lead">Smile Community Centre gives orphaned, abandoned and vulnerable children in Soweto, Kayole, Nairobi a safe, caring home. In line with Kenya\'s national care reform, we put family and community-based care first and work alongside children\'s officers and child protection partners to keep every child safe.</p><p>Each child receives schooling, nutritious meals and healthcare, with the long-term support they need to grow with confidence. Some of the first children we cared for have gone on to university and employment.</p>',
+		'ticks'  => '<ul><li>Referrals from children\'s officers, local chiefs and the police</li><li>Safe accommodation, nutritious meals and schooling</li><li>Healthcare and long-term wellbeing support</li></ul>',
+		'button' => array(
+			'id'         => '5a56b01',
+			'elType'     => 'widget',
+			'settings'   => array(
+				'text'         => 'Support a Child',
+				'link'         => array( 'url' => '/donate/', 'is_external' => '', 'nofollow' => '' ),
+				'_css_classes' => 'smile-btn-el smile-btn-el--ghost',
+			),
+			'elements'   => array(),
+			'widgetType' => 'button',
+		),
+	);
+}
+
+/**
+ * Apply the 2.56.0 changes to an Elementor tree (by reference).
+ *
+ * @param array $nodes Elementor elements.
+ * @param array $log   Log of what was done (by reference).
+ * @return bool True when something changed.
+ */
+function smile_intro2_2560_apply( array &$nodes, array &$log ) {
+	$t       = smile_intro2_2560_targets();
+	$changed = false;
+	foreach ( $nodes as $i => &$node ) {
+		if ( ! is_array( $node ) ) {
+			continue;
+		}
+		$id = isset( $node['id'] ) ? (string) $node['id'] : '';
+		if ( '347e2be' === $id ) {
+			$log['found'][] = $id;
+			if ( ( $node['settings']['editor'] ?? '' ) !== $t['text'] ) {
+				$node['settings']['editor'] = $t['text'];
+				$changed                    = true;
+			}
+		} elseif ( 'c8d09b8' === $id ) {
+			$log['found'][] = $id;
+			if ( ( $node['settings']['editor'] ?? '' ) !== $t['ticks'] ) {
+				$node['settings']['editor'] = $t['ticks'];
+				$changed                    = true;
+			}
+			$classes = trim( (string) ( $node['settings']['_css_classes'] ?? '' ) );
+			if ( ! preg_match( '/(^|\s)smile-ticks(\s|$)/', $classes ) ) {
+				$node['settings']['_css_classes'] = trim( $classes . ' smile-ticks' );
+				$changed                          = true;
+			}
+		}
+		if ( ! empty( $node['elements'] ) && is_array( $node['elements'] ) ) {
+			// Add "Support a Child" right after button 6034619, once.
+			$ids = array_map(
+				function ( $c ) {
+					return is_array( $c ) && isset( $c['id'] ) ? (string) $c['id'] : '';
+				},
+				$node['elements']
+			);
+			$at  = array_search( '6034619', $ids, true );
+			if ( false !== $at ) {
+				$log['found'][] = '6034619';
+				if ( ! in_array( $t['button']['id'], $ids, true ) ) {
+					array_splice( $node['elements'], $at + 1, 0, array( $t['button'] ) );
+					$changed = true;
+				}
+			}
+			if ( smile_intro2_2560_apply( $node['elements'], $log ) ) {
+				$changed = true;
+			}
+		}
+	}
+	unset( $node );
+	return $changed;
+}
+
+/**
+ * Run once per stamp for an administrator.
+ */
+function smile_intro2_fix_2560() {
+	$stamp = '2.56.0';
+	if ( get_option( 'smile_intro2_fix' ) === $stamp || ! current_user_can( 'manage_options' ) || ! apply_filters( 'smile_intro2_fix', true ) ) {
+		return;
+	}
+	$log     = array( 'found' => array(), 'missing' => array(), 'home' => '' );
+	$home_id = (int) get_option( 'page_on_front' );
+	$raw     = $home_id ? (string) get_post_meta( $home_id, '_elementor_data', true ) : '';
+	$tree    = $raw ? json_decode( $raw, true ) : null;
+	if ( ! is_array( $tree ) ) {
+		$log['home'] = 'skipped: no Elementor data on the front page';
+	} elseif ( false === strpos( $raw, '790dc57' ) ) {
+		$log['home'] = 'skipped: section 790dc57 not found';
+	} else {
+		$changed        = smile_intro2_2560_apply( $tree, $log );
+		$log['found']   = array_values( array_unique( $log['found'] ) );
+		$log['missing'] = array_values( array_diff( array( '347e2be', 'c8d09b8', '6034619' ), $log['found'] ) );
+		if ( $changed ) {
+			$new = wp_json_encode( $tree );
+			if ( $new && null !== json_decode( $new ) ) {
+				update_post_meta( $home_id, '_smile_intro2_previous_elementor', wp_slash( $raw ) );
+				update_post_meta( $home_id, '_elementor_data', wp_slash( $new ) );
+				delete_post_meta( $home_id, '_elementor_css' );
+				$log['home'] = 'updated';
+				if ( class_exists( '\Elementor\Plugin' ) ) {
+					\Elementor\Plugin::$instance->files_manager->clear_cache();
+				}
+				if ( function_exists( 'wp_cache_clear_cache' ) ) {
+					wp_cache_clear_cache();
+				}
+			} else {
+				$log['home'] = 'skipped: could not encode the new data';
+			}
+		} else {
+			$log['home'] = 'unchanged: already up to date or widgets missing';
+		}
+	}
+	update_option( 'smile_intro2_fix', $stamp, false );
+	update_option( 'smile_intro2_fix_log', array( 'time' => time(), 'log' => $log ), false );
+}
+add_action( 'admin_init', 'smile_intro2_fix_2560', 45 );
