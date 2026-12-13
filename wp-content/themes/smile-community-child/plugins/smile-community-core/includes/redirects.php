@@ -56,6 +56,21 @@ function smile_core_builtin_redirects() {
 		'/donate.html'                       => '/donate/',
 		'/contact.html'                      => '/contact-us/',
 		'/about.html'                        => '/about-us/',
+
+		// Search Console (13 Dec 2026): mistyped or truncated addresses of live posts (2.55.0 / Core 1.7.0).
+		'/5-things-to-do-while-visiting-a-childrnes-home/' => '/5-things-to-do-while-visiting-a-childrens-home/',
+		'/how-to-child-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/' => '/how-to-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/',
+		'/how-to-sponsor-a-child-in-kenya-a-doors-guide-to-real-lasting-impact/' => '/how-to-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/',
+		'/how-to-sponsor-a-child-in-kenya-a-real-lasting-impact/' => '/how-to-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/',
+		'/how-to-sponsor-a-child-in-kenya-a-last-impact/'        => '/how-to-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/',
+		'/how-to-sponsor-a-child-in-kenya/'                      => '/how-to-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/',
+		'/what-to-know-about-childrens-homes-in-nairobi/'        => '/what-you-need-to-know-about-childrens-homes-in-nairobi/',
+
+		// Short addresses people type for the knowledge centre pages.
+		'/faq/'                     => '/faq-page/',
+		'/faqs/'                    => '/faq-page/',
+		'/child-protection/'        => '/child-protection-in-kenya/',
+		'/childrens-home-nairobi/'  => '/childrens-home-in-nairobi/',
 	);
 
 	// Old sitemap files: point to the sitemap of the active SEO plugin. Only used
