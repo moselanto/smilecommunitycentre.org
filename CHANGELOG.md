@@ -2,6 +2,17 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.56.0 - 13 Dec 2026 (not yet deployed)
+
+Home section "A home, care and opportunity" (Elementor section `790dc57`, `.smile-intro2`) rebalanced so it reads as a professional, international editorial split.
+- **Problem (owner's screenshot):** the text column (eyebrow, 3-line H2, two long paragraphs, 3 ticks, 1 button) was much taller than the photo, so the photo floated low with empty space top-right; a stray empty box showed under the heading from a pasted browser-extension leftover (`<div hidden="" data-jw-selection-toolbar="">&nbsp;</div>`) in text widget `347e2be`.
+- **Content (same published facts, shorter):** `347e2be` is now a `smile-lead` paragraph plus one body paragraph (the leftover div is gone); `c8d09b8` ticks reworded ("Referrals from children's officers, local chiefs and the police", "Safe accommodation, nutritious meals and schooling", "Healthcare and long-term wellbeing support"); new button widget `5a56b01` "Support a Child" -> /donate/ (`smile-btn-el--ghost`) next to "Learn About Smile" (`6034619`). Eyebrow `d2346a3`, heading `43e0ae3` and the "Since 2016" badge `d88050b` are unchanged.
+- **Layout** (`assets/css/home.css`, end of file, scoped to `.smile-intro2`): desktop (>=1025px) 52/48 columns, both vertically centred; heading `clamp(2rem, 1.4rem + 2vw, 2.9rem)` with max-width 17ch so it sets on 2 lines (the `<em>` line on its own line); framed photo 4/5, object-fit cover, badge anchored bottom-left over the frame; rhythm eyebrow->heading 1rem, heading->lead 1.25rem, paragraphs 1rem, ticks 1.5rem top (max-width 58ch = paragraph width), buttons 1.75rem top; lead 1.15-1.25rem, body 1rem muted. Buttons share one row from 768px; the existing <=767px rules keep them stacked full width. Tablet/mobile: single column, photo after text, photo max-height 460px. Brand colours, sun-yellow frame and existing mobile behaviour unchanged.
+- **One-off Home upgrade** (`inc/content-fixes.php`, `smile_intro2_fix_2560()`, admin_init priority 45, after the 2.55.0 setup): runs once for an administrator (stamp option `smile_intro2_fix` = `2.56.0`), touches only widgets `347e2be`, `c8d09b8` and the new `5a56b01` (inserted once after `6034619`) by Elementor id, backs up the previous `_elementor_data` in post meta `_smile_intro2_previous_elementor`, clears Elementor CSS and the page cache. Missing section or widget ids are logged in option `smile_intro2_fix_log` and skipped; nothing breaks. Filter `smile_intro2_fix` (return false) switches it off. No "Apply latest design" needed.
+- **Render-time safety net:** `smile_strip_editor_junk()` also strips the id-less `data-jw-selection-toolbar` variant of the extension leftover.
+- `demo/pages.json` Home updated to match, so fresh imports get the same section.
+- Build: `rcssmin`/`rjsmin` and PHP were unavailable in the build sandbox (offline), so the new CSS block was minified and appended to `assets/build/home.min.css` by hand (it is the last block of `home.css`, so the result matches a full rebuild); the purged front CSS and critical CSS were then rebuilt by the normal scripts. PHP lint not run: run `php -l inc/content-fixes.php` on staging/CI.
+
 ## 2.55.0 / Core 1.7.0 - 13 Dec 2026 (not yet deployed)
 
 FAQ Knowledge Centre from Moses's strategy ("smile 2.docx", `docs/strategy/FAQ-STRATEGY-SOURCE.md`). Full record: `docs/FAQ-KNOWLEDGE-CENTRE.md`.
