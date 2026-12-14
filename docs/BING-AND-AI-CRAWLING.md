@@ -294,3 +294,55 @@ Built and committed; zip saved to the Library (Smile Community Centre/releases/s
 - Re-test 11:30 EAT: GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot still **403** on /llms.txt.
 - cPanel sign-in (https://smilecommunitycentre.org:2083) was cancelled, so ModSecurity/Imunify360 was not checked
   and no VivaWebHost ticket was opened. Needs the hosting login or Moses/Peter to send the ticket text above.
+
+## 2026-12-14 ~11:40 EAT - Which layer returns the AI-crawler 403 (outside tests only)
+
+### Confirmed
+- Server: 217.174.152.175, reverse DNS **leader.vivawebhost.com** (VivaWebHost shared cPanel server). Header
+  `Server: Apache`, HTTP/2. No Cloudflare/CDN, LiteSpeed or Imunify WebShield headers.
+- It is a **user-agent rule**, not an IP block: from the same IP, a browser UA gets 200 seconds before/after.
+- Matching is **case-insensitive substring**. Same request to /robots.txt:
+  - **403:** GPTBot (also `gptbot` and bare `GPTBot`), OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User,
+    Amazonbot, meta-externalagent, MJ12bot, DotBot, and an **empty** user agent.
+  - **200:** GPT, ChatGPT, "openai", openai.com URL, Perplexity, perplexity.ai URL, ClaudeBot, Claude-User,
+    anthropic-ai, Claude-Web, CCBot, Google-Extended, Bytespider, Applebot-Extended, Diffbot, cohere-ai, YouBot,
+    PetalBot, AhrefsBot, SemrushBot, Scrapy, python-requests, curl, Googlebot, bingbot, DuckAssistBot, MistralAI-User.
+  So it is a fixed host-side "bad / aggressive bot" list, not a general AI-bot block.
+- The refusal happens **in Apache before the file or PHP handler**: existing static files
+  (/wp-includes/js/jquery/jquery.min.js, the theme style.css) return WordPress's 404 page to GPTBot instead of the file.
+- **Smoking gun:** `http://smilecommunitycentre.org/robots.txt` with GPTBot returns `301 -> https://smilecommunitycentre.org/403.shtml`.
+  Apache denied the request and served the server-level **`ErrorDocument 403 /403.shtml`** (cPanel default; not in our
+  .htaccess). On HTTPS that file does not exist (browser gets 404 for /403.shtml), so WordPress's rewrite rule picks
+  up the error-document request and renders the original URL with status 403 - which is why the 403 bodies looked
+  like normal WordPress pages and static files came back as 404.
+- Not WordPress, the theme, Smile Core, Rank Math or .htaccess (no user-agent rules anywhere; static files affected).
+
+### Likely (cannot be told apart from outside)
+1. **Most likely - a ModSecurity rule on the server**, either an Imunify360/CloudLinux custom rule using a crawler
+   blacklist file (CloudLinux KB pattern: `SecRule REQUEST_HEADERS:User-Agent "@pmFromFile custom-crawlers-bl.data"
+   ... deny,status:403`, case-insensitive phrase match) or the host's own WAF "bad bots" rule set. The empty-UA block is
+   typical of WAF rule sets.
+2. **Possible - an Apache access rule** in the global/vhost config (`SetEnvIfNoCase User-Agent ... bad_bot` +
+   `Require not env bad_bot`), which logs `AH01797: client denied by server configuration`.
+3. **Ruled out:** Imunify's newer WordPress "AI Bot Management" layer (runs as a PHP mu-plugin so it cannot block
+   static files, answers 429 not 403, verifies bots by IP, and would not let ClaudeBot through while blocking GPTBot).
+- No public VivaWebHost documentation about bot blocking was found.
+
+### How to tell 1 from 2 (cPanel > Metrics > Errors, or ask the host)
+- `ModSecurity: Access denied with code 403 ... [id "..."]` -> ModSecurity / Imunify360 rule (gives the rule ID).
+- `AH01797: client denied by server configuration` -> Apache access-control list.
+
+### What to ask VivaWebHost (ticket text)
+> Hello, on smilecommunitycentre.org (server leader.vivawebhost.com, 217.174.152.175) every request whose User-Agent
+> contains GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot or Perplexity-User is refused with 403 before PHP runs.
+> Apache serves the ErrorDocument /403.shtml (over http it even redirects to https://smilecommunitycentre.org/403.shtml);
+> static files such as /wp-includes/js/jquery/jquery.min.js are refused too, so it is not WordPress or our .htaccess,
+> which has no user-agent rules. Amazonbot, meta-externalagent, MJ12bot, DotBot and empty user agents are refused the
+> same way, while ClaudeBot, CCBot, Bingbot and browsers get 200. Kindly:
+> 1. Tell us which layer and rule does this (ModSecurity / Imunify360 rule ID, a custom crawler blacklist, or an
+>    Apache "bad bot" list), as shown in the error log or ModSecurity audit log for our domain.
+> 2. Allow GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot and Perplexity-User for smilecommunitycentre.org
+>    (removing them from the list or disabling that rule ID for our domain only; limiting to OpenAI's and Perplexity's
+>    published IP ranges is fine). Please keep the rest of the firewall on.
+> 3. Confirm whether real requests from OpenAI and Perplexity IPs to our site have been blocked recently.
+> 4. Let us know once done so we can re-test. Thank you.
