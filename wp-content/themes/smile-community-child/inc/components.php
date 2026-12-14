@@ -181,19 +181,21 @@ add_action( 'wp_footer', 'smile_mobile_bar', 5 );
  * @return string Image HTML or ''.
  */
 function smile_story_image( $post_id ) {
+	// 2.58.1: card photos carry the story title as alt text (Bing SEO report: images without alt).
+	$alt = wp_strip_all_tags( get_the_title( $post_id ) );
 	if ( has_post_thumbnail( $post_id ) ) {
-		return get_the_post_thumbnail( $post_id, 'smile-card', array( 'alt' => '', 'loading' => 'lazy' ) );
+		return get_the_post_thumbnail( $post_id, 'smile-card', array( 'alt' => $alt, 'loading' => 'lazy' ) );
 	}
 	$content = (string) get_post_field( 'post_content', $post_id );
 	if ( preg_match( '/wp-image-(\d+)/', $content, $m ) && wp_attachment_is_image( (int) $m[1] ) ) {
-		return wp_get_attachment_image( (int) $m[1], 'smile-card', false, array( 'alt' => '', 'loading' => 'lazy' ) );
+		return wp_get_attachment_image( (int) $m[1], 'smile-card', false, array( 'alt' => $alt, 'loading' => 'lazy' ) );
 	}
 	if ( function_exists( 'smile_image_by_key' ) ) {
 		$pool = array( 'mealtime', 'pupils', 'feeding1', 'schoolkids', 'feeding3', 'education', 'highschool', 'staff-serving', 'football', 'feeding2', 'skipping', 'founder-school' );
 		$key  = $pool[ absint( $post_id ) % count( $pool ) ];
 		$img  = smile_image_by_key( $key );
 		if ( $img ) {
-			return wp_get_attachment_image( $img, 'smile-card', false, array( 'alt' => '', 'loading' => 'lazy', 'class' => 'is-fallback' ) );
+			return wp_get_attachment_image( $img, 'smile-card', false, array( 'alt' => $alt, 'loading' => 'lazy', 'class' => 'is-fallback' ) );
 		}
 	}
 	return '<span class="smile-card__placeholder">' . smile_icon( 'heart' ) . '</span>';

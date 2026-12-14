@@ -2,6 +2,16 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.58.1 (Smile Community Core 1.7.1) - 2026-12-14
+
+Fixes from Bing Webmaster Tools (Site Explorer warnings and the SEO report). Details: docs/BING-AND-AI-CRAWLING.md.
+
+- Redirects (Core 1.7.1, built-in map): /contact-us.html -> /contact-us/ and /about/our-story/9-about/2-mission-vision.html -> /our-goals/ (301, only when WordPress would show a 404).
+- Duplicate meta description on every blog post: the parent theme Hello Elementor printed its own `<meta name="description">` from the excerpt next to Rank Math's. Switched off in inc/setup.php (`hello_elementor_description_meta_tag` filter + remove_action); Rank Math is now the only source.
+- Image alt text: story card photos (featured image, first content image or fallback photo) now use the story title as alt text instead of an empty alt (inc/components.php); the WhatsApp chat avatar has alt "Smile Community Centre" (inc/whatsapp-chat.php).
+- /volunteers/ title and description and the H1 on /5-things-to-do-while-visiting-a-childrens-home/ were already correct on the live site (title 48 characters, one description, one H1); Bing's report was older than the current pages, so no change was needed.
+- Rollback: re-upload 2.58.0.
+
 ## 2.58.0 - 2026-12-14
 
 - Phones (<=767px): taller hero slider photo. The photo frame grows from min(62vw, 300px) to min(78vw, 340px), and the image now fills the frame (it was only ~88% of it, leaving a green band). On a 393px phone it goes from 214px to 307px, so it reaches just above "Because of you"; 320px: 174 -> 250px, 414px: 225 -> 323px. The slider dots move with it. Tablet and desktop unchanged.

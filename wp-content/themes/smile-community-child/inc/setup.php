@@ -48,6 +48,13 @@ add_action( 'after_setup_theme', 'smile_theme_setup', 20 );
  */
 add_filter( 'hello_elementor_header_footer', '__return_true' );
 add_filter( 'hello_elementor_enqueue_theme_style', '__return_true' );
+// 2.58.1: the parent theme prints its own <meta name="description"> from the excerpt on posts,
+// a second copy next to Rank Math's (Bing SEO report: "multiple descriptions"). Rank Math or the
+// theme fallback in inc/seo.php is the only source now.
+add_filter( 'hello_elementor_description_meta_tag', '__return_false' );
+add_action( 'init', function () {
+	remove_action( 'wp_head', 'hello_elementor_add_description_meta_tag' );
+} );
 add_action(
 	'wp_enqueue_scripts',
 	function () {

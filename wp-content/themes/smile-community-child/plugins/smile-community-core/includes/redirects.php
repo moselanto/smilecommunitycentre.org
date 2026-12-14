@@ -57,6 +57,10 @@ function smile_core_builtin_redirects() {
 		'/contact.html'                      => '/contact-us/',
 		'/about.html'                        => '/about-us/',
 
+		// Bing Site Explorer 404 warnings (14 Dec 2026, Core 1.7.1).
+		'/contact-us.html'                                => '/contact-us/',
+		'/about/our-story/9-about/2-mission-vision.html' => '/our-goals/',
+
 		// Search Console (13 Dec 2026): mistyped or truncated addresses of live posts (2.55.0 / Core 1.7.0).
 		'/5-things-to-do-while-visiting-a-childrnes-home/' => '/5-things-to-do-while-visiting-a-childrens-home/',
 		'/how-to-child-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/' => '/how-to-sponsor-a-child-in-kenya-a-donors-guide-to-real-lasting-impact/',

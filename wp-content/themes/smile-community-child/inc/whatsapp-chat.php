@@ -37,7 +37,7 @@ function smile_whatsapp_chat() {
 		</div>
 		<section class="smile-wa__panel" id="smile-wa-panel" role="dialog" aria-modal="false" aria-labelledby="smile-wa-title" hidden>
 			<header class="smile-wa__head">
-				<span class="smile-wa__avatar"><img src="<?php echo esc_url( $avatar ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async"><i class="smile-wa__presence" aria-hidden="true"></i></span>
+				<span class="smile-wa__avatar"><img src="<?php echo esc_url( $avatar ); ?>" alt="<?php esc_attr_e( 'Smile Community Centre', 'smile-community' ); ?>" width="44" height="44" loading="lazy" decoding="async"><i class="smile-wa__presence" aria-hidden="true"></i></span>
 				<span class="smile-wa__who">
 					<strong id="smile-wa-title"><?php esc_html_e( 'Smile Community Centre', 'smile-community' ); ?></strong>
 					<span class="smile-wa__status"><?php esc_html_e( 'Usually replies during office hours', 'smile-community' ); ?></span>
