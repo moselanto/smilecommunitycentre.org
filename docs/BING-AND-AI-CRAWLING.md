@@ -31,11 +31,59 @@ itself is fine, so Copilot (which uses the Bing index) is not affected.
 Next: read `.htaccess` (Rank Math > General Settings > Edit .htaccess, or cPanel File Manager) and the
 host's bot-protection settings; remove the rule for these four agents; re-test with the table above.
 
-## 2026-12-14 - Bing Webmaster Tools
+## 2026-12-14 - Bing Webmaster Tools (done)
 
-- Sign-in to Bing Webmaster Tools with Google (peterwafulah@gmail.com) started; it is waiting for Peter to
-  approve the Google prompt on his phone (number 42). Nothing in Bing has been changed yet.
-- Planned once signed in: confirm or add smilecommunitycentre.org (import from Google Search Console if not
-  added), submit `sitemap_index.xml`, submit URLs for the homepage, /faq-page/, the 7 guides and
-  /christmas-at-childrens-home-nairobi/, record a baseline (indexed pages, clicks, impressions, crawl errors),
-  and check IndexNow (Rank Math Instant Indexing) so new pages reach Bing and Copilot within minutes.
+Signed in as peterwafulah@gmail.com (Google prompt approved on the third try).
+
+- smilecommunitycentre.org was already added and verified (imported from Google Search Console; no code needed).
+- Sitemap `https://smilecommunitycentre.org/sitemap_index.xml` resubmitted: status **Success**, crawled 14 Dec 2026.
+  Sitemaps overview: 3 known sitemaps (index + children), 0 errors, 0 warnings, 107 URLs discovered.
+- URL Submission (7 URLs, quota 10,000/day, 9,993 left):
+  /, /faq-page/, /christmas-at-childrens-home-nairobi/, /feeding-programme-for-children-nairobi/,
+  /sponsor-childrens-education-kenya/, /donate-to-childrens-home-kenya/, /volunteer-at-childrens-home-nairobi/
+- Baseline, Search Performance 13 Sep - 12 Dec 2026: **15 clicks, 1.5K impressions**
+  (Google for comparison, 12 Sep - 11 Dec: 943 clicks, 43,173 impressions - see docs/search-baseline.md).
+- Site Explorer: **108 indexed, 0 errors, 4 warnings, 3 excluded**.
+- IndexNow: active from Rank Math (25 URLs on 10 Nov 2026; the Christmas page was received today).
+- Bing robots.txt tester: homepage **Allowed** for Bingbot, 0 errors, 0 warnings.
+
+## 2026-12-14 - WordPress / Rank Math (read only, nothing saved)
+
+- Rank Math Instant Indexing (IndexNow) was already ON: Posts and Pages submit automatically on publish,
+  update or trash. Key file: https://smilecommunitycentre.org/348d21eacb9d4030803241534069e9e0.txt
+  (Rank Math's local History tab says "No submissions yet", but Bing shows Rank Math submissions arriving.)
+- `.htaccess` (read through Rank Math's editor, not changed) has **no user-agent rules**: only security
+  file denies, HTTPS redirect, security headers, compression, caching, the WordPress block and the cPanel
+  PHP 8.3 handler.
+
+## 2026-12-14 - Where the ChatGPT / Perplexity 403 comes from
+
+Follow-up test with a plain static file (no WordPress involved):
+
+| Request | Normal browser | GPTBot user agent |
+|---|---|---|
+| /348d21eacb9d4030803241534069e9e0.txt (IndexNow key) | 200 | **403** |
+| /wp-includes/js/jquery/jquery.min.js | 200 | **404** |
+
+Static files are blocked too, and `.htaccess`, the theme and Smile Core have no user-agent rules, so the block
+is at **server level on VivaWebHost** (ModSecurity / Imunify360 / host bot-protection list), outside WordPress.
+It cannot be fixed from WordPress or the theme.
+
+Caveat: some host firewalls only block requests that *claim* to be a bot but come from the wrong IP range.
+Our tests come from a non-OpenAI IP, so only the host's firewall log can confirm whether real GPTBot /
+OAI-SearchBot / ChatGPT-User / PerplexityBot traffic is blocked. Treat it as blocked until the host confirms.
+
+Fix options:
+1. cPanel > ModSecurity (or Imunify360 / "Bot protection") - check for a rule matching these agents.
+2. Ask VivaWebHost support to allow them. Ticket text:
+
+   > Hello, on smilecommunitycentre.org requests with the user agents GPTBot, OAI-SearchBot, ChatGPT-User and
+   > PerplexityBot receive HTTP 403 (even for static files such as
+   > /348d21eacb9d4030803241534069e9e0.txt), while normal browsers, Bingbot and ClaudeBot receive 200. Our
+   > .htaccess has no user-agent rules and our robots.txt allows these crawlers. Kindly check ModSecurity /
+   > Imunify360 / any bot-blocking list on our account and allow these four user agents (verified OpenAI and
+   > Perplexity IP ranges are fine). Kindly confirm once done. Thank you.
+
+Re-test after the change (all should return 200):
+`curl -s -o /dev/null -w "%{http_code}" -A "GPTBot/1.2" https://smilecommunitycentre.org/robots.txt`
+(repeat for OAI-SearchBot/1.0, ChatGPT-User/1.0, PerplexityBot/1.0, and /faq-page/, /llms.txt).
