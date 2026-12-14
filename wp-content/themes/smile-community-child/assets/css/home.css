@@ -2000,3 +2000,11 @@ body.smile-nav-open .smile-header { z-index: 10000 !important; }
   .smile-intro2.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title { font-size: clamp(1.4rem, calc((48vw - 55px) / 13.8), 2.4rem) !important; overflow: visible !important; }
   .smile-intro2.smile-intro2 .elementor-widget-heading:not(.smile-eyebrow) h2.elementor-heading-title em { display: block !important; white-space: normal !important; max-width: 100%; }
 }
+
+/* 2.58.0 - phones (<=767px): taller hero photo. It was min(62vw, 300px) with the image itself only ~88% of that,
+   leaving a green band before "Because of you". The photo now fills a min(78vw, 340px) frame (307px on a 393px phone). */
+@media (max-width: 767px) {
+  .smile-slider .smile-slide .smile-slide__media { height: min(78vw, 340px) !important; }
+  .smile-slider .smile-slide .smile-slide__media .smile-slide__img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  .smile-slider .smile-slider__controls { top: calc(min(78vw, 340px) - 2.6rem) !important; bottom: auto !important; }
+}

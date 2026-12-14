@@ -2,6 +2,14 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.58.0 - 2026-12-14
+
+- Phones (<=767px): taller hero slider photo. The photo frame grows from min(62vw, 300px) to min(78vw, 340px), and the image now fills the frame (it was only ~88% of it, leaving a green band). On a 393px phone it goes from 214px to 307px, so it reaches just above "Because of you"; 320px: 174 -> 250px, 414px: 225 -> 323px. The slider dots move with it. Tablet and desktop unchanged.
+- New Christmas guide: /christmas-at-childrens-home-nairobi/ ("Visit or Support a Children's Home in Nairobi This Christmas") - visits by arrangement, a Christmas meal, gifts for the new school term, Christmas drives and giving online. No dates, prices, wish-list amounts or payment numbers are published; visitors are asked to call or WhatsApp the centre's number from theme settings.
+- 4 new Christmas FAQs (x1-x4) shown on the guide, the FAQ page, and the volunteer, feeding and donate guides; FAQ schema, Related guides and llms.txt pick them up automatically. The llms.txt FAQ count is now computed instead of fixed at 75.
+- The page is created once on the next admin page load (option smile_kc_pages_setup = 2.58.0); existing pages are not touched.
+- Rollback: re-upload 2.57.0 (the Christmas page stays as a normal page and can be moved to Trash).
+
 ## 2.57.0 - 2026-12-14
 
 - Tablets (768-1024px): the care heading "More than shelter. / A chance to move forward." wrapped to 4 lines at 768-800px and 3 lines at 834-1024px because it kept a desktop-sized font (37.8-42.9px) inside a ~314-439px column. It is now sized from the column width, `clamp(1.4rem, calc((48vw - 55px) / 13.8), 2.4rem)`, with higher-specificity selectors so it applies.

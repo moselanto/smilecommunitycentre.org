@@ -9451,5 +9451,117 @@
    }
   ],
   "html": "<section><p>Health and wellbeing</p><h1>Child Health and Wellbeing in Kenya</h1><p>Medical care, counselling, clean water and play for the children in our care and families in Soweto and Kayole.</p></section><section><p>Smile Community Centre makes sure every child in its care in Kayole, Nairobi receives medical care and is linked to health facilities. It offers counselling, HIV/AIDS support and referrals, works to keep clean water available, and uses sports and play for wellbeing. Gifts towards medical care help children who arrive needing urgent treatment.</p><h2>Medical care</h2><p>Some children arrive needing urgent treatment. Smile makes sure each child receives medical care and is linked to health facilities, and volunteer doctors have supported the children. Qualified health professionals can enquire about volunteering.</p><h2>HIV/AIDS counselling and support</h2><p>Children orphaned or affected by HIV/AIDS receive counselling, shelter, education, food and referrals for group therapy and medical care. Women affected by abuse are referred for counselling and other help within the centre's reach; Smile does not provide shelter for adults. The red ribbon in Smile's logo represents its solidarity with affected families.</p><h2>Clean water and hygiene</h2><p>Clean water is a constant challenge in Soweto. Water arrives about once a week and barely fills the centre's 1,500-litre and 3,000-litre tanks, which are used for drinking, cooking and hygiene. Toiletries, sanitary products and hygiene kits are useful donations.</p><h2>Wellbeing, play and sport</h2><p>Football, basketball and play build confidence, teamwork and a sense of belonging. See <a href=\"/sports/\">sports and talent</a>.</p></section>"
+ },
+ {
+  "slug": "christmas-at-childrens-home-nairobi",
+  "title": "Christmas at a Children's Home in Nairobi",
+  "order": "76",
+  "seo_title": "Visit or Support a Children's Home in Nairobi This Christmas",
+  "seo_desc": "Share Christmas with the children at Smile Community Centre in Soweto-Kayole, Nairobi: arrange a visit, give a festive meal, gifts or school supplies, or donate online.",
+  "image": null,
+  "elementor": [
+   {
+    "id": "c7a51e0",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-pagehero",
+     "structure": "10",
+     "background_background": "classic",
+     "background_image": {
+      "url": "smile-img:gift",
+      "id": "c7a51e1"
+     },
+     "background_position": "center center",
+     "background_size": "cover"
+    },
+    "elements": [
+     {
+      "id": "c7a51e2",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "c7a51e3",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_breadcrumbs]"
+        },
+        "elements": []
+       },
+       {
+        "id": "c7a51e4",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Christmas at Smile",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "c7a51e5",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Visit or Support a Children's Home in Nairobi This Christmas",
+         "header_size": "h1"
+        },
+        "elements": []
+       },
+       {
+        "id": "c7a51e6",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Christmas is when many families, churches and friends want to share with children who have less. Here is how to share the season with the children at Smile.</p>",
+         "_css_classes": "smile-lead smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c7a51e7",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-kc-sec"
+    },
+    "elements": [
+     {
+      "id": "c7a51e8",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "c7a51e9",
+        "elType": "widget",
+        "widgetType": "shortcode",
+        "settings": {
+         "shortcode": "[smile_landing slug=\"christmas-at-childrens-home-nairobi\"]"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "html": "<section><p>Christmas at Smile</p><h1>Visit or Support a Children&#x27;s Home in Nairobi This Christmas</h1><p>Christmas is when many families, churches and friends want to share with children who have less. Here is how to share the season with the children at Smile.</p></section><section><p>You can share Christmas with the children at Smile Community Centre Children&#x27;s Home in Soweto-Kayole, near Donholm, Nairobi, by arranging a visit in advance, giving towards a festive meal, bringing gifts or school supplies for the new term, or donating online. Visits are by arrangement only, so please call or WhatsApp first.</p><h2>Visit the children this Christmas</h2><p>Individuals, families, churches, schools, companies and friendship groups are welcome to visit by arrangement. Contact the centre first with your preferred date, the size of your group and what you would like to bring or do, and the team will agree a time that suits the children's routine.</p><p>All visitors follow the centre's <a href=\"/safeguarding/\">safeguarding</a> rules, including no photographs or videos of the children without the centre's permission.</p><h2>Share a Christmas meal</h2><p>A festive meal is one of the simplest ways to make the day special for the children. You can give money towards the meal, bring flour, cereals, cooking oil and other dry foods, or organise a feeding day with your group (<a href=\"/feeding-programme-for-children-nairobi/\">feeding programme</a>). Please call or WhatsApp  before delivering so that what you bring matches what is needed.</p><h2>Gifts that help into the new year</h2><p>January brings a new school term, so the most useful gifts often last beyond Christmas Day:</p><ul><li>School supplies such as exercise books, stationery and uniforms (<a href=\"/sponsor-childrens-education-kenya/\">education support</a>)</li><li>Hygiene items</li><li>Toys, books and games the children can share</li></ul><p>Ask the centre what is needed most this Christmas before you shop, so that gifts are not duplicated.</p><h2>Hold a Christmas drive</h2><p>Churches, offices, schools and chamas can collect food, gifts or funds for the children. Agree the list and the delivery date with the centre first, then hand over the collection on an arranged visit.</p><h2>Give from wherever you are</h2><p>If you cannot visit, you can still share Christmas with the children by giving through the <a href=\"/donate/\">donation page</a>. Please include your name or a reference with your gift so that the centre can confirm it and thank you.</p></section>"
  }
 ]

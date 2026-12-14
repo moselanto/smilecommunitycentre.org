@@ -380,7 +380,7 @@ add_filter( 'smile_seo_graph', 'smile_kc_schema' );
  */
 function smile_kc_llms( $out ) {
 	$data  = smile_kc_data();
-	$lines = "## Guides and answers\n\n- [Frequently asked questions](" . home_url( '/faq-page/' ) . "): 75 questions and answers about the home, child protection, donating, volunteering and visiting\n";
+	$lines = "## Guides and answers\n\n- [Frequently asked questions](" . home_url( '/faq-page/' ) . "): " . count( (array) ( $data['faqs'] ?? array() ) ) . " questions and answers about the home, child protection, donating, volunteering and visiting\n";
 	foreach ( (array) ( $data['pages'] ?? array() ) as $slug => $p ) {
 		$lines .= '- [' . $p['title'] . '](' . home_url( '/' . $slug . '/' ) . '): ' . wp_strip_all_tags( $p['lead'] ) . "\n";
 	}
@@ -606,3 +606,39 @@ function smile_kc_post_seo( $value, $field ) {
 add_filter( 'rank_math/frontend/title', function ( $v ) { return smile_kc_post_seo( $v, 'title' ); }, 100 );
 add_filter( 'rank_math/frontend/description', function ( $v ) { return smile_kc_post_seo( $v, 'desc' ); }, 100 );
 add_filter( 'pre_get_document_title', function ( $v ) { return smile_kc_post_seo( $v, 'title' ); }, 100 );
+
+/**
+ * 2.58.0: create specialist pages added after the 2.55.0 setup (the Christmas guide),
+ * once, for an administrator. Existing pages are never touched.
+ */
+function smile_kc_setup_new_pages() {
+	$stamp = '2.58.0';
+	if ( get_option( 'smile_kc_pages_setup' ) === $stamp || ! current_user_can( 'manage_options' ) || ! function_exists( 'smile_demo_json' ) || ! apply_filters( 'smile_kc_setup', true ) ) {
+		return;
+	}
+	$data = smile_kc_data();
+	$defs = array();
+	foreach ( smile_demo_json( 'pages.json' ) as $p ) {
+		$defs[ $p['slug'] ] = $p;
+	}
+	$created = array();
+	foreach ( array_keys( (array) ( $data['pages'] ?? array() ) ) as $slug ) {
+		if ( isset( $defs[ $slug ] ) && ! get_page_by_path( $slug ) ) {
+			$id = smile_kc_write_page( $defs[ $slug ] );
+			if ( $id ) {
+				$created[] = $slug;
+			}
+		}
+	}
+	if ( $created ) {
+		if ( class_exists( '\\Elementor\\Plugin' ) ) {
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
+		if ( function_exists( 'wp_cache_clear_cache' ) ) {
+			wp_cache_clear_cache();
+		}
+	}
+	update_option( 'smile_kc_pages_setup', $stamp, false );
+	update_option( 'smile_kc_pages_setup_log', array( 'time' => time(), 'created' => $created ), false );
+}
+add_action( 'admin_init', 'smile_kc_setup_new_pages', 41 );
