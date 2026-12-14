@@ -255,3 +255,42 @@ Built and committed; zip saved to the Library (Smile Community Centre/releases/s
 - **llms.txt:** now lists every published page, post and non-empty category with a one-line description (transient `smile_llms_index`, cleared on save).
 - **Gallery alt:** the empty alt was the lightbox placeholder image in `[smile_wall]`; it now has alt text, and every wall photo uses attachment alt -> caption -> wall caption -> title -> "Life at Smile Community Centre, Nairobi".
 - **Still open:** AI crawler 403 at the host, Organization schema extras (need confirmed facts), off-site listings. After upload: re-check /our-goals/ in Bing URL Inspection and request indexing; re-run the word-count and title checks on the live pages.
+
+## 2026-12-14 ~11:30 EAT - Release 2.59.0 deployed and verified
+
+- Uploaded 2.59.0 (Replace current), dashboard shows 2.59.0, the one-off page refresh ran on the admin load
+  (backups in post meta `_smile_backup_259`), WP Super Cache cleared. Pre-upload `php -l`: 55/55 files pass
+  (static PHP 8.3 in the Town sandbox).
+- Live check (Bingbot user agent, all 60 sitemap URLs, all 200):
+
+| Page | Words before | Words now | Links to /our-goals/ in body |
+|---|---|---|---|
+| /our-goals/ | 296 | 1,021 | - |
+| /about-us/ | 568 | 496 | yes |
+| /our-programmes/ | 264 | 585 | yes |
+| /education-program/ | 287 | 608 | yes |
+| /feeding-program/ | 257 | 579 | yes |
+| /health-and-wellbeing/ | 279 | 619 | yes |
+| /sports/ | 169 | 536 | yes |
+| /gallery/ | 156 | 550 | yes |
+| /child-care-and-shelter/ | - | 603 | yes |
+
+- /our-goals/ and /about-us/ now share **0** runs of 8+ words (was 7 shared sentences).
+- In-content links: /our-goals/ 1 -> 13 pages, /careers/ 0 -> 7, /gallery/ 1 -> 8.
+- Titles: none over 60 or under 30 characters site-wide (about-us 55, donate 57, faq-page 60,
+  child-protection-in-kenya 53, the two posts 54 and 53). Christmas description 168 -> 150. Every page has exactly one
+  description and one H1; no empty image alt anywhere (gallery lightbox placeholder fixed).
+- llms.txt: 104 lines, all 60 sitemap URLs listed.
+- Category intros live; still under 300 words: /category/guides/ 242, /category/orphanages/ 242,
+  /category/the-world/ 270, /category/announcements/ 214 (few posts in those topics; up from 129-165).
+
+### Bing after deploy
+- /our-goals/ URL Inspection (before request): still "Discovered but not crawled" / "URL cannot appear on Bing".
+- Request indexing: "Indexing requested." / "Success : URL submitted successfully. We will review the URL for indexation."
+- URL Submission of the 8 other refreshed pages: "Success: 8 URLs submitted Succesfully"; quota 9,983 left (17 used today).
+- Re-inspect /our-goals/ in a few days.
+
+### AI crawlers
+- Re-test 11:30 EAT: GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot still **403** on /llms.txt.
+- cPanel sign-in (https://smilecommunitycentre.org:2083) was cancelled, so ModSecurity/Imunify360 was not checked
+  and no VivaWebHost ticket was opened. Needs the hosting login or Moses/Peter to send the ticket text above.
