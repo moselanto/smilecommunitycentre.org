@@ -241,3 +241,17 @@ Gaps found:
 
 Proposed plan (awaiting Moses's go-ahead - nothing changed yet): see the reply in the Town thread; record each
 step here as it ships.
+
+## 2026-12-14 - Release 2.59.0 built
+
+Built and committed; zip saved to the Library (Smile Community Centre/releases/smile-community-child-2.59.0.zip). Not uploaded to WordPress yet. Full list in CHANGELOG.md.
+
+- **/our-goals/ (Bing-excluded page):** rewritten as a page of its own - mission, vision, ten objectives and the labelled aspirations stay; new sections explain how each group of objectives is carried out today, with in-content links to education, feeding, child care, health, sports, impact, founder, safeguarding, volunteer, partner, donate, careers and gallery; 4-question Q&A. Def html 225 -> 947 words.
+- **/about-us/:** the mission/vision block and the "Looking ahead" band are replaced by a short summary in new words and a "Read our mission, vision and objectives" link to /our-goals/. Check: no 6+ word sentence shared between the two pages.
+- **Thin pages expanded** (def html words): our-programmes 163 -> 474, education-program 207 -> 526, feeding-program 189 -> 510, health-and-wellbeing 176 -> 512, sports 95 -> 460, gallery 62 -> 451, child-care-and-shelter 199 -> 494; each has answer-first sections, a Q&A block and a link to /our-goals/.
+- **Category archives:** 86-112 word intros with 3 links each for the 12 sitemap categories (inc/category-intros.php), shown only when the category has no description of its own; also used for the category meta description (first sentence(s), max 155 characters).
+- **Titles/descriptions:** /about-us/ 55, /donate/ 57, /faq-page/ 60, /child-protection-in-kenya/ 53, the orphaned-and-vulnerable-children post 54, /a-place-to-call-home/ 53 characters; Christmas guide description 150 characters. Written to Rank Math by the one-off refresh.
+- **One-off refresh:** `smile_pages_refresh_259()` (admin_init 42, option `smile_pages_refresh` = 2.59.0, log `smile_pages_refresh_log`), backups in post meta `_smile_backup_259`.
+- **llms.txt:** now lists every published page, post and non-empty category with a one-line description (transient `smile_llms_index`, cleared on save).
+- **Gallery alt:** the empty alt was the lightbox placeholder image in `[smile_wall]`; it now has alt text, and every wall photo uses attachment alt -> caption -> wall caption -> title -> "Life at Smile Community Centre, Nairobi".
+- **Still open:** AI crawler 403 at the host, Organization schema extras (need confirmed facts), off-site listings. After upload: re-check /our-goals/ in Bing URL Inspection and request indexing; re-run the word-count and title checks on the live pages.

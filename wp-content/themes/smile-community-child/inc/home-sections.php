@@ -452,6 +452,30 @@ add_shortcode(
 
 
 /* ---------- Wall of hope (Gallery) ---------- */
+
+/**
+ * Alt text for a gallery photo: attachment alt, else attachment caption, else
+ * the wall caption or attachment title, else a general description.
+ *
+ * @param int    $id      Attachment ID.
+ * @param string $caption Wall caption.
+ * @return string
+ */
+function smile_wall_alt( $id, $caption = '' ) {
+	$candidates = array(
+		(string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
+		(string) wp_get_attachment_caption( $id ),
+		'' !== trim( (string) $caption ) ? $caption . ' ' . __( 'at Smile Community Centre, Nairobi', 'smile-community' ) : '',
+		(string) get_the_title( $id ),
+	);
+	foreach ( $candidates as $text ) {
+		$text = trim( wp_strip_all_tags( $text ) );
+		if ( '' !== $text ) {
+			return $text;
+		}
+	}
+	return __( 'Life at Smile Community Centre, Nairobi', 'smile-community' );
+}
 add_shortcode(
 	'smile_wall',
 	function () {
@@ -494,14 +518,14 @@ add_shortcode(
 				continue;
 			}
 			$full = wp_get_attachment_image_url( $id, 'large' );
-			$alt  = get_post_meta( $id, '_wp_attachment_image_alt', true );
+			$alt  = smile_wall_alt( $id, $it[2] );
 			$out .= '<li class="smile-wall__item" data-cat="' . esc_attr( $it[1] ) . '" style="--r:' . esc_attr( ( ( $i * 37 ) % 5 ) - 2 ) . 'deg">'
 				. '<a href="' . esc_url( $full ) . '" class="smile-wall__link" data-elementor-open-lightbox="no" data-caption="' . esc_attr( $it[2] ) . '" data-alt="' . esc_attr( $alt ) . '">'
-				. wp_get_attachment_image( $id, 'smile-card', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'class' => 'smile-wall__img' ) )
+				. wp_get_attachment_image( $id, 'smile-card', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'class' => 'smile-wall__img', 'alt' => $alt ) )
 				. '<span class="smile-wall__cap">' . esc_html( $it[2] ) . '</span></a></li>';
 		}
 		$out .= '</ul>';
-		$out .= '<dialog class="smile-lightbox" aria-label="' . esc_attr__( 'Photo viewer', 'smile-community' ) . '"><button type="button" class="smile-lightbox__close" aria-label="' . esc_attr__( 'Close', 'smile-community' ) . '">&times;</button><button type="button" class="smile-lightbox__nav smile-lightbox__prev" aria-label="' . esc_attr__( 'Previous photo', 'smile-community' ) . '">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="smile-lightbox__nav smile-lightbox__next" aria-label="' . esc_attr__( 'Next photo', 'smile-community' ) . '">&#8250;</button></dialog>';
+		$out .= '<dialog class="smile-lightbox" aria-label="' . esc_attr__( 'Photo viewer', 'smile-community' ) . '"><button type="button" class="smile-lightbox__close" aria-label="' . esc_attr__( 'Close', 'smile-community' ) . '">&times;</button><button type="button" class="smile-lightbox__nav smile-lightbox__prev" aria-label="' . esc_attr__( 'Previous photo', 'smile-community' ) . '">&#8249;</button><figure><img alt="' . esc_attr__( 'Life at Smile Community Centre, Nairobi', 'smile-community' ) . '"><figcaption></figcaption></figure><button type="button" class="smile-lightbox__nav smile-lightbox__next" aria-label="' . esc_attr__( 'Next photo', 'smile-community' ) . '">&#8250;</button></dialog>';
 		return $out . '</div>';
 	}
 );

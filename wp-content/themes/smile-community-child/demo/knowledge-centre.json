@@ -1,5 +1,5 @@
 {
- "version": "2.58.0",
+ "version": "2.59.0",
  "reviewed": "2026-12-14",
  "sections": [
   [
@@ -1025,7 +1025,7 @@
   "child-protection-in-kenya": {
    "slug": "child-protection-in-kenya",
    "title": "Child Protection in Kenya",
-   "seo_title": "Child Protection in Kenya: Report a Concern, Call 116 | Smile",
+   "seo_title": "Child Protection in Kenya: Report a Concern, Call 116",
    "seo_desc": "What to do if a child in Kenya is in danger, how to report abuse on 116, how placements and referrals work, and how Smile protects children in Nairobi.",
    "eyebrow": "Child protection",
    "h1": "Child Protection in Kenya: Referrals, Reporting and Safe Care",
@@ -1336,7 +1336,7 @@
    "slug": "christmas-at-childrens-home-nairobi",
    "title": "Christmas at a Children's Home in Nairobi",
    "seo_title": "Visit or Support a Children's Home in Nairobi This Christmas",
-   "seo_desc": "Share Christmas with the children at Smile Community Centre in Soweto-Kayole, Nairobi: arrange a visit, give a festive meal, gifts or school supplies, or donate online.",
+   "seo_desc": "Share Christmas with the children at Smile Community Centre in Soweto-Kayole, Nairobi: arrange a visit, give a festive meal, gifts or school supplies.",
    "eyebrow": "Christmas at Smile",
    "h1": "Visit or Support a Children's Home in Nairobi This Christmas",
    "lead": "Christmas is when many families, churches and friends want to share with children who have less. Here is how to share the season with the children at Smile.",

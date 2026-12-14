@@ -165,3 +165,190 @@ function smile_serve_llms_txt() {
 	exit;
 }
 add_action( 'init', 'smile_serve_llms_txt', 1 );
+
+/* -------------------------------------------------------------------------
+ * 2.59.0: full index in /llms.txt - every published page, post and non-empty
+ * category, with a one-line description, without repeating URLs that the
+ * hand-written sections above already list. Cached in a transient that is
+ * cleared whenever content changes.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * One-line description of a post or page for llms.txt.
+ *
+ * @param WP_Post $post Post.
+ * @return string
+ */
+function smile_llms_describe( $post ) {
+	$text = (string) get_post_meta( $post->ID, 'rank_math_description', true );
+	if ( '' === trim( $text ) || false !== strpos( $text, '%' ) ) {
+		$text = (string) $post->post_excerpt;
+	}
+	if ( '' === trim( $text ) ) {
+		$text = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) ), 30, '' );
+	}
+	$text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) ) ) );
+	if ( function_exists( 'smile_seo_clip' ) ) {
+		return smile_seo_clip( $text, 160 );
+	}
+	return mb_strlen( $text ) > 160 ? rtrim( mb_substr( $text, 0, 159 ) ) . '…' : $text;
+}
+
+/**
+ * Group a page slug under an llms.txt heading.
+ *
+ * @param string $slug Page slug.
+ * @return string
+ */
+function smile_llms_group( $slug ) {
+	$programmes = array( 'our-programmes', 'child-care-and-shelter', 'education-program', 'feeding-program', 'health-and-wellbeing', 'sports' );
+	$involved   = array( 'get-involved', 'volunteer', 'partner-with-us', 'donate', 'careers' );
+	if ( in_array( $slug, $programmes, true ) ) {
+		return 'Programmes';
+	}
+	if ( in_array( $slug, $involved, true ) ) {
+		return 'Get involved and giving';
+	}
+	if ( 'stories' === $slug ) {
+		return 'Stories';
+	}
+	if ( 'privacy-policy' === $slug ) {
+		return 'Optional';
+	}
+	$kc = function_exists( 'smile_kc_data' ) ? array_keys( (array) ( smile_kc_data()['pages'] ?? array() ) ) : array();
+	if ( 'faq-page' === $slug || in_array( $slug, $kc, true ) ) {
+		return 'Guides and answers';
+	}
+	return 'About Smile';
+}
+
+/**
+ * Lines to add, grouped by heading, for URLs not already in $out.
+ *
+ * @param string $out Current llms.txt body.
+ * @return array heading => lines
+ */
+function smile_llms_index_lines( $out ) {
+	$cached = get_transient( 'smile_llms_index' );
+	if ( is_array( $cached ) && isset( $cached['hash'], $cached['groups'] ) && md5( $out ) === $cached['hash'] ) {
+		return $cached['groups'];
+	}
+	preg_match_all( '#\]\((https?://[^)\s]+)\)#', $out, $m );
+	$seen   = array();
+	foreach ( $m[1] as $url ) {
+		$seen[ untrailingslashit( $url ) ] = true;
+	}
+	$groups = array(
+		'About Smile'             => array(),
+		'Programmes'              => array(),
+		'Get involved and giving' => array(),
+		'Guides and answers'      => array(),
+		'Stories'                 => array(),
+		'Topics'                  => array(),
+		'Optional'                => array(),
+	);
+	$add    = static function ( $group, $title, $url, $desc ) use ( &$groups, &$seen ) {
+		$key = untrailingslashit( $url );
+		if ( isset( $seen[ $key ] ) ) {
+			return;
+		}
+		$seen[ $key ]       = true;
+		$title              = trim( wp_strip_all_tags( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ) );
+		$groups[ $group ][] = '- [' . $title . '](' . $url . ')' . ( '' !== $desc ? ': ' . $desc : '' );
+	};
+	$pages = get_posts(
+		array(
+			'post_type'        => 'page',
+			'post_status'      => 'publish',
+			'numberposts'      => 200,
+			'orderby'          => 'menu_order title',
+			'order'            => 'ASC',
+			'has_password'     => false,
+			'suppress_filters' => false,
+		)
+	);
+	foreach ( $pages as $page ) {
+		$slug  = (string) $page->post_name;
+		$group = (int) get_option( 'page_on_front' ) === (int) $page->ID ? 'About Smile' : smile_llms_group( $slug );
+		$add( $group, $page->post_title, get_permalink( $page ), smile_llms_describe( $page ) );
+	}
+	$posts = get_posts(
+		array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'numberposts'      => 300,
+			'has_password'     => false,
+			'suppress_filters' => false,
+		)
+	);
+	foreach ( $posts as $post ) {
+		$add( 'Stories', $post->post_title, get_permalink( $post ), smile_llms_describe( $post ) );
+	}
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => true,
+		)
+	);
+	if ( ! is_wp_error( $terms ) ) {
+		foreach ( $terms as $term ) {
+			$desc = trim( wp_strip_all_tags( (string) $term->description ) );
+			if ( '' === $desc && function_exists( 'smile_category_intro_summary' ) ) {
+				$desc = smile_category_intro_summary( $term );
+			}
+			if ( '' === $desc ) {
+				/* translators: %s topic */
+				$desc = sprintf( __( 'Stories and guides about %s from Smile Community Centre', 'smile-community' ), mb_strtolower( $term->name ) );
+			}
+			$desc = function_exists( 'smile_seo_clip' ) ? smile_seo_clip( $desc, 160 ) : $desc;
+			$add( 'Topics', $term->name, get_term_link( $term ), $desc );
+		}
+	}
+	set_transient( 'smile_llms_index', array( 'hash' => md5( $out ), 'groups' => $groups ), DAY_IN_SECONDS );
+	return $groups;
+}
+
+/**
+ * Merge the index into llms.txt: into an existing heading when there is one,
+ * otherwise as a new section before "## Optional".
+ *
+ * @param string $out llms.txt body.
+ * @return string
+ */
+function smile_llms_full_index( $out ) {
+	foreach ( smile_llms_index_lines( $out ) as $heading => $lines ) {
+		if ( ! $lines ) {
+			continue;
+		}
+		$block  = implode( "\n", $lines ) . "\n";
+		$marker = '## ' . $heading . "\n\n";
+		$pos    = strpos( $out, $marker );
+		if ( false !== $pos ) {
+			$next = strpos( $out, "\n## ", $pos + strlen( $marker ) );
+			if ( false === $next ) {
+				$out = rtrim( $out, "\n" ) . "\n" . $block;
+			} else {
+				$before = rtrim( substr( $out, 0, $next ), "\n" );
+				$out    = $before . "\n" . $block . substr( $out, $next );
+			}
+			continue;
+		}
+		$section = $marker . $block . "\n";
+		$opt     = strpos( $out, '## Optional' );
+		$out     = false === $opt ? rtrim( $out, "\n" ) . "\n\n" . $section : substr( $out, 0, $opt ) . $section . substr( $out, $opt );
+	}
+	return $out;
+}
+add_filter( 'smile_llms_txt', 'smile_llms_full_index', 20 );
+
+/**
+ * Rebuild the llms.txt index after content changes.
+ */
+function smile_llms_flush() {
+	delete_transient( 'smile_llms_index' );
+}
+add_action( 'save_post', 'smile_llms_flush' );
+add_action( 'deleted_post', 'smile_llms_flush' );
+add_action( 'edited_category', 'smile_llms_flush' );
+add_action( 'created_category', 'smile_llms_flush' );
+add_action( 'delete_category', 'smile_llms_flush' );

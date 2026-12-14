@@ -124,6 +124,9 @@ function smile_seo_description() {
 	}
 	if ( '' === $desc && ( is_category() || is_tag() ) ) {
 		$desc = wp_strip_all_tags( term_description() );
+		if ( '' === trim( $desc ) && is_category() && function_exists( 'smile_category_intro_summary' ) ) {
+			$desc = smile_category_intro_summary();
+		}
 	}
 	return trim( preg_replace( '/\s+/', ' ', $desc ) );
 }
@@ -672,6 +675,9 @@ function smile_seo_resolve( $field ) {
 			return smile_seo_clip( $name . ' | Stories from Smile Community Centre', 60 );
 		}
 		$desc = wp_strip_all_tags( term_description() );
+		if ( '' === trim( $desc ) && function_exists( 'smile_category_intro_summary' ) ) {
+			$desc = smile_category_intro_summary();
+		}
 		/* translators: %s topic */
 		return smile_seo_clip( '' !== trim( $desc ) ? $desc : sprintf( __( 'Stories and guides about %s from Smile Community Centre Children\'s Home in Soweto, Kayole, Nairobi, Kenya.', 'smile-community' ), mb_strtolower( $name ) ), 158 );
 	}

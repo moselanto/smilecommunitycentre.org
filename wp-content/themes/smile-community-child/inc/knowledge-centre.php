@@ -642,3 +642,93 @@ function smile_kc_setup_new_pages() {
 	update_option( 'smile_kc_pages_setup_log', array( 'time' => time(), 'created' => $created ), false );
 }
 add_action( 'admin_init', 'smile_kc_setup_new_pages', 41 );
+
+/**
+ * 2.59.0: one-off refresh of the pages rewritten for the Bing SEO/AEO/GEO audit
+ * (14 Dec 2026), for an administrator. Before a page is rewritten its content,
+ * Elementor data and SEO fields are saved to the _smile_backup_259 post meta
+ * (never overwritten once saved), so the old version can be restored.
+ * Titles that were too long or too short are written explicitly.
+ */
+function smile_pages_refresh_259() {
+	$stamp = '2.59.0';
+	if ( get_option( 'smile_pages_refresh' ) === $stamp || ! current_user_can( 'manage_options' ) || ! function_exists( 'smile_demo_json' ) || ! apply_filters( 'smile_pages_refresh', true ) ) {
+		return;
+	}
+	$defs = array();
+	foreach ( smile_demo_json( 'pages.json' ) as $p ) {
+		$defs[ $p['slug'] ] = $p;
+	}
+	$slugs     = array( 'our-goals', 'about-us', 'our-programmes', 'education-program', 'feeding-program', 'health-and-wellbeing', 'sports', 'gallery', 'child-care-and-shelter' );
+	$refreshed = array();
+	$skipped   = array();
+	foreach ( $slugs as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( ! $page || ! isset( $defs[ $slug ] ) ) {
+			$skipped[] = $slug;
+			continue;
+		}
+		$id = (int) $page->ID;
+		if ( ! metadata_exists( 'post', $id, '_smile_backup_259' ) ) {
+			add_post_meta(
+				$id,
+				'_smile_backup_259',
+				array(
+					'post_content'          => $page->post_content,
+					'_elementor_data'       => (string) get_post_meta( $id, '_elementor_data', true ),
+					'rank_math_title'       => (string) get_post_meta( $id, 'rank_math_title', true ),
+					'rank_math_description' => (string) get_post_meta( $id, 'rank_math_description', true ),
+				),
+				true
+			);
+		}
+		if ( smile_kc_write_page( $defs[ $slug ], $id ) ) {
+			$refreshed[] = $slug;
+		} else {
+			$skipped[] = $slug;
+		}
+	}
+
+	// Titles to 30-60 characters; Christmas description to 120-155.
+	$titles = array();
+	foreach ( array( 'about-us', 'donate', 'faq-page', 'child-protection-in-kenya' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && ! empty( $defs[ $slug ]['seo_title'] ) ) {
+			update_post_meta( $page->ID, 'rank_math_title', sanitize_text_field( $defs[ $slug ]['seo_title'] ) );
+			$titles[] = $slug;
+		}
+	}
+	$post_titles = json_decode( (string) file_get_contents( SMILE_THEME_DIR . '/demo/post-seo.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+	foreach ( array( 'orphaned-and-vulnerable-children-need-support-for-a-promising-future', 'a-place-to-call-home' ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $post && ! empty( $post_titles[ $slug ]['title'] ) ) {
+			update_post_meta( $post->ID, 'rank_math_title', sanitize_text_field( $post_titles[ $slug ]['title'] ) );
+			$titles[] = $slug;
+		}
+	}
+	$xmas = get_page_by_path( 'christmas-at-childrens-home-nairobi' );
+	if ( $xmas && ! empty( $defs['christmas-at-childrens-home-nairobi']['seo_desc'] ) ) {
+		update_post_meta( $xmas->ID, 'rank_math_description', sanitize_text_field( $defs['christmas-at-childrens-home-nairobi']['seo_desc'] ) );
+		$titles[] = 'christmas-at-childrens-home-nairobi (description)';
+	}
+
+	if ( class_exists( '\\Elementor\\Plugin' ) ) {
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache();
+	}
+	delete_transient( 'smile_llms_index' );
+	update_option( 'smile_pages_refresh', $stamp, false );
+	update_option(
+		'smile_pages_refresh_log',
+		array(
+			'time'      => time(),
+			'refreshed' => $refreshed,
+			'skipped'   => $skipped,
+			'seo'       => $titles,
+		),
+		false
+	);
+}
+add_action( 'admin_init', 'smile_pages_refresh_259', 42 );

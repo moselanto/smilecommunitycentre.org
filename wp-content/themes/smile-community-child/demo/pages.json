@@ -1479,7 +1479,7 @@
   "slug": "about-us",
   "title": "About Us",
   "order": 10,
-  "seo_title": "About Smile Community Centre | Children's Home, Kayole Nairobi",
+  "seo_title": "About Smile Community Centre | Children's Home, Nairobi",
   "seo_desc": "Founded by Margret Nekesa Khaemba, Smile Community Centre gives orphaned and vulnerable children in Soweto, Kayole a safe home, meals and school. Our story.",
   "image": "founder-children",
   "elementor": [
@@ -1730,35 +1730,73 @@
     "isInner": false
    },
    {
-    "id": "8b01aa",
+    "id": "29c9076",
     "elType": "section",
+    "isInner": false,
     "settings": {
      "gap": "extended",
-     "css_classes": "smile-sec smile-sec--mvx"
+     "css_classes": "smile-sec smile-sec--cream",
+     "structure": "10"
     },
     "elements": [
      {
-      "id": "8b01ac",
+      "id": "6c0ed44",
       "elType": "column",
+      "isInner": false,
       "settings": {
        "_column_size": 100,
        "_inline_size": null
       },
       "elements": [
        {
-        "id": "8b01ab",
+        "id": "d695e01",
         "elType": "widget",
+        "widgetType": "heading",
         "settings": {
-         "shortcode": "[smile_mv]"
+         "title": "Our purpose",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
         },
-        "elements": [],
-        "widgetType": "shortcode"
+        "elements": []
+       },
+       {
+        "id": "70ce07f",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "What <em>drives our work</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "c7fe748",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Everything we do comes back to one aim: helping children who have lost family support, and the women and young people around them, to stay safe, learn and grow towards independence. Our goals page sets out the full statements and the ten objectives behind our daily work.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       },
+       {
+        "id": "356f88a",
+        "elType": "widget",
+        "widgetType": "button",
+        "settings": {
+         "text": "Read our mission, vision and objectives",
+         "link": {
+          "url": "/our-goals/",
+          "is_external": "",
+          "nofollow": ""
+         },
+         "_css_classes": "smile-btn-el smile-btn-el--ghost"
+        },
+        "elements": []
        }
-      ],
-      "isInner": false
+      ]
      }
-    ],
-    "isInner": false
+    ]
    },
    {
     "id": "e25a760",
@@ -1854,37 +1892,6 @@
     "isInner": false
    },
    {
-    "id": "8b02aa",
-    "elType": "section",
-    "settings": {
-     "gap": "extended",
-     "css_classes": "smile-sec smile-sec--dream"
-    },
-    "elements": [
-     {
-      "id": "8b02ac",
-      "elType": "column",
-      "settings": {
-       "_column_size": 100,
-       "_inline_size": null
-      },
-      "elements": [
-       {
-        "id": "8b02ab",
-        "elType": "widget",
-        "settings": {
-         "shortcode": "[smile_dream]"
-        },
-        "elements": [],
-        "widgetType": "shortcode"
-       }
-      ],
-      "isInner": false
-     }
-    ],
-    "isInner": false
-   },
-   {
     "id": "7c26847",
     "elType": "section",
     "settings": {
@@ -1972,7 +1979,7 @@
     "isInner": false
    }
   ],
-  "html": "<section><p>About us</p><h1>About Smile Community Centre</h1><p>For many years, Smile has grown from one woman’s commitment to her neighbours into a children’s home serving orphaned and vulnerable children in Soweto, Kayole.</p><p><img src=\"smile-img:centre\" alt=\"Smile Community Centre Children&#x27;s Home in Soweto, Kayole, Nairobi\"></p></section><section><p>Our story</p><h2>How Smile began</h2><p>After recovering from a serious spinal injury, our founder, Margret Nekesa Khaemba, a mother of three, committed herself to serving God through community work. She began by counselling women, teaching home-based care, helping children with food and linking families to schools and health facilities in Kayole and Soweto.</p><p>In 2009 she registered the Smile self-help group, which trained women and youth to make beadwork, detergents and food products. Part of the proceeds helped families and bought food for street children.</p><p>Her work with street children and orphaned and vulnerable children showed the need for something more formal. In 2016 the group was registered with the Ministry of Labour, Social Security and Services as a Community Based Organisation.</p><p><a href=\"/our-founder/\">Meet our founder</a></p><p><img src=\"smile-img:founder-soweto\" alt=\"Margret Nekesa walking in Soweto\"></p></section><section><p>Milestones</p><h2>From an iron-sheet room to a safer home</h2><ol><li><strong>Margret’s own home</strong>Children referred by local police, with nowhere else to go, first lived with Margret’s family, who shared everything they had.</li><li><strong>An iron-sheet structure near Sabasaba</strong>A rented room next to PCEA Kayole church, with no water or electricity. Children studied by kerosene lamp, and when heavy rain came through the roof they returned to Margret’s house.</li><li><strong>A reclaimed plot near Steppa Stage, Soweto</strong>With well-wishers’ help, a former dump site was rehabilitated. Lift the Children supported improvements. The site later flooded and was no longer safe.</li><li><strong>Our current home at Mzesa, Soweto</strong>With support from individual well-wishers and Thrive Kenya, the centre moved to a rented building at Mzesa.</li></ol></section><section><p>Our purpose</p><h3>Mission</h3><p>To promote self-reliance, education and wellbeing of orphaned and vulnerable children, women and youth in the informal settlements.</p><p>Our hope</p><h3>Vision</h3><p>To see a community free from illiteracy, lack of sustainable income and poor health.</p></section><section><p><img src=\"smile-img:soweto\" alt=\"The Soweto and Kayole neighbourhood in Nairobi&#x27;s Eastlands, where the centre is located\"></p><p>Our community</p><h2>Why we work in Soweto and Kayole</h2><p>Nairobi is a growing city, but many families in its informal settlements live with poverty, poor housing, limited schooling and unreliable income. HIV/AIDS has left many children without parents. Children who lose family support can end up on the streets.</p><p>We work with children’s officers, chiefs, police and social workers so that children in danger can be received safely, cared for and, where possible, reunited with capable family members, in line with Kenya’s care reform.</p><p><a href=\"/our-goals/\">Our goals</a></p></section><section><p>Looking ahead</p><h2>Our dream</h2><p>We hope to have enough space to care for more children comfortably, and in the long term to open a community school and a health facility for the centre. These are future goals that depend on sustainable support.</p></section><section><h2>Help a child stay safe, fed and in school</h2><p>Your gift, your time or your organisation’s support makes daily care possible at Smile Community Centre.</p><p><a href=\"/donate/\">Donate Now</a></p><p><a href=\"/volunteer/\">Volunteer With Us</a></p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
+  "html": "<section><p>About us</p><h1>About Smile Community Centre</h1><p>For many years, Smile has grown from one woman’s commitment to her neighbours into a children’s home serving orphaned and vulnerable children in Soweto, Kayole.</p><p><img src=\"smile-img:centre\" alt=\"Smile Community Centre Children&#x27;s Home in Soweto, Kayole, Nairobi\"></p></section><section><p>Our story</p><h2>How Smile began</h2><p>After recovering from a serious spinal injury, our founder, Margret Nekesa Khaemba, a mother of three, committed herself to serving God through community work. She began by counselling women, teaching home-based care, helping children with food and linking families to schools and health facilities in Kayole and Soweto.</p><p>In 2009 she registered the Smile self-help group, which trained women and youth to make beadwork, detergents and food products. Part of the proceeds helped families and bought food for street children.</p><p>Her work with street children and orphaned and vulnerable children showed the need for something more formal. In 2016 the group was registered with the Ministry of Labour, Social Security and Services as a Community Based Organisation.</p><p><a href=\"/our-founder/\">Meet our founder</a></p><p><img src=\"smile-img:founder-soweto\" alt=\"Margret Nekesa walking in Soweto\"></p></section><section><p>Milestones</p><h2>From an iron-sheet room to a safer home</h2><ol><li><strong>Margret’s own home</strong>Children referred by local police, with nowhere else to go, first lived with Margret’s family, who shared everything they had.</li><li><strong>An iron-sheet structure near Sabasaba</strong>A rented room next to PCEA Kayole church, with no water or electricity. Children studied by kerosene lamp, and when heavy rain came through the roof they returned to Margret’s house.</li><li><strong>A reclaimed plot near Steppa Stage, Soweto</strong>With well-wishers’ help, a former dump site was rehabilitated. Lift the Children supported improvements. The site later flooded and was no longer safe.</li><li><strong>Our current home at Mzesa, Soweto</strong>With support from individual well-wishers and Thrive Kenya, the centre moved to a rented building at Mzesa.</li></ol></section><section><p>Our purpose</p><h2>What drives our work</h2><p>Everything we do comes back to one aim: helping children who have lost family support, and the women and young people around them, to stay safe, learn and grow towards independence. Our goals page sets out the full statements and the ten objectives behind our daily work.</p><p><a href=\"/our-goals/\">Read our mission, vision and objectives</a></p></section><section><p><img src=\"smile-img:soweto\" alt=\"The Soweto and Kayole neighbourhood in Nairobi&#x27;s Eastlands, where the centre is located\"></p><p>Our community</p><h2>Why we work in Soweto and Kayole</h2><p>Nairobi is a growing city, but many families in its informal settlements live with poverty, poor housing, limited schooling and unreliable income. HIV/AIDS has left many children without parents. Children who lose family support can end up on the streets.</p><p>We work with children’s officers, chiefs, police and social workers so that children in danger can be received safely, cared for and, where possible, reunited with capable family members, in line with Kenya’s care reform.</p><p><a href=\"/our-goals/\">Our goals</a></p></section><section><h2>Help a child stay safe, fed and in school</h2><p>Your gift, your time or your organisation’s support makes daily care possible at Smile Community Centre.</p><p><a href=\"/donate/\">Donate Now</a></p><p><a href=\"/volunteer/\">Volunteer With Us</a></p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
  },
  {
   "slug": "our-founder",
@@ -2556,6 +2563,114 @@
     ]
    },
    {
+    "id": "78091f5",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "29a46e0",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "2e3f1fa",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Our goals in practice",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "def4849",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "How our objectives are <em>carried out today</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "fcf4f71",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Our ten objectives are not a wish list. Most of them describe work that happens every week at our home in Mzesa, Soweto, Kayole, and in the neighbourhood around it. Below, we group the objectives and explain how each group is put into practice through our current programmes.</p><h3>Food, shelter and education</h3><p>The first objective is the heart of everything we do. Children referred to us by the police, local chiefs, children’s officers or community social workers receive a safe bed, clothing and daily care through our <a href=\"/child-care-and-shelter/\">child care and shelter</a> work. Every child in our care goes to school, and our <a href=\"/education-program/\">education programme</a> helps with fees, uniforms, books and learning materials through primary and secondary school. Meals are served every day, and when well-wishers donate enough food our <a href=\"/feeding-program/\">feeding programme</a> also reaches families in Soweto and Kayole.</p><h3>Health, nutrition and HIV/AIDS awareness</h3><p>Several objectives deal with health. We link children to health facilities, arrange medical referrals and offer counselling, and we help families understand good nutrition. HIV/AIDS has left many children in our community without parents, so we offer counselling and support to children affected by it and speak openly against stigma. The red ribbon in our logo stands for that solidarity. Read more on our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> page.</p><h3>Counselling and psychological support</h3><p>Many children arrive after a difficult start in life. Guidance and counselling are part of daily care, and we refer teenagers, young people and women for further counselling where they need it. Women affected by abuse are referred for counselling and any help within our reach, although our home shelters children only.</p><h3>Talent, sport and play</h3><p>We develop talent through sports and games. Our children play football and basketball, and on weekends they take part in football matches at Jacaranda Grounds. See our <a href=\"/sports/\">sports and recreation</a> page.</p><h3>Partnership, rights and safe care</h3><p>We work with local, national and international organisations, and with volunteers and visitors, to share ideas and build capacity. Standing up for children’s rights starts at home: every visitor follows our <a href=\"/safeguarding/\">safeguarding</a> rules, and, following the Government of Kenya’s care reform, we take part in reuniting children with capable family members where it is safe to do so.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "65785d6",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "8cdda43",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "18be1fe",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Where it began",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "bab6e59",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Why these goals <em>matter to us</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "2a61111",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>These goals grew out of our founder’s own work with women, street children and vulnerable families in Kayole and Soweto. You can read how that work started on <a href=\"/our-founder/\">our founder’s page</a>, see what support has made possible on <a href=\"/our-impact/\">our impact</a> page, and look at everyday moments in our <a href=\"/gallery/\">gallery</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "8a03aa",
     "elType": "section",
     "isInner": false,
@@ -2586,9 +2701,117 @@
       ]
      }
     ]
+   },
+   {
+    "id": "f15901b",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "5030e77",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "4797acf",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Help us reach these goals",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "5856d8f",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Ways to <em>support the work</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "31547f8",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Every goal on this page depends on people who choose to help. You can <a href=\"/donate/\">donate</a> towards meals, school costs and medical care, <a href=\"/volunteer/\">volunteer</a> when opportunities open, <a href=\"/partner-with-us/\">partner with us</a> as a company, school, church or group, or look at current <a href=\"/careers/\">careers at Smile</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "642bdf8",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--cream",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "f5f4254",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "fe0e1bd",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "28f3c77",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Our goals <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "9b1973a",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>What is Smile Community Centre’s mission?</h3><p>Our mission is to promote self-reliance, education and wellbeing of orphaned and vulnerable children, women and youth in the informal settlements. In practice, that means giving children referred to us a safe home, daily meals and schooling, and supporting families in Soweto and Kayole, Nairobi, through counselling, health referrals and community feeding.</p><h3>What is Smile’s vision for the community?</h3><p>We want to see a community free from illiteracy, lack of sustainable income and poor health. Education, good nutrition, health care and counselling are the tools we use, so that children who grow up at Smile, and the families around us, can build safer and more independent lives.</p><h3>Are the school and health facility running today?</h3><p>Not yet. More space, a community school, a health facility and further rescue centres are long-term aspirations, not current services. Each one depends on sustainable support from donors and partners. Today, every child in our care goes to school and is linked to existing health facilities for treatment.</p><h3>How can I help Smile reach its goals?</h3><p>You can give towards meals, school costs and medical care on our donation page, offer your time as a volunteer when opportunities open, or bring your company, school, church or group in as a partner. Each kind of support helps us carry out our objectives in Soweto and Kayole every week.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
    }
   ],
-  "html": "<section><p>Our goals</p><h1>Mission, vision and objectives</h1><p>What we work towards today, and what we hope to achieve with sustainable support.</p></section><section><p>Mission</p><p class=\"smile-lead\">To promote self-reliance, education and wellbeing of orphaned and vulnerable children, women and youth in the informal settlements.</p><p>Vision</p><p class=\"smile-lead\">To see a community free from illiteracy, lack of sustainable income and poor health.</p></section><section><h2>Our objectives</h2><ul><li>Provide food, shelter and education for orphaned and vulnerable children.</li><li>Raise awareness of HIV/AIDS, which has left many children orphaned, and fight stigma and discrimination.</li><li>Offer training in hygiene, environmental management, and skills and technical training.</li><li>Offer counselling, medical referral, and food and nutrition support.</li><li>Help young people and the wider community understand good nutrition and health through home-based care and feeding programmes.</li><li>Promote awareness of preventing mother-to-child HIV transmission, and maternal, newborn and child health among young women.</li><li>Encourage exchange between Smile and local, national and international organisations to build capacity and share ideas and culture.</li><li>Provide psychological support through counselling for teenagers, youth and women.</li><li>Develop talent through sports and games.</li><li>Advocate for human rights and the right to live positively.</li></ul></section><section><p>Long-term goals</p><h2>Expanding our reach</h2><p>When sustainable donor funding allows, Smile hopes to mobilise more communities across Kenya by opening further rescue centres for orphaned and vulnerable children, and to build a community school and health facility. These are aspirations, not current services.</p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
+  "html": "<section><p>Our goals</p><h1>Mission, vision and objectives</h1><p>What we work towards today, and what we hope to achieve with sustainable support.</p></section><section><p>Mission</p><p class=\"smile-lead\">To promote self-reliance, education and wellbeing of orphaned and vulnerable children, women and youth in the informal settlements.</p><p>Vision</p><p class=\"smile-lead\">To see a community free from illiteracy, lack of sustainable income and poor health.</p></section><section><h2>Our objectives</h2><ul><li>Provide food, shelter and education for orphaned and vulnerable children.</li><li>Raise awareness of HIV/AIDS, which has left many children orphaned, and fight stigma and discrimination.</li><li>Offer training in hygiene, environmental management, and skills and technical training.</li><li>Offer counselling, medical referral, and food and nutrition support.</li><li>Help young people and the wider community understand good nutrition and health through home-based care and feeding programmes.</li><li>Promote awareness of preventing mother-to-child HIV transmission, and maternal, newborn and child health among young women.</li><li>Encourage exchange between Smile and local, national and international organisations to build capacity and share ideas and culture.</li><li>Provide psychological support through counselling for teenagers, youth and women.</li><li>Develop talent through sports and games.</li><li>Advocate for human rights and the right to live positively.</li></ul></section><section><p>Our goals in practice</p><h2>How our objectives are carried out today</h2><p>Our ten objectives are not a wish list. Most of them describe work that happens every week at our home in Mzesa, Soweto, Kayole, and in the neighbourhood around it. Below, we group the objectives and explain how each group is put into practice through our current programmes.</p><h3>Food, shelter and education</h3><p>The first objective is the heart of everything we do. Children referred to us by the police, local chiefs, children’s officers or community social workers receive a safe bed, clothing and daily care through our <a href=\"/child-care-and-shelter/\">child care and shelter</a> work. Every child in our care goes to school, and our <a href=\"/education-program/\">education programme</a> helps with fees, uniforms, books and learning materials through primary and secondary school. Meals are served every day, and when well-wishers donate enough food our <a href=\"/feeding-program/\">feeding programme</a> also reaches families in Soweto and Kayole.</p><h3>Health, nutrition and HIV/AIDS awareness</h3><p>Several objectives deal with health. We link children to health facilities, arrange medical referrals and offer counselling, and we help families understand good nutrition. HIV/AIDS has left many children in our community without parents, so we offer counselling and support to children affected by it and speak openly against stigma. The red ribbon in our logo stands for that solidarity. Read more on our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> page.</p><h3>Counselling and psychological support</h3><p>Many children arrive after a difficult start in life. Guidance and counselling are part of daily care, and we refer teenagers, young people and women for further counselling where they need it. Women affected by abuse are referred for counselling and any help within our reach, although our home shelters children only.</p><h3>Talent, sport and play</h3><p>We develop talent through sports and games. Our children play football and basketball, and on weekends they take part in football matches at Jacaranda Grounds. See our <a href=\"/sports/\">sports and recreation</a> page.</p><h3>Partnership, rights and safe care</h3><p>We work with local, national and international organisations, and with volunteers and visitors, to share ideas and build capacity. Standing up for children’s rights starts at home: every visitor follows our <a href=\"/safeguarding/\">safeguarding</a> rules, and, following the Government of Kenya’s care reform, we take part in reuniting children with capable family members where it is safe to do so.</p></section><section><p>Where it began</p><h2>Why these goals matter to us</h2><p>These goals grew out of our founder’s own work with women, street children and vulnerable families in Kayole and Soweto. You can read how that work started on <a href=\"/our-founder/\">our founder’s page</a>, see what support has made possible on <a href=\"/our-impact/\">our impact</a> page, and look at everyday moments in our <a href=\"/gallery/\">gallery</a>.</p></section><section><p>Long-term goals</p><h2>The future we are building towards (aspirations)</h2><p>When sustainable donor funding allows, Smile hopes to mobilise more communities across Kenya by opening further rescue centres for orphaned and vulnerable children, and to build a community school and health facility. These are aspirations, not current services.</p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section><section><p>Help us reach these goals</p><h2>Ways to support the work</h2><p>Every goal on this page depends on people who choose to help. You can <a href=\"/donate/\">donate</a> towards meals, school costs and medical care, <a href=\"/volunteer/\">volunteer</a> when opportunities open, <a href=\"/partner-with-us/\">partner with us</a> as a company, school, church or group, or look at current <a href=\"/careers/\">careers at Smile</a>.</p></section><section><p>Questions and answers</p><h2>Our goals in brief</h2><h3>What is Smile Community Centre’s mission?</h3><p>Our mission is to promote self-reliance, education and wellbeing of orphaned and vulnerable children, women and youth in the informal settlements. In practice, that means giving children referred to us a safe home, daily meals and schooling, and supporting families in Soweto and Kayole, Nairobi, through counselling, health referrals and community feeding.</p><h3>What is Smile’s vision for the community?</h3><p>We want to see a community free from illiteracy, lack of sustainable income and poor health. Education, good nutrition, health care and counselling are the tools we use, so that children who grow up at Smile, and the families around us, can build safer and more independent lives.</p><h3>Are the school and health facility running today?</h3><p>Not yet. More space, a community school, a health facility and further rescue centres are long-term aspirations, not current services. Each one depends on sustainable support from donors and partners. Today, every child in our care goes to school and is linked to existing health facilities for treatment.</p><h3>How can I help Smile reach its goals?</h3><p>You can give towards meals, school costs and medical care on our donation page, offer your time as a volunteer when opportunities open, or bring your company, school, church or group in as a partner. Each kind of support helps us carry out our objectives in Soweto and Kayole every week.</p></section>\n"
  },
  {
   "slug": "our-programmes",
@@ -2827,6 +3050,114 @@
     ]
    },
    {
+    "id": "f2a09b7",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "3621b63",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "515a620",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "How it fits together",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "c7465d0",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "One home, <em>six connected programmes</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "1f7eb25",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Smile Community Centre runs six connected programmes from its home in Mzesa, Soweto, Kayole, in Nairobi’s Eastlands. Shelter, meals, schooling, health care and play are given together, because a child who is safe but hungry, or fed but out of school, cannot thrive.</p><p>A child referred to us by the authorities is given a bed, clothing and daily meals through <a href=\"/child-care-and-shelter/\">child care and shelter</a>, and is enrolled in school with help from our <a href=\"/education-program/\">education programme</a>. Our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> work makes sure each child receives medical care and counselling, and weekends bring football and basketball through <a href=\"/sports/\">sports and recreation</a>. Beyond our gate, the <a href=\"/feeding-program/\">feeding programme</a> and community outreach support widows, single parents and neighbours in need.</p><p>Each programme carries out one or more of the ten objectives set out on <a href=\"/our-goals/\">our goals</a> page, and you can see everyday moments from all of them in our <a href=\"/gallery/\">gallery</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "f149ca5",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--cream",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "027090f",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "af3c7d0",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "b848212",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Our programmes <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "9eb6912",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>What programmes does Smile Community Centre run?</h3><p>Smile runs six programmes: child care and shelter, education and school support, a feeding programme, health and wellbeing, sports and recreation, and community outreach. Together they give orphaned and vulnerable children in Soweto and Kayole, Nairobi, a safe home, daily meals, schooling, medical care and the chance to play.</p><h3>Who do the programmes serve?</h3><p>Our home cares for orphaned and vulnerable children referred to us by police, children’s officers, chiefs and social workers. Through community feeding and outreach we also support women, children, widows and single parents in the surrounding neighbourhood who struggle to afford food or clothing.</p><h3>How can I support a programme?</h3><p>You can give through our donation page, donate food, school items or sports equipment, organise a feeding day with your group, or ask about <a href=\"/volunteer/\">volunteering</a> and <a href=\"/careers/\">careers</a>. Please contact the centre before delivering goods so that what you bring matches what is needed.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "b12aa1f",
     "elType": "section",
     "settings": {
@@ -2916,7 +3247,7 @@
     "isInner": false
    }
   ],
-  "html": "<section><p>Our programmes</p><h1>How we care for children</h1><p>Shelter, meals, schooling, health support and play, together with outreach for families in Soweto and Kayole.</p><p><img src=\"smile-img:feeding3time\" alt=\"Children at mealtime at the centre\"></p></section><section><p><img src=\"smile-img:pupils\" alt=\"Young pupils in school uniform outside the centre\"></p><h3>Education and school support</h3><p>School enrolment, fees, uniforms, learning materials and mentoring through primary and secondary school.</p><p><a href=\"/education-program/\">Education Programme</a></p><p><img src=\"smile-img:feeding2\" alt=\"Children eating during a feeding programme\"></p><h3>Feeding programme</h3><p>Daily meals at home and a seasonal community feeding programme for more than 300 children.</p><p><a href=\"/feeding-program/\">Feeding Programme</a></p><p><img src=\"smile-img:staff-serving\" alt=\"A staff member serving children at the centre\"></p><h3>Shelter and child care</h3><p>Safe shelter, clothing and daily care for children referred by the authorities.</p><p><a href=\"/child-care-and-shelter/\">Child Care and Shelter</a></p></section><section><p><img src=\"smile-img:doctors\" alt=\"Volunteer doctors with children from the centre\"></p><h3>Health and wellbeing</h3><p>Medical referrals, counselling and HIV/AIDS support for children and women.</p><p><a href=\"/health-and-wellbeing/\">Health and Wellbeing</a></p><p><img src=\"smile-img:skipping\" alt=\"Children rope skipping at Jacaranda Grounds\"></p><h3>Sports and recreation</h3><p>Weekend football, basketball and play at Jacaranda Grounds.</p><p><a href=\"/sports/\">Sports and Talent</a></p><p><img src=\"smile-img:feeding3\" alt=\"Children eating together at the centre\"></p><h3>Community outreach</h3><p>Food support for widows and single parents, and donated clothes for neighbours in need.</p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section><section><h2>Help a child stay safe, fed and in school</h2><p>Your gift, your time or your organisation’s support makes daily care possible at Smile Community Centre.</p><p><a href=\"/donate/\">Donate Now</a></p><p><a href=\"/volunteer/\">Volunteer With Us</a></p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
+  "html": "<section><p>Our programmes</p><h1>How we care for children</h1><p>Shelter, meals, schooling, health support and play, together with outreach for families in Soweto and Kayole.</p><p><img src=\"smile-img:feeding3time\" alt=\"Children at mealtime at the centre\"></p></section><section><p><img src=\"smile-img:pupils\" alt=\"Young pupils in school uniform outside the centre\"></p><h3>Education and school support</h3><p>School enrolment, fees, uniforms, learning materials and mentoring through primary and secondary school.</p><p><a href=\"/education-program/\">Education Programme</a></p><p><img src=\"smile-img:feeding2\" alt=\"Children eating during a feeding programme\"></p><h3>Feeding programme</h3><p>Daily meals at home and a seasonal community feeding programme.</p><p><a href=\"/feeding-program/\">Feeding Programme</a></p><p><img src=\"smile-img:staff-serving\" alt=\"A staff member serving children at the centre\"></p><h3>Shelter and child care</h3><p>Safe shelter, clothing and daily care for children referred by the authorities.</p><p><a href=\"/child-care-and-shelter/\">Child Care and Shelter</a></p></section><section><p><img src=\"smile-img:doctors\" alt=\"Volunteer doctors with children from the centre\"></p><h3>Health and wellbeing</h3><p>Medical referrals, counselling and HIV/AIDS support for children and women.</p><p><a href=\"/health-and-wellbeing/\">Health and Wellbeing</a></p><p><img src=\"smile-img:skipping\" alt=\"Children rope skipping at Jacaranda Grounds\"></p><h3>Sports and recreation</h3><p>Weekend football, basketball and play at Jacaranda Grounds.</p><p><a href=\"/sports/\">Sports and Talent</a></p><p><img src=\"smile-img:feeding3\" alt=\"Children eating together at the centre\"></p><h3>Community outreach</h3><p>Food support for widows and single parents, and donated clothes for neighbours in need.</p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section><section><p>How it fits together</p><h2>One home, six connected programmes</h2><p>Smile Community Centre runs six connected programmes from its home in Mzesa, Soweto, Kayole, in Nairobi’s Eastlands. Shelter, meals, schooling, health care and play are given together, because a child who is safe but hungry, or fed but out of school, cannot thrive.</p><p>A child referred to us by the authorities is given a bed, clothing and daily meals through <a href=\"/child-care-and-shelter/\">child care and shelter</a>, and is enrolled in school with help from our <a href=\"/education-program/\">education programme</a>. Our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> work makes sure each child receives medical care and counselling, and weekends bring football and basketball through <a href=\"/sports/\">sports and recreation</a>. Beyond our gate, the <a href=\"/feeding-program/\">feeding programme</a> and community outreach support widows, single parents and neighbours in need.</p><p>Each programme carries out one or more of the ten objectives set out on <a href=\"/our-goals/\">our goals</a> page, and you can see everyday moments from all of them in our <a href=\"/gallery/\">gallery</a>.</p></section><section><p>Questions and answers</p><h2>Our programmes in brief</h2><h3>What programmes does Smile Community Centre run?</h3><p>Smile runs six programmes: child care and shelter, education and school support, a feeding programme, health and wellbeing, sports and recreation, and community outreach. Together they give orphaned and vulnerable children in Soweto and Kayole, Nairobi, a safe home, daily meals, schooling, medical care and the chance to play.</p><h3>Who do the programmes serve?</h3><p>Our home cares for orphaned and vulnerable children referred to us by police, children’s officers, chiefs and social workers. Through community feeding and outreach we also support women, children, widows and single parents in the surrounding neighbourhood who struggle to afford food or clothing.</p><h3>How can I support a programme?</h3><p>You can give through our donation page, donate food, school items or sports equipment, organise a feeding day with your group, or ask about <a href=\"/volunteer/\">volunteering</a> and <a href=\"/careers/\">careers</a>. Please contact the centre before delivering goods so that what you bring matches what is needed.</p></section><section><h2>Help a child stay safe, fed and in school</h2><p>Your gift, your time or your organisation’s support makes daily care possible at Smile Community Centre.</p><p><a href=\"/donate/\">Donate Now</a></p><p><a href=\"/volunteer/\">Volunteer With Us</a></p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
  },
  {
   "slug": "education-program",
@@ -3275,6 +3606,114 @@
     ]
    },
    {
+    "id": "39f5354",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "ef3d487",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "13fdec3",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Education at a glance",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "cb89c87",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "What the education <em>programme covers</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "508fceb",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Every child who lives at Smile goes to school, and the education programme exists to keep them there. Our support covers primary and secondary education: school fees and required school costs, uniforms, textbooks, exercise books, stationery and other learning materials, together with guidance and mentoring as children grow.</p><p>Learning does not stop at the school gate. Homework is part of the daily routine at home, older children encourage younger ones, and volunteer tutors and mentors help where they can. A full stomach matters too, which is why the education programme works hand in hand with our <a href=\"/feeding-program/\">feeding programme</a>, while our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> work keeps children well enough to attend.</p><p>Education sits alongside food and shelter in the first of the ten objectives on <a href=\"/our-goals/\">our goals</a> page. You can see children ready for school and doing homework in our <a href=\"/gallery/\">gallery</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0933f71",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "a587e84",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "39892ef",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "ec070a4",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Education support <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "ca7dc47",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>Does every child at Smile go to school?</h3><p>Yes. Every child in our care is enrolled in school when they arrive and is supported through primary and secondary education. We help with school fees and required costs, uniforms, books and learning materials, so that a child’s schooling is not cut short by poverty or by a difficult start in life.</p><h3>What happens after secondary school?</h3><p>Our core support covers primary and secondary school. Former residents have continued their studies through scholarships, well-wishers and part-time work, and two of the first teenagers we rescued qualified for university. We are looking for partners to help young people move into college, technical training and work.</p><h3>How can I help with education?</h3><p>You can contribute to school fees and costs, donate textbooks, exercise books, pens and stationery, or <a href=\"/volunteer/\">volunteer</a> as a tutor or mentor when opportunities open. Organisations can <a href=\"/partner-with-us/\">partner with us</a> to support young people after secondary school, and current openings are on our <a href=\"/careers/\">careers</a> page.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "553e132",
     "elType": "section",
     "isInner": false,
@@ -3328,7 +3767,7 @@
     ]
    }
   ],
-  "html": "<section><p>Education programme</p><h1>Education lights the way</h1><p>Every child in our care goes to school. We help them stay there.</p><p><a href=\"/donate/\">Support Education</a></p><p><img src=\"smile-img:pupils\" alt=\"Young pupils in school uniform outside the centre\"></p></section><section><h2>Why education matters here</h2><p>In Nairobi’s informal settlements, poverty and difficult living conditions make it hard for children to learn. Some children are orphaned, and others are displaced from home by family conflict.</p><p>Smile hosts and educates orphaned and vulnerable children from Kayole and Soweto. We began in an iron-sheet room without electricity, where children studied at night by kerosene lamp. Today, thanks to well-wishers, we offer full-time educational support to the children who live in our home.</p><p><img src=\"smile-img:education\" alt=\"Children from the centre studying\"></p></section><section><p><img src=\"smile-img:highschool\" alt=\"Secondary school students supported by the centre\"></p><h2>From our first classroom to university</h2><p>Two of the first teenagers we rescued completed secondary school and qualified for university, one to study industrial chemistry and the other metrology. Former residents continue their studies through scholarships, well-wishers and part-time work.</p><p>Our core support covers primary and secondary education. We are looking for partners to help young people make the move into college, technical training and work.</p></section><section><h2>How you can help</h2><ul><li>Contribute to school fees and required school costs.</li><li>Donate textbooks, exercise books, pens and other stationery.</li><li>Volunteer as a tutor or mentor.</li><li>Partner with us to support young people after secondary school.</li></ul><p><a href=\"/donate/\">Support Education</a></p><p><a href=\"/volunteer/\">Volunteer as a mentor</a></p></section>"
+  "html": "<section><p>Education programme</p><h1>Education lights the way</h1><p>Every child in our care goes to school. We help them stay there.</p><p><a href=\"/donate/\">Support Education</a></p><p><img src=\"smile-img:pupils\" alt=\"Young pupils in school uniform outside the centre\"></p></section><section><h2>Why education matters here</h2><p>In Nairobi’s informal settlements, poverty and difficult living conditions make it hard for children to learn. Some children are orphaned, and others are displaced from home by family conflict.</p><p>Smile hosts and educates orphaned and vulnerable children from Kayole and Soweto. We began in an iron-sheet room without electricity, where children studied at night by kerosene lamp. Today, thanks to well-wishers, we offer full-time educational support to the children who live in our home.</p><p><img src=\"smile-img:education\" alt=\"Children from the centre studying\"></p></section><section><p><img src=\"smile-img:highschool\" alt=\"Secondary school students supported by the centre\"></p><h2>From our first classroom to university</h2><p>Two of the first teenagers we rescued completed secondary school and qualified for university, one to study industrial chemistry and the other metrology. Former residents continue their studies through scholarships, well-wishers and part-time work.</p><p>Our core support covers primary and secondary education. We are looking for partners to help young people make the move into college, technical training and work.</p></section><section><h2>How you can help</h2><ul><li>Contribute to school fees and required school costs.</li><li>Donate textbooks, exercise books, pens and other stationery.</li><li>Volunteer as a tutor or mentor.</li><li>Partner with us to support young people after secondary school.</li></ul><p><a href=\"/donate/\">Support Education</a></p><p><a href=\"/volunteer/\">Volunteer as a mentor</a></p></section><section><p>Education at a glance</p><h2>What the education programme covers</h2><p>Every child who lives at Smile goes to school, and the education programme exists to keep them there. Our support covers primary and secondary education: school fees and required school costs, uniforms, textbooks, exercise books, stationery and other learning materials, together with guidance and mentoring as children grow.</p><p>Learning does not stop at the school gate. Homework is part of the daily routine at home, older children encourage younger ones, and volunteer tutors and mentors help where they can. A full stomach matters too, which is why the education programme works hand in hand with our <a href=\"/feeding-program/\">feeding programme</a>, while our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> work keeps children well enough to attend.</p><p>Education sits alongside food and shelter in the first of the ten objectives on <a href=\"/our-goals/\">our goals</a> page. You can see children ready for school and doing homework in our <a href=\"/gallery/\">gallery</a>.</p></section><section><p>Questions and answers</p><h2>Education support in brief</h2><h3>Does every child at Smile go to school?</h3><p>Yes. Every child in our care is enrolled in school when they arrive and is supported through primary and secondary education. We help with school fees and required costs, uniforms, books and learning materials, so that a child’s schooling is not cut short by poverty or by a difficult start in life.</p><h3>What happens after secondary school?</h3><p>Our core support covers primary and secondary school. Former residents have continued their studies through scholarships, well-wishers and part-time work, and two of the first teenagers we rescued qualified for university. We are looking for partners to help young people move into college, technical training and work.</p><h3>How can I help with education?</h3><p>You can contribute to school fees and costs, donate textbooks, exercise books, pens and stationery, or <a href=\"/volunteer/\">volunteer</a> as a tutor or mentor when opportunities open. Organisations can <a href=\"/partner-with-us/\">partner with us</a> to support young people after secondary school, and current openings are on our <a href=\"/careers/\">careers</a> page.</p></section>\n"
  },
  {
   "slug": "feeding-program",
@@ -3687,6 +4126,114 @@
     ]
    },
    {
+    "id": "eadf5e7",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "2f0697f",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "ddf2127",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Meals at Smile",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "9af1868",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "How the feeding <em>programme works</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "997fd4e",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>The feeding programme has two parts. Inside our home, children are fed every day, because no child should learn or grow on an empty stomach. Outside it, a seasonal community feeding programme reaches women and children in Soweto and Kayole who cannot afford a meal, working alongside other children’s homes in Kayole, Donholm and Soweto.</p><p>When well-wishers donate enough food, families come to our office for a meal and take cereals or flour home. Groups, churches and companies can also organise a feeding day together with the centre. Good nutrition supports everything else we do: children who eat well concentrate better in class through our <a href=\"/education-program/\">education programme</a> and stay healthier, as our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> work shows.</p><p>Food appears in the very first of the objectives on <a href=\"/our-goals/\">our goals</a> page, and helping families understand good nutrition is another. Photographs from community feeding days are in our <a href=\"/gallery/\">gallery</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "72cf4f5",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "9f64e0a",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "1fe8e41",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "e949aaa",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "The feeding programme <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "d7c0103",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>Who does the feeding programme reach?</h3><p>Children living at Smile are fed every day. The seasonal community feeding programme mainly reaches women and children in Soweto and Kayole who cannot afford a meal, and it involves other children’s homes in Kayole, Donholm and Soweto. Families receive a meal and, when food allows, cereals or flour to take home.</p><h3>Why is the community programme seasonal?</h3><p>Community feeding depends on donated food and funds, so it runs when well-wishers make it possible. We would like to run it regularly and reach neighbouring areas such as Sabasaba, Kayole One and Matopeni, but doing so depends on steady support from donors and partners.</p><h3>Can my group organise a feeding day?</h3><p>Yes. Churches, companies, schools and friendship groups can organise a feeding day with the centre, or donate flour, cereals and cooking essentials. Please contact us first so that what you bring matches what is needed, or ask about <a href=\"/volunteer/\">volunteering</a> with the team.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "d46381c",
     "elType": "section",
     "isInner": false,
@@ -3740,7 +4287,7 @@
     ]
    }
   ],
-  "html": "<section><p>Feeding programme</p><h1>No child should learn or grow on an empty stomach</h1><p>We feed the children in our home every day and run a community feeding programme in Soweto and Kayole.</p><p><a href=\"/donate/\">Support the Feeding Programme</a></p><p><img src=\"smile-img:feeding1\" alt=\"Children being served food during a community feeding programme in Soweto\"></p></section><section><h2>Why it matters</h2><p>Malnutrition is common among children in informal settlements and affects both physical growth and brain development. Many families struggle to afford a single meal a day.</p><p>Our feeding programme runs seasonally with the support of well-wishers. It mainly reaches women and children who cannot afford a meal, and it involves other children’s homes in Kayole, Donholm and Soweto. When enough food is donated, families come to our office for a meal and receive cereals or flour to take home.</p><p><img src=\"smile-img:feeding2\" alt=\"Children eating during a feeding programme\"></p></section><section><h2>Our hope for the programme</h2><p>We would like to run the feeding programme regularly rather than seasonally, and to reach neighbouring areas such as Sabasaba, Kayole One and Matopeni. Doing so depends on steady support.</p><h3>How you can help</h3><ul><li>Donate funds for food and clean water.</li><li>Donate food items such as flour, cereals and cooking essentials.</li><li>Organise a feeding day with your group or company.</li></ul><p><a href=\"/donate/\">Give for meals</a></p><p><a href=\"/partner-with-us/\">Organise a feeding day</a></p><p><img src=\"smile-img:feeding3\" alt=\"Children eating together at the centre\"></p></section>"
+  "html": "<section><p>Feeding programme</p><h1>No child should learn or grow on an empty stomach</h1><p>We feed the children in our home every day and run a community feeding programme in Soweto and Kayole.</p><p><a href=\"/donate/\">Support the Feeding Programme</a></p><p><img src=\"smile-img:feeding1\" alt=\"Children being served food during a community feeding programme in Soweto\"></p></section><section><h2>Why it matters</h2><p>Malnutrition is common among children in informal settlements and affects both physical growth and brain development. Many families struggle to afford a single meal a day.</p><p>Our feeding programme runs seasonally with the support of well-wishers. It mainly reaches women and children who cannot afford a meal, and it involves other children’s homes in Kayole, Donholm and Soweto. When enough food is donated, families come to our office for a meal and receive cereals or flour to take home.</p><p><img src=\"smile-img:feeding2\" alt=\"Children eating during a feeding programme\"></p></section><section><h2>Our hope for the programme</h2><p>We would like to run the feeding programme regularly rather than seasonally, and to reach neighbouring areas such as Sabasaba, Kayole One and Matopeni. Doing so depends on steady support.</p><h3>How you can help</h3><ul><li>Donate funds for food and clean water.</li><li>Donate food items such as flour, cereals and cooking essentials.</li><li>Organise a feeding day with your group or company.</li></ul><p><a href=\"/donate/\">Give for meals</a></p><p><a href=\"/partner-with-us/\">Organise a feeding day</a></p><p><img src=\"smile-img:feeding3\" alt=\"Children eating together at the centre\"></p></section><section><p>Meals at Smile</p><h2>How the feeding programme works</h2><p>The feeding programme has two parts. Inside our home, children are fed every day, because no child should learn or grow on an empty stomach. Outside it, a seasonal community feeding programme reaches women and children in Soweto and Kayole who cannot afford a meal, working alongside other children’s homes in Kayole, Donholm and Soweto.</p><p>When well-wishers donate enough food, families come to our office for a meal and take cereals or flour home. Groups, churches and companies can also organise a feeding day together with the centre. Good nutrition supports everything else we do: children who eat well concentrate better in class through our <a href=\"/education-program/\">education programme</a> and stay healthier, as our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> work shows.</p><p>Food appears in the very first of the objectives on <a href=\"/our-goals/\">our goals</a> page, and helping families understand good nutrition is another. Photographs from community feeding days are in our <a href=\"/gallery/\">gallery</a>.</p></section><section><p>Questions and answers</p><h2>The feeding programme in brief</h2><h3>Who does the feeding programme reach?</h3><p>Children living at Smile are fed every day. The seasonal community feeding programme mainly reaches women and children in Soweto and Kayole who cannot afford a meal, and it involves other children’s homes in Kayole, Donholm and Soweto. Families receive a meal and, when food allows, cereals or flour to take home.</p><h3>Why is the community programme seasonal?</h3><p>Community feeding depends on donated food and funds, so it runs when well-wishers make it possible. We would like to run it regularly and reach neighbouring areas such as Sabasaba, Kayole One and Matopeni, but doing so depends on steady support from donors and partners.</p><h3>Can my group organise a feeding day?</h3><p>Yes. Churches, companies, schools and friendship groups can organise a feeding day with the centre, or donate flour, cereals and cooking essentials. Please contact us first so that what you bring matches what is needed, or ask about <a href=\"/volunteer/\">volunteering</a> with the team.</p></section>\n"
  },
  {
   "slug": "child-care-and-shelter",
@@ -4099,6 +4646,114 @@
     ]
    },
    {
+    "id": "136e22a",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "c7c9b92",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "f05c106",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Daily care",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "a4acc9a",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "What a child <em>receives at Smile</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "0ffc191",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Child care and shelter is where our work begins. A child who comes to Smile receives immediate shelter, a safe bed, daily meals, clothing and medical care, and is enrolled in school. Around those basics sits the everyday care any child needs: a routine, adults who listen, guidance and counselling, and time to play.</p><p>Care at Smile is connected to every other programme. Meals come through our <a href=\"/feeding-program/\">feeding programme</a>, schooling through the <a href=\"/education-program/\">education programme</a>, treatment and counselling through <a href=\"/health-and-wellbeing/\">health and wellbeing</a>, and football and basketball through <a href=\"/sports/\">sports and recreation</a>. Providing food, shelter and education is the first of the objectives on <a href=\"/our-goals/\">our goals</a> page, and our <a href=\"/gallery/\">gallery</a> shows daily life at the home.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "82563b4",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "a71547e",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "5aaaf06",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "4b27681",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Child care and shelter <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "d4cb5a7",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>How are children placed at Smile?</h3><p>Children come to Smile through police officers, children’s officers, local chiefs and community social workers when a child has nowhere safe to go. We shelter a child only with the authorisation documents required from the police, the court or the children’s office. We do not accept children directly from the public.</p><h3>Does Smile arrange adoptions?</h3><p>No. Smile does not arrange adoptions. Anyone wishing to adopt should contact their nearest children’s office or a certified adoption agency, as Kenyan law requires. Where it is safe, we take part in reuniting children with capable family members, in line with the Government of Kenya’s care reform.</p><h3>What should I do if a child is in danger?</h3><p>Call the National Child Helpline on 116, which is free and open 24 hours, or the police on 999 or 112. Please do not bring a child to the centre yourself. Read how we protect children on our <a href=\"/safeguarding/\">safeguarding</a> page, or ask about <a href=\"/volunteer/\">volunteering</a> with us.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "0d1d78e",
     "elType": "section",
     "isInner": false,
@@ -4241,7 +4896,7 @@
     "isInner": false
    }
   ],
-  "html": "<section><p>Child care and shelter</p><h1>A safe place to sleep, eat, learn and heal</h1><p>We receive children who have no safe place to stay and give them a stable, caring home.</p><p><img src=\"smile-img:staff-serving\" alt=\"A staff member serving children at the centre\"></p></section><section><h2>How children come to us</h2><p>Police officers, children’s officers, local chiefs and community social workers contact us when a child has nowhere safe to go. We shelter children only with the authorisation documents required from the police, the court or the children’s office.</p><p>Each child receives immediate shelter, daily meals, clothing and medical care, and is enrolled in school. We continue supporting them with guidance, education and a stable environment.</p><p><img src=\"smile-img:feeding3time\" alt=\"Children at mealtime at the centre\"></p></section><section><h2>Family first, where it is safe</h2><p>In line with the Government of Kenya’s care reform, we take part in reintegrating children with capable family members in their communities. This lets us focus on children who urgently need rescue.</p><p>We do not arrange adoptions. Anyone wishing to adopt should contact their nearest children’s office or a certified adoption agency, as required by Kenyan law.</p><p><a href=\"/safeguarding/\">Our safeguarding commitment</a></p><p><img src=\"smile-img:gift\" alt=\"A child holding gifts brought by a visitor\"></p></section><section><h2>Help a child stay safe, fed and in school</h2><p>Your gift, your time or your organisation’s support makes daily care possible at Smile Community Centre.</p><p><a href=\"/donate/\">Donate Now</a></p><p><a href=\"/volunteer/\">Volunteer With Us</a></p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
+  "html": "<section><p>Child care and shelter</p><h1>A safe place to sleep, eat, learn and heal</h1><p>We receive children who have no safe place to stay and give them a stable, caring home.</p><p><img src=\"smile-img:staff-serving\" alt=\"A staff member serving children at the centre\"></p></section><section><h2>How children come to us</h2><p>Police officers, children’s officers, local chiefs and community social workers contact us when a child has nowhere safe to go. We shelter children only with the authorisation documents required from the police, the court or the children’s office.</p><p>Each child receives immediate shelter, daily meals, clothing and medical care, and is enrolled in school. We continue supporting them with guidance, education and a stable environment.</p><p><img src=\"smile-img:feeding3time\" alt=\"Children at mealtime at the centre\"></p></section><section><h2>Family first, where it is safe</h2><p>In line with the Government of Kenya’s care reform, we take part in reintegrating children with capable family members in their communities. This lets us focus on children who urgently need rescue.</p><p>We do not arrange adoptions. Anyone wishing to adopt should contact their nearest children’s office or a certified adoption agency, as required by Kenyan law.</p><p><a href=\"/safeguarding/\">Our safeguarding commitment</a></p><p><img src=\"smile-img:gift\" alt=\"A child holding gifts brought by a visitor\"></p></section><section><p>Daily care</p><h2>What a child receives at Smile</h2><p>Child care and shelter is where our work begins. A child who comes to Smile receives immediate shelter, a safe bed, daily meals, clothing and medical care, and is enrolled in school. Around those basics sits the everyday care any child needs: a routine, adults who listen, guidance and counselling, and time to play.</p><p>Care at Smile is connected to every other programme. Meals come through our <a href=\"/feeding-program/\">feeding programme</a>, schooling through the <a href=\"/education-program/\">education programme</a>, treatment and counselling through <a href=\"/health-and-wellbeing/\">health and wellbeing</a>, and football and basketball through <a href=\"/sports/\">sports and recreation</a>. Providing food, shelter and education is the first of the objectives on <a href=\"/our-goals/\">our goals</a> page, and our <a href=\"/gallery/\">gallery</a> shows daily life at the home.</p></section><section><p>Questions and answers</p><h2>Child care and shelter in brief</h2><h3>How are children placed at Smile?</h3><p>Children come to Smile through police officers, children’s officers, local chiefs and community social workers when a child has nowhere safe to go. We shelter a child only with the authorisation documents required from the police, the court or the children’s office. We do not accept children directly from the public.</p><h3>Does Smile arrange adoptions?</h3><p>No. Smile does not arrange adoptions. Anyone wishing to adopt should contact their nearest children’s office or a certified adoption agency, as Kenyan law requires. Where it is safe, we take part in reuniting children with capable family members, in line with the Government of Kenya’s care reform.</p><h3>What should I do if a child is in danger?</h3><p>Call the National Child Helpline on 116, which is free and open 24 hours, or the police on 999 or 112. Please do not bring a child to the centre yourself. Read how we protect children on our <a href=\"/safeguarding/\">safeguarding</a> page, or ask about <a href=\"/volunteer/\">volunteering</a> with us.</p></section><section><h2>Help a child stay safe, fed and in school</h2><p>Your gift, your time or your organisation’s support makes daily care possible at Smile Community Centre.</p><p><a href=\"/donate/\">Donate Now</a></p><p><a href=\"/volunteer/\">Volunteer With Us</a></p><p><a href=\"/partner-with-us/\">Partner With Smile</a></p></section>"
  },
  {
   "slug": "health-and-wellbeing",
@@ -4567,6 +5222,114 @@
     "isInner": false
    },
    {
+    "id": "ca42c3f",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "9ba8349",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "c648ad5",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Health at Smile",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "a95c1f8",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "How we look after <em>children’s health</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "aa4cbc2",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Good health is the foundation for everything else a child does. When a child arrives at Smile, we make sure they receive medical care, including urgent treatment where it is needed, and we link them to health facilities for ongoing care. Volunteer doctors have also visited the centre to support our children.</p><p>Wellbeing is about the mind as well as the body. Many children reach us after loss, neglect or family conflict, so guidance and counselling are part of daily life, and children are referred for group therapy where it helps. Daily meals from our <a href=\"/feeding-program/\">feeding programme</a>, clean water and good hygiene all protect children’s health, and play through <a href=\"/sports/\">sports and recreation</a> keeps body and mind active.</p><p>Clean water remains one of our biggest daily challenges, because water reaches Soweto only about once a week. Health, counselling and nutrition run through several of the objectives on <a href=\"/our-goals/\">our goals</a> page, and you can see volunteer doctors visiting in our <a href=\"/gallery/\">gallery</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "edf2854",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "d61a51b",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "cdec065",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "cea3fa7",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Health and wellbeing <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "ccb4e6e",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>What health support does Smile provide?</h3><p>Every child in our care receives medical care and is linked to health facilities, with referrals for treatment as needed. We offer counselling for children and refer teenagers, youth and women for further support. Children affected by HIV/AIDS receive counselling, shelter, education, food and referrals for group therapy and medical care.</p><h3>Does Smile shelter adults?</h3><p>No. Our home cares for children only. Women affected by abuse are referred for counselling and any help within our reach, but we do not provide shelter for adults. If a child is in danger, call the National Child Helpline on 116, which is free and open 24 hours, or the police.</p><h3>How can I support children’s health?</h3><p>You can give towards medical care and clean water through our donation page, donate hygiene items, or, if you work in health care, ask about <a href=\"/volunteer/\">volunteering</a>. Health organisations can <a href=\"/partner-with-us/\">partner with us</a>, and current openings are listed on our <a href=\"/careers/\">careers</a> page.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "d036653",
     "elType": "section",
     "settings": {
@@ -4618,7 +5381,7 @@
     "isInner": false
    }
   ],
-  "html": "<section><p>Health and wellbeing</p><h1>Caring for body and mind</h1><p>Medical care, counselling and referrals for children in our home and families in our community.</p><p><img src=\"smile-img:doctors\" alt=\"Volunteer doctors with children from the centre\"></p></section><section><h2>Health care for every child</h2><p>Some children arrive needing urgent treatment. We make sure each child receives medical care and is linked to health facilities. Volunteer doctors have also supported our children.</p><p>Clean water is a constant challenge in Soweto. Water arrives about once a week and barely fills our 1,500-litre and 3,000-litre tanks, which we rely on for drinking, cooking and hygiene.</p><p><img src=\"smile-img:doctors\" alt=\"Volunteer doctors with children from the centre\"></p></section><section><h2>HIV/AIDS counselling and support</h2><p>HIV/AIDS continues to affect many families in sub-Saharan Africa, and women and children often carry the greatest burden. In Nairobi’s informal settlements, many affected women and children are displaced and fear stigma and discrimination. The red ribbon in our logo represents our solidarity with them.</p><ul><li><strong>Children orphaned by HIV/AIDS:</strong> counselling, shelter, education, food, and referrals for group therapy and medical care.</li><li><strong>Women affected by abuse:</strong> referrals for counselling and any help within our reach. We do not provide shelter for adults.</li></ul><p><a href=\"/donate/\">Support medical care</a></p></section>"
+  "html": "<section><p>Health and wellbeing</p><h1>Caring for body and mind</h1><p>Medical care, counselling and referrals for children in our home and families in our community.</p><p><img src=\"smile-img:doctors\" alt=\"Volunteer doctors with children from the centre\"></p></section><section><h2>Health care for every child</h2><p>Some children arrive needing urgent treatment. We make sure each child receives medical care and is linked to health facilities. Volunteer doctors have also supported our children.</p><p>Clean water is a constant challenge in Soweto. Water arrives about once a week and barely fills our 1,500-litre and 3,000-litre tanks, which we rely on for drinking, cooking and hygiene.</p><p><img src=\"smile-img:doctors\" alt=\"Volunteer doctors with children from the centre\"></p></section><section><h2>HIV/AIDS counselling and support</h2><p>HIV/AIDS continues to affect many families in sub-Saharan Africa, and women and children often carry the greatest burden. In Nairobi’s informal settlements, many affected women and children are displaced and fear stigma and discrimination. The red ribbon in our logo represents our solidarity with them.</p><ul><li><strong>Children orphaned by HIV/AIDS:</strong> counselling, shelter, education, food, and referrals for group therapy and medical care.</li><li><strong>Women affected by abuse:</strong> referrals for counselling and any help within our reach. We do not provide shelter for adults.</li></ul><p><a href=\"/donate/\">Support medical care</a></p></section><section><p>Health at Smile</p><h2>How we look after children’s health</h2><p>Good health is the foundation for everything else a child does. When a child arrives at Smile, we make sure they receive medical care, including urgent treatment where it is needed, and we link them to health facilities for ongoing care. Volunteer doctors have also visited the centre to support our children.</p><p>Wellbeing is about the mind as well as the body. Many children reach us after loss, neglect or family conflict, so guidance and counselling are part of daily life, and children are referred for group therapy where it helps. Daily meals from our <a href=\"/feeding-program/\">feeding programme</a>, clean water and good hygiene all protect children’s health, and play through <a href=\"/sports/\">sports and recreation</a> keeps body and mind active.</p><p>Clean water remains one of our biggest daily challenges, because water reaches Soweto only about once a week. Health, counselling and nutrition run through several of the objectives on <a href=\"/our-goals/\">our goals</a> page, and you can see volunteer doctors visiting in our <a href=\"/gallery/\">gallery</a>.</p></section><section><p>Questions and answers</p><h2>Health and wellbeing in brief</h2><h3>What health support does Smile provide?</h3><p>Every child in our care receives medical care and is linked to health facilities, with referrals for treatment as needed. We offer counselling for children and refer teenagers, youth and women for further support. Children affected by HIV/AIDS receive counselling, shelter, education, food and referrals for group therapy and medical care.</p><h3>Does Smile shelter adults?</h3><p>No. Our home cares for children only. Women affected by abuse are referred for counselling and any help within our reach, but we do not provide shelter for adults. If a child is in danger, call the National Child Helpline on 116, which is free and open 24 hours, or the police.</p><h3>How can I support children’s health?</h3><p>You can give towards medical care and clean water through our donation page, donate hygiene items, or, if you work in health care, ask about <a href=\"/volunteer/\">volunteering</a>. Health organisations can <a href=\"/partner-with-us/\">partner with us</a>, and current openings are listed on our <a href=\"/careers/\">careers</a> page.</p></section>\n"
  },
  {
   "slug": "sports",
@@ -4894,6 +5657,168 @@
     ]
    },
    {
+    "id": "ad508b4",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "c96cf3b",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "28280b6",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Why play matters",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "d2d3b18",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Sport as part of <em>growing up</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "0deed7b",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Sport is part of everyday life at Smile, not an extra. Physical activity is good for a child’s body and mind, and even half an hour of play makes a difference. For children who have had a difficult start, a game of football or basketball is also a chance to laugh, make friends, learn to work as a team and feel proud of what they can do.</p><p>Developing talent through sports and games is one of the ten objectives on <a href=\"/our-goals/\">our goals</a> page. Our children play football and basketball as part of the routine at home, and on weekends they take part in football matches at Jacaranda Grounds. Rope skipping and other games fill the time in between.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "a6e1568",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "c32a60b",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "d7f47c2",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Part of the whole child",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "4c57926",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "How sport links to <em>our other programmes</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "83010d6",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Sport works best alongside the rest of a child’s care. Children who eat well through our <a href=\"/feeding-program/\">feeding programme</a> have the energy to play, regular exercise supports our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> programme, and the confidence children build on the pitch often shows in the classroom through our <a href=\"/education-program/\">education programme</a>. You can see match days and skipping games in our <a href=\"/gallery/\">gallery</a>, and read how every programme fits together on <a href=\"/our-programmes/\">our programmes</a> page.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cb896d2",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--cream",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "7115e6b",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "40df9ac",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "27ae3c5",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Sports at Smile <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "63a1e11",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>What sports do children at Smile play?</h3><p>Children at Smile play football and basketball as part of their routine at home, and on weekends they take part in football matches at Jacaranda Grounds. Games such as rope skipping are part of daily play too. Sport helps them stay healthy, build friendships and develop their talents.</p><h3>What sports equipment does the centre need?</h3><p>Footballs, goalkeeper gloves, kits and boots are always useful, along with other equipment the children can share. Please <a href=\"/contact-us/\">contact us</a> before you deliver, so that what you bring matches what is needed and your donation can be received and thanked properly.</p><h3>Can I volunteer as a coach?</h3><p>Yes, coaches are welcome when volunteer opportunities open. Every volunteer follows our <a href=\"/safeguarding/\">safeguarding</a> rules, including no photographs of the children without the centre’s permission. See our <a href=\"/volunteer/\">volunteer</a> page for how to apply, or our <a href=\"/careers/\">careers</a> page for current openings.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "f2c019a",
     "elType": "section",
     "isInner": false,
@@ -4947,7 +5872,7 @@
     ]
    }
   ],
-  "html": "<section><p>Sports and recreation</p><h1>Play builds confidence</h1><p>Sport is part of everyday life at Smile.</p><p><img src=\"smile-img:football\" alt=\"A football team that children from the centre play in at Jacaranda Grounds\"></p></section><section><h2>On the pitch at Jacaranda Grounds</h2><p>Physical activity is good for a child’s body and mind. Even half an hour of play makes a difference.</p><p>Sports and co-curricular activities are part of the routine at our home. Our children play football and basketball, and on weekends they take part in football matches at Jacaranda Grounds.</p><h3>How you can help</h3><p>Donate sports equipment such as footballs, goalkeeper gloves, kits and boots, or volunteer as a coach.</p><p><a href=\"/contact-us/\">Donate equipment</a></p><p><a href=\"/volunteer/\">Volunteer as a coach</a></p><p><img src=\"smile-img:skipping\" alt=\"Children rope skipping at Jacaranda Grounds\"></p></section>"
+  "html": "<section><p>Sports and recreation</p><h1>Play builds confidence</h1><p>Sport is part of everyday life at Smile.</p><p><img src=\"smile-img:football\" alt=\"A football team that children from the centre play in at Jacaranda Grounds\"></p></section><section><h2>On the pitch at Jacaranda Grounds</h2><p>Physical activity is good for a child’s body and mind. Even half an hour of play makes a difference.</p><p>Sports and co-curricular activities are part of the routine at our home. Our children play football and basketball, and on weekends they take part in football matches at Jacaranda Grounds.</p><h3>How you can help</h3><p>Donate sports equipment such as footballs, goalkeeper gloves, kits and boots, or volunteer as a coach.</p><p><a href=\"/contact-us/\">Donate equipment</a></p><p><a href=\"/volunteer/\">Volunteer as a coach</a></p><p><img src=\"smile-img:skipping\" alt=\"Children rope skipping at Jacaranda Grounds\"></p></section><section><p>Why play matters</p><h2>Sport as part of growing up</h2><p>Sport is part of everyday life at Smile, not an extra. Physical activity is good for a child’s body and mind, and even half an hour of play makes a difference. For children who have had a difficult start, a game of football or basketball is also a chance to laugh, make friends, learn to work as a team and feel proud of what they can do.</p><p>Developing talent through sports and games is one of the ten objectives on <a href=\"/our-goals/\">our goals</a> page. Our children play football and basketball as part of the routine at home, and on weekends they take part in football matches at Jacaranda Grounds. Rope skipping and other games fill the time in between.</p></section><section><p>Part of the whole child</p><h2>How sport links to our other programmes</h2><p>Sport works best alongside the rest of a child’s care. Children who eat well through our <a href=\"/feeding-program/\">feeding programme</a> have the energy to play, regular exercise supports our <a href=\"/health-and-wellbeing/\">health and wellbeing</a> programme, and the confidence children build on the pitch often shows in the classroom through our <a href=\"/education-program/\">education programme</a>. You can see match days and skipping games in our <a href=\"/gallery/\">gallery</a>, and read how every programme fits together on <a href=\"/our-programmes/\">our programmes</a> page.</p></section><section><p>Questions and answers</p><h2>Sports at Smile in brief</h2><h3>What sports do children at Smile play?</h3><p>Children at Smile play football and basketball as part of their routine at home, and on weekends they take part in football matches at Jacaranda Grounds. Games such as rope skipping are part of daily play too. Sport helps them stay healthy, build friendships and develop their talents.</p><h3>What sports equipment does the centre need?</h3><p>Footballs, goalkeeper gloves, kits and boots are always useful, along with other equipment the children can share. Please <a href=\"/contact-us/\">contact us</a> before you deliver, so that what you bring matches what is needed and your donation can be received and thanked properly.</p><h3>Can I volunteer as a coach?</h3><p>Yes, coaches are welcome when volunteer opportunities open. Every volunteer follows our <a href=\"/safeguarding/\">safeguarding</a> rules, including no photographs of the children without the centre’s permission. See our <a href=\"/volunteer/\">volunteer</a> page for how to apply, or our <a href=\"/careers/\">careers</a> page for current openings.</p></section>\n"
  },
  {
   "slug": "our-impact",
@@ -6676,7 +7601,7 @@
   "slug": "donate",
   "title": "Donate",
   "order": 53,
-  "seo_title": "Donate Now by M-Pesa or Card | Smile Community Centre, Nairobi",
+  "seo_title": "Donate by M-Pesa or Card | Smile Children's Home, Nairobi",
   "seo_desc": "Donate to Smile Community Centre Children's Home in Nairobi by M-Pesa Paybill 247247, bank transfer or in kind. Your gift provides meals, school and care.",
   "image": "feeding3",
   "elementor": [
@@ -7622,6 +8547,168 @@
     ]
    },
    {
+    "id": "852512f",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--sand",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "1c0fc49",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "4721ab2",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Behind the photos",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "29e5900",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "What you will see <em>in our gallery</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "24294a0",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Our gallery is a window into daily life at Smile Community Centre, the children’s home in Mzesa, Soweto, Kayole, Nairobi. The photos are grouped into four themes so you can find what interests you.</p><h3>Daily life</h3><p>Lunch together, breakfast time, community feeding days and our founder, Margret, serving the children. Meals are at the centre of daily life here; read more about our <a href=\"/feeding-program/\">feeding programme</a>.</p><h3>Learning</h3><p>Children ready for school, secondary school students and homework time. Every child in our care goes to school with help from our <a href=\"/education-program/\">education programme</a>.</p><h3>Sport and play</h3><p>Match days and skipping rope. Football and basketball are part of the weekly routine; see <a href=\"/sports/\">sports and recreation</a>.</p><h3>Friends and visitors</h3><p>Volunteer doctors, a visit from IEBC staff, gifts from visitors, volunteers and our home at Mzesa. Visits are by arrangement, and you can find out how to <a href=\"/volunteer/\">volunteer</a> or <a href=\"/partner-with-us/\">partner with us</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e9b2da5",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "91c8adc",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "dc564da",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Children’s privacy",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "376d178",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "How we share photos <em>with care</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "c551692",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Children’s safety comes before any photograph. We never publish children’s names, case histories or identifying details, and we ask everyone who views these pages not to try to identify a child. Visitors may not take photographs or videos of the children without the centre’s permission, as set out in our <a href=\"/safeguarding/\">safeguarding</a> commitment. The photos show the everyday care behind the objectives on <a href=\"/our-goals/\">our goals</a> page.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bb73082",
+    "elType": "section",
+    "isInner": false,
+    "settings": {
+     "gap": "extended",
+     "css_classes": "smile-sec smile-sec--cream",
+     "structure": "10"
+    },
+    "elements": [
+     {
+      "id": "898b788",
+      "elType": "column",
+      "isInner": false,
+      "settings": {
+       "_column_size": 100,
+       "_inline_size": null
+      },
+      "elements": [
+       {
+        "id": "1785cdb",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Questions and answers",
+         "header_size": "p",
+         "_css_classes": "smile-eyebrow"
+        },
+        "elements": []
+       },
+       {
+        "id": "6b54ffe",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "The gallery <em>in brief</em>",
+         "header_size": "h2"
+        },
+        "elements": []
+       },
+       {
+        "id": "821f82f",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<h3>Can I use photos from the Smile gallery?</h3><p>Please ask the centre first. The photographs are shared to show daily life at Smile, and they are shared with care for children’s privacy. Contact us through our <a href=\"/contact-us/\">contact page</a> with what you would like to use and why, and the team will let you know.</p><h3>How do I ask for a photo to be removed?</h3><p>If you would like a photo of yourself, or of a child in your care, reviewed or removed, please use the removal request form on our safeguarding page. Your request goes straight to the centre, so that the team can look at the photo and respond to you.</p><h3>Where can I see more photos?</h3><p>More photos are shared on our Instagram page, and our <a href=\"/stories/\">stories</a> page carries news from the home. You can also see how each programme works on <a href=\"/our-programmes/\">our programmes</a> page, or look at <a href=\"/careers/\">careers at Smile</a>.</p>",
+         "_css_classes": "smile-measure"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "a906922",
     "elType": "section",
     "settings": {
@@ -7656,7 +8743,7 @@
     "isInner": false
    }
   ],
-  "html": "<section><p>Gallery</p><h1>Our community in action</h1><p>A window into daily life at Smile. All photographs are shared with care for children’s privacy.</p></section><section><h2>Daily life and meals</h2><img src=\"smile-img:feeding3\" alt=\"\"><img src=\"smile-img:feeding3time\" alt=\"\"><img src=\"smile-img:feeding3\" alt=\"\"><img src=\"smile-img:staff-serving\" alt=\"\"><img src=\"smile-img:feeding1\" alt=\"\"><img src=\"smile-img:feeding2\" alt=\"\"><img src=\"smile-img:founder-serving\" alt=\"\"><img src=\"smile-img:founder-serving-2021\" alt=\"\"></section><section><h2>Learning</h2><img src=\"smile-img:pupils\" alt=\"\"><img src=\"smile-img:highschool\" alt=\"\"><img src=\"smile-img:schoolkids\" alt=\"\"><img src=\"smile-img:education\" alt=\"\"><img src=\"smile-img:founder-school\" alt=\"\"></section><section><h2>Sports and play</h2><img src=\"smile-img:football\" alt=\"\"><img src=\"smile-img:skipping\" alt=\"\"></section><section><h2>Visitors and community</h2><img src=\"smile-img:doctors\" alt=\"\"><img src=\"smile-img:iebc\" alt=\"\"><img src=\"smile-img:gift\" alt=\"\"><img src=\"smile-img:volunteer\" alt=\"\"><img src=\"smile-img:centre\" alt=\"\"><img src=\"smile-img:centre-new\" alt=\"\"><img src=\"smile-img:soweto\" alt=\"\"></section><section><p>More photos are on our <a href=\"https://www.instagram.com/smile_kenya_/\">Instagram page</a>. If you would like a photo of you or a child in your care reviewed or removed, please use our <a href=\"/safeguarding/#request\">removal request form</a>.</p></section>"
+  "html": "<section><p>Gallery</p><h1>Our community in action</h1><p>A window into daily life at Smile. All photographs are shared with care for children’s privacy.</p></section><section><h2>Daily life and meals</h2><img src=\"smile-img:feeding3\" alt=\"A shared meal at Smile Community Centre, Nairobi\"><img src=\"smile-img:feeding3time\" alt=\"Life at Smile Community Centre, Nairobi\"><img src=\"smile-img:feeding3\" alt=\"A shared meal at Smile Community Centre, Nairobi\"><img src=\"smile-img:staff-serving\" alt=\"Breakfast time at Smile Community Centre, Nairobi\"><img src=\"smile-img:feeding1\" alt=\"Community feeding day at Smile Community Centre, Nairobi\"><img src=\"smile-img:feeding2\" alt=\"Mealtime at Smile Community Centre, Nairobi\"><img src=\"smile-img:founder-serving\" alt=\"Margret serving a meal at Smile Community Centre, Nairobi\"><img src=\"smile-img:founder-serving-2021\" alt=\"Serving the children at Smile Community Centre, Nairobi\"></section><section><h2>Learning</h2><img src=\"smile-img:pupils\" alt=\"Ready for school at Smile Community Centre, Nairobi\"><img src=\"smile-img:highschool\" alt=\"Secondary school students at Smile Community Centre, Nairobi\"><img src=\"smile-img:schoolkids\" alt=\"Pupils at the centre at Smile Community Centre, Nairobi\"><img src=\"smile-img:education\" alt=\"Homework time at Smile Community Centre, Nairobi\"><img src=\"smile-img:founder-school\" alt=\"Margret with the school children at Smile Community Centre, Nairobi\"></section><section><h2>Sports and play</h2><img src=\"smile-img:football\" alt=\"Match day at Smile Community Centre, Nairobi\"><img src=\"smile-img:skipping\" alt=\"Skipping rope at Smile Community Centre, Nairobi\"></section><section><h2>Visitors and community</h2><img src=\"smile-img:doctors\" alt=\"Volunteer doctors visit at Smile Community Centre, Nairobi\"><img src=\"smile-img:iebc\" alt=\"A visit from IEBC staff at Smile Community Centre, Nairobi\"><img src=\"smile-img:gift\" alt=\"Gifts from a visitor at Smile Community Centre, Nairobi\"><img src=\"smile-img:volunteer\" alt=\"A volunteer at Smile at Smile Community Centre, Nairobi\"><img src=\"smile-img:centre\" alt=\"Life at Smile Community Centre, Nairobi\"><img src=\"smile-img:centre-new\" alt=\"Our home at Mzesa at Smile Community Centre, Nairobi\"><img src=\"smile-img:soweto\" alt=\"Life at Smile Community Centre, Nairobi\"></section><section><p>Behind the photos</p><h2>What you will see in our gallery</h2><p>Our gallery is a window into daily life at Smile Community Centre, the children’s home in Mzesa, Soweto, Kayole, Nairobi. The photos are grouped into four themes so you can find what interests you.</p><h3>Daily life</h3><p>Lunch together, breakfast time, community feeding days and our founder, Margret, serving the children. Meals are at the centre of daily life here; read more about our <a href=\"/feeding-program/\">feeding programme</a>.</p><h3>Learning</h3><p>Children ready for school, secondary school students and homework time. Every child in our care goes to school with help from our <a href=\"/education-program/\">education programme</a>.</p><h3>Sport and play</h3><p>Match days and skipping rope. Football and basketball are part of the weekly routine; see <a href=\"/sports/\">sports and recreation</a>.</p><h3>Friends and visitors</h3><p>Volunteer doctors, a visit from IEBC staff, gifts from visitors, volunteers and our home at Mzesa. Visits are by arrangement, and you can find out how to <a href=\"/volunteer/\">volunteer</a> or <a href=\"/partner-with-us/\">partner with us</a>.</p></section><section><p>Children’s privacy</p><h2>How we share photos with care</h2><p>Children’s safety comes before any photograph. We never publish children’s names, case histories or identifying details, and we ask everyone who views these pages not to try to identify a child. Visitors may not take photographs or videos of the children without the centre’s permission, as set out in our <a href=\"/safeguarding/\">safeguarding</a> commitment. The photos show the everyday care behind the objectives on <a href=\"/our-goals/\">our goals</a> page.</p></section><section><p>Questions and answers</p><h2>The gallery in brief</h2><h3>Can I use photos from the Smile gallery?</h3><p>Please ask the centre first. The photographs are shared to show daily life at Smile, and they are shared with care for children’s privacy. Contact us through our <a href=\"/contact-us/\">contact page</a> with what you would like to use and why, and the team will let you know.</p><h3>How do I ask for a photo to be removed?</h3><p>If you would like a photo of yourself, or of a child in your care, reviewed or removed, please use the removal request form on our safeguarding page. Your request goes straight to the centre, so that the team can look at the photo and respond to you.</p><h3>Where can I see more photos?</h3><p>More photos are shared on our Instagram page, and our <a href=\"/stories/\">stories</a> page carries news from the home. You can also see how each programme works on <a href=\"/our-programmes/\">our programmes</a> page, or look at <a href=\"/careers/\">careers at Smile</a>.</p></section><section><p>More photos are on our <a href=\"https://www.instagram.com/smile_kenya_/\">Instagram page</a>. If you would like a photo of you or a child in your care reviewed or removed, please use our <a href=\"/safeguarding/#request\">removal request form</a>.</p></section>"
  },
  {
   "slug": "contact-us",
@@ -8025,7 +9112,7 @@
   "slug": "faq-page",
   "title": "FAQ",
   "order": 61,
-  "seo_title": "Children's Home FAQ: Nairobi and Kenya | Smile Community Centre",
+  "seo_title": "Children's Home FAQ: Nairobi, Kenya | Smile Community Centre",
   "seo_desc": "Answers about Smile Community Centre Children's Home in Kayole, Nairobi: visiting, M-Pesa giving, volunteering, child protection and how children are placed.",
   "image": null,
   "elementor": [
@@ -8784,7 +9871,7 @@
   "slug": "child-protection-in-kenya",
   "title": "Child Protection in Kenya",
   "order": 71,
-  "seo_title": "Child Protection in Kenya: Report a Concern, Call 116 | Smile",
+  "seo_title": "Child Protection in Kenya: Report a Concern, Call 116",
   "seo_desc": "What to do if a child in Kenya is in danger, how to report abuse on 116, how placements and referrals work, and how Smile protects children in Nairobi.",
   "image": null,
   "elementor": [
@@ -9457,7 +10544,7 @@
   "title": "Christmas at a Children's Home in Nairobi",
   "order": "76",
   "seo_title": "Visit or Support a Children's Home in Nairobi This Christmas",
-  "seo_desc": "Share Christmas with the children at Smile Community Centre in Soweto-Kayole, Nairobi: arrange a visit, give a festive meal, gifts or school supplies, or donate online.",
+  "seo_desc": "Share Christmas with the children at Smile Community Centre in Soweto-Kayole, Nairobi: arrange a visit, give a festive meal, gifts or school supplies.",
   "image": null,
   "elementor": [
    {
