@@ -87,3 +87,54 @@ Fix options:
 Re-test after the change (all should return 200):
 `curl -s -o /dev/null -w "%{http_code}" -A "GPTBot/1.2" https://smilecommunitycentre.org/robots.txt`
 (repeat for OAI-SearchBot/1.0, ChatGPT-User/1.0, PerplexityBot/1.0, and /faq-page/, /llms.txt).
+
+## 2026-12-14 10:41 EAT - AI crawler re-test (no change yet)
+
+curl from outside, cache-busting query string, 07:41 UTC:
+
+| User agent | /robots.txt | /faq-page/ | /llms.txt |
+|---|---|---|---|
+| GPTBot | 403 | 403 | 403 |
+| OAI-SearchBot | 403 | 403 | 403 |
+| ChatGPT-User | 403 | 403 | 403 |
+| PerplexityBot | 403 | 403 | 403 |
+| Chrome (control) | 200 | 200 | 200 |
+
+Still blocked. The VivaWebHost ticket / cPanel ModSecurity check above has not been actioned yet.
+
+## 2026-12-14 - Bing Site Explorer: 4 warnings and 3 excluded URLs
+
+Read from Bing Site Explorer and URL Inspection (read only), then checked live with curl (Bingbot user agent).
+
+### Warnings - "URLs with Crawling Issues (dead link - http 404-410)"
+
+| URL | Bing | Live now | Cause |
+|---|---|---|---|
+| /contact-us.html | 404, crawled 4 Dec | 404 | **Confirmed:** old pre-WordPress .html address, no redirect. /contact-us/ exists (200). |
+| /about/our-story/9-about/2-mission-vision.html | 404, crawled 5 Dec | 404 | **Confirmed:** old .html address, no redirect. Same content now lives at /our-goals/ ("Mission, Vision and Objectives"). |
+| /docs/smile_proposal.pdf | 404 in Explorer; Inspection says "not able to connect" (13 Dec) | 404 | **Confirmed** missing file. The "connection" message is likely a one-off fetch failure; the live server answers 404. |
+| /wp-content/uploads/2022/06/scc-audited_accounts2021-smile.pdf | 404, crawled 6 Dec | 404 | **Confirmed** missing file; not found by a media-library search for "audited". |
+
+Not confirmed: where Bing still finds these links (old external links or Bing's memory of the old site are likely; none are in the current sitemaps).
+
+### Excluded
+
+| URL | Bing | Live now | Cause |
+|---|---|---|---|
+| /our-goals (no slash) | Excluded, "URLs with other Issues", 200, crawled 27 Nov; generic "issues preventing indexation" | 301 to /our-goals/, which is 200, index/follow, self-canonical, 563 words, in page-sitemap | **Not confirmed** - Bing names no defect. **Likely:** Bing is holding the no-slash variant, which redirects, rather than the real /our-goals/ address. |
+| /category/education (no slash) | Excluded, "URLs selected not yet crawled" | 301 to /category/education/ (200, index) | **Confirmed stale:** URL Inspection says "Indexed successfully", crawled 13 Dec. Only a notice: 11 images without alt text. |
+| /wp-json/wp/v2/posts/2199 | Excluded, "not yet crawled"; Explorer recorded 404 on 2 Dec | 404 (browser); 429 + `X-Robots-Tag: noindex, nofollow` (Bingbot UA) | **Confirmed:** a WordPress REST API data address, not a page; WordPress marks it noindex, so exclusion is correct. Discovered through WordPress's automatic `rel="alternate" application/json` link. **Likely, not confirmed:** why it 404s (/?p=2199 redirects to /5-things-to-do-while-visiting-a-childrens-home/). |
+
+None of the seven is caused by robots.txt or the AI-crawler block.
+
+### Separate Bing SEO report (Recommendations) - 9 issues
+- /volunteers/: missing meta description, title too long, images without alt.
+- /5-things-to-do-while-visiting-a-childrens-home/: missing H1, images without alt.
+- /how-to-volunteer-your-time-at-a-childrens-home/ and /the-importance-of-providing-a-safe-and-loving-environment-for-children/: more than one meta description, images without alt.
+- Homepage: images without alt.
+
+### Suggested fixes (not done yet)
+1. 301 redirects (Smile Core > Redirects): /contact-us.html -> /contact-us/; /about/our-story/9-about/2-mission-vision.html -> /our-goals/.
+2. The two PDFs: re-upload if the centre wants them public (2021 audited accounts, proposal), otherwise redirect to the nearest page or leave as 404/410.
+3. Bing URL Inspection on /our-goals/ (with slash) and Request indexing.
+4. Fix the SEO report items above.
