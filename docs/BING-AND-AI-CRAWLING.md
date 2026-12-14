@@ -138,3 +138,47 @@ None of the seven is caused by robots.txt or the AI-crawler block.
 2. The two PDFs: re-upload if the centre wants them public (2021 audited accounts, proposal), otherwise redirect to the nearest page or leave as 404/410.
 3. Bing URL Inspection on /our-goals/ (with slash) and Request indexing.
 4. Fix the SEO report items above.
+
+## 2026-12-14 ~10:55 EAT - Fixes shipped (theme 2.58.1, Smile Community Core 1.7.1)
+
+Uploaded 2.58.1 (Replace current), updated the bundled Core to 1.7.1 through Smile Setup, WP Super Cache cleared.
+Code commit: c053beb6e5075b470009993e721baadc5d570796. Release zip in the Town library (Smile Community Centre/releases).
+
+### 301 redirects (Core built-in map, `includes/redirects.php`)
+
+curl (Bingbot user agent):
+
+| Old address | Result |
+|---|---|
+| /contact-us.html | **301** -> https://smilecommunitycentre.org/contact-us/ (200) |
+| /about/our-story/9-about/2-mission-vision.html | **301** -> https://smilecommunitycentre.org/our-goals/ (200) |
+
+The two missing PDFs (/docs/smile_proposal.pdf, /wp-content/uploads/2022/06/scc-audited_accounts2021-smile.pdf)
+are unchanged and still 404 - waiting for a decision on whether to republish them.
+
+### Bing URL Inspection + Request indexing: /our-goals/ (with slash)
+
+- Before and after the request: **"Discovered but not crawled" / "URL cannot appear on Bing"**, discovered 13 Mar 2021,
+  no last-crawl, fetch, canonical or indexing details shown; SEO/GEO and markup processing "only on indexed URLs".
+- Bing's reason: "The inspected URL is known to Bing but has some issues which are preventing indexation. We
+  recommend you to follow Bing Webmaster Guidelines to increase your chances of indexation."
+- Request indexing: **"Success : URL submitted successfully. We will review the URL for indexation."**
+  Status now "Indexing requested". Quota shown: 9,993 URLs left today.
+- Live page is healthy (200, index/follow, self-canonical, in page-sitemap). Re-inspect in a few days.
+
+### Bing SEO report - 9 issues
+
+| Issue (Bing) | Cause | Change | Live check after |
+|---|---|---|---|
+| Multiple meta descriptions on /how-to-volunteer-your-time-at-a-childrens-home/ and /the-importance-of-providing-a-safe-and-loving-environment-for-children/ (2) | **Confirmed:** every blog post (18/18) had two identical descriptions - Rank Math's and one from the parent theme Hello Elementor (excerpt), printed after the Redux generator tag | inc/setup.php: `hello_elementor_description_meta_tag` -> false + remove_action | 1 description on both posts |
+| Images without alt: homepage, /volunteers/ and the two posts (4) | **Confirmed:** story card photos were output with `alt=""` (featured image, first content image or fallback photo) and the WhatsApp avatar had `alt=""` | inc/components.php: alt = story title; inc/whatsapp-chat.php: alt "Smile Community Centre" | 0 images with empty alt on all 5 pages (homepage 20 images, /volunteers/ 7, posts 7-8) |
+| Missing description + title too long on /volunteers/ (2) | **Already fixed before today** (Bing data older than the current page) | none | title 48 characters, 1 description |
+| Missing H1 on /5-things-to-do-while-visiting-a-childrens-home/ (1) | **Already fixed before today** | none | 1 H1 |
+
+Bing still shows the 9 errors until it re-crawls; its affected-URL table did not load in the browser, so the
+report itself could not be refreshed today. Re-check Recommendations after the next crawl.
+
+### Still open
+- AI crawler 403 (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot): host-level, needs VivaWebHost / cPanel.
+- Decision on the two old PDFs.
+- Re-inspect /our-goals/ in Bing in a few days.
