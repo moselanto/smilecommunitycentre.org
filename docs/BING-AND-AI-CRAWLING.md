@@ -182,3 +182,62 @@ report itself could not be refreshed today. Re-check Recommendations after the n
 - AI crawler 403 (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot): host-level, needs VivaWebHost / cPanel.
 - Decision on the two old PDFs.
 - Re-inspect /our-goals/ in Bing in a few days.
+
+## 2026-12-14 ~11:05 EAT - Why Bing excludes /our-goals/ (read only, nothing changed)
+
+### Technical checks - all pass (confirmed NOT the cause)
+| Check (Bingbot user agent) | /our-goals/ |
+|---|---|
+| HTTP status / speed | 200, ~1.0 s, 131 KB; identical HTML for Bingbot and a normal browser |
+| robots.txt | allowed (only /wp-admin/, /?s=, /search/ are disallowed) |
+| X-Robots-Tag / meta robots | none / `follow, index` |
+| Canonical | self (https://smilecommunitycentre.org/our-goals/) |
+| Sitemap | in page-sitemap.xml, lastmod 2026-11-11 |
+| Title / description / H1 | "Mission, Vision and Objectives \| Smile Community Centre", 1 description, 1 H1 |
+| Schema | AboutPage JSON-LD + OpenGraph |
+| Bing Live URL test | "URL can be indexed by Bing", no SEO/GEO issues |
+| Bing Site Explorer | crawled 27 Nov 2026, HTTP 200, Excluded (so it *was* crawled; the "Discovered but not crawled" label is inconsistent) |
+
+### Comparison with pages Bing indexes
+| Page | Bing | Words in main content | Sentences also on another page | Pages linking from body text |
+|---|---|---|---|---|
+| /our-goals/ | Excluded | **296** | **7 of 19 (37%) also on /about-us/** | **1** (/about-us/) |
+| /about-us/ | Indexed (8 Dec) | 568 | - | 4 |
+| /our-founder/ | Indexed (5 Dec) | 459 | 0 | 4 |
+| /our-impact/ | Indexed (14 Nov) | 465 | 0 | 3 |
+| /contact-us/ | Indexed (13 Dec) | 550 | 0 | 26 |
+
+Every page links to /our-goals/ from the menu/footer (59 of 60 URLs), so it is not orphaned.
+/our-goals/ is not listed in llms.txt. Bing Search Performance: 1 impression in 6 months.
+
+### Verdict
+- Confirmed: no technical block; Bing crawled the page and chose not to index it; Bing gives no specific reason.
+- Likely: Bing's quality/duplicate selection - the page is the thinnest of the compared pages, over a third of it
+  repeats /about-us/ word for word (Bing likely treats /about-us/ as the version to show), and it has the weakest
+  in-content linking.
+- Possible: stale state from the 2021 legacy URL; the indexing request sent today may still clear it.
+
+## 2026-12-14 - Site-wide SEO / AEO / GEO / schema audit (60 sitemap URLs, read only)
+
+Passing everywhere: 200 status, self-canonical, no noindex, 1 description and 1 H1 per page, JSON-LD on every
+page (Organization, WebSite+SearchAction, BreadcrumbList, AboutPage/ContactPage/CollectionPage, BlogPosting,
+FAQPage Q&A, DonateAction, Person), IndexNow on, sitemap clean, Bing robots test clean.
+
+Gaps found:
+1. **AI crawler block (host):** GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot get 403 - biggest AI-visibility gap.
+2. **Thin pages (<300 words):** /gallery/ 156, /sports/ 169, /health-and-wellbeing/ 279, /feeding-program/ 257,
+   /education-program/ 287, /our-goals/ 296, /our-programmes/ 264; categories /guides/ 130, /orphanages/ 129,
+   /mental-health/ 204, /the-world/ 165, /volunteers/ 237 (and others).
+3. **Weak in-content links:** /careers/ 0, /our-goals/ 1, /gallery/ 1.
+4. **llms.txt coverage:** 34 of 60 sitemap URLs missing (all 18 stories, /our-goals/, /gallery/, /careers/, categories).
+5. **Titles over 60 characters:** /orphaned-and-vulnerable-children-need-support-for-a-promising-future/ 62, /faq-page/ 63,
+   /child-protection-in-kenya/ 61, /about-us/ 62, /donate/ 62; under 30: /a-place-to-call-home/ 28.
+   Description over 160: /christmas-at-childrens-home-nairobi/ 168.
+6. **Empty alt:** 1 image on /gallery/.
+7. **Organization schema missing:** geo coordinates, hasMap, openingHours/visiting hours, nonprofitStatus
+   (needs confirmed facts: map pin, visiting hours, registration wording - the last is already a gated fact).
+8. **Off-site (GEO):** Google Business Profile access still blocked (sc...@gmail.com owner); Bing Places,
+   directory listings and reviews not started.
+
+Proposed plan (awaiting Moses's go-ahead - nothing changed yet): see the reply in the Town thread; record each
+step here as it ships.
