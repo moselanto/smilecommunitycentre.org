@@ -2277,3 +2277,44 @@ button.smile-copy.smile-copy { min-height: 36px; padding-block: .4rem; }
   .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) { grid-template-columns: 76px minmax(0, 1fr) !important; gap: .75rem; }
   .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__media img { width: 76px; height: 76px !important; }
 }
+
+
+/* 2.63.0 - phone proportion pass */
+/* Programme cards: photo was squeezed to a ~90px strip and a tall empty gap sat under the button */
+.smile-pcard .smile-pcard__img { flex: 0 0 auto !important; }
+@media (max-width: 767px) {
+  .smile-pcards .smile-pcard > .elementor-widget-wrap { height: auto !important; justify-content: flex-start !important; }
+  .smile-pcards .smile-pcard .smile-pcard__img { aspect-ratio: 16 / 10 !important; height: auto !important; margin-bottom: 1rem !important; }
+  .smile-pcards .smile-pcard .elementor-widget-button { flex: 0 0 auto !important; height: auto !important; }
+  .smile-pcards .smile-pcard .smile-pcard__text { flex: 0 0 auto !important; }
+  .smile-pcards .smile-pcard .elementor-widget-heading .elementor-heading-title { min-height: 0 !important; }
+}
+/* /stories/ lead story and "Also new" list, matched to the homepage Stories block */
+@media (max-width: 767px) {
+  .smile-lead { gap: 14px !important; }
+  .smile-lead__main { border-radius: 20px; overflow: hidden; }
+  .smile-lead__media, .smile-lead__media img { width: 100%; }
+  .smile-lead__media img { height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 10; object-fit: cover; }
+  .smile-lead__body { padding: 1.1rem 1.2rem 1.3rem !important; }
+  .smile-lead__chips { margin: 0 0 .6rem !important; gap: .4rem; }
+  .smile-lead__chips span { font-size: .68rem !important; padding: .3em .75em !important; }
+  .smile-lead .smile-lead__title { font-size: 1.35rem !important; line-height: 1.25 !important; margin: 0 0 .55rem !important; }
+  .smile-lead__excerpt { font-size: .95rem !important; line-height: 1.55 !important; margin: 0 0 .6rem !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .smile-lead__main .smile-story__meta { font-size: .8rem !important; margin: 0 0 .5rem !important; }
+  .smile-lead__cta { font-size: .9rem; }
+  .smile-lead__aside { padding: 1.1rem 1rem 1rem !important; border-radius: 20px; }
+  .smile-lead__aside-title { font-size: .78rem !important; margin: 0 .2rem .35rem !important; }
+  .smile-lead__list { gap: 0 !important; }
+  .smile-lead__list > li { display: grid !important; grid-template-columns: 88px minmax(0, 1fr) !important; gap: .9rem !important; align-items: center !important; padding: .8rem .2rem !important; }
+  .smile-lead__thumb { width: 88px !important; height: 88px !important; border-radius: 12px; overflow: hidden; }
+  .smile-lead__thumb img { width: 88px !important; height: 88px !important; aspect-ratio: 1; object-fit: cover; }
+  .smile-lead__text { min-width: 0; display: flex !important; flex-direction: column; gap: .3rem; }
+  .smile-lead__kicker { align-self: flex-start; background: var(--smile-cream, #FBF6E9); color: var(--smile-teal, #1B6B5A); font-size: .66rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .25em .65em; border-radius: 999px; margin: 0 !important; }
+  .smile-lead__text h3 { font-size: 1rem !important; line-height: 1.3 !important; margin: 0 !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden !important; white-space: normal !important; text-overflow: clip !important; }
+  .smile-lead__text h3 a { display: inline !important; white-space: normal !important; -webkit-line-clamp: unset !important; overflow: visible !important; }
+  .smile-lead__text .smile-story__meta { font-size: .78rem !important; margin: 0 !important; }
+}
+@media (max-width: 359px) {
+  .smile-lead__list > li { grid-template-columns: 76px minmax(0, 1fr) !important; gap: .75rem !important; }
+  .smile-lead__thumb, .smile-lead__thumb img { width: 76px !important; height: 76px !important; }
+}

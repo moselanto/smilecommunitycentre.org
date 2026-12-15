@@ -34,3 +34,11 @@ Record of the mobile reviews and fixes, newest first.
 - Cause: the 480px rule `.smile-mag__item { grid-template-columns: 96px 1fr }` also applied to the lead card, turning its photo into a tall strip; small cards used a 120px photo, leaving the headline about 148px wide.
 - Fix: below 768px the lead card stacks (photo on top, 16:10), small cards use an 88px thumbnail with a 3-line headline clamp. Measured after deploy at 360px: lead 308 x 471 (photo 306 x 192), small cards 308 x 141.
 - Why the earlier mobile audit missed it: nothing overflowed or was clipped, so the automated checks passed; this was a proportion problem. Added to the visual checklist: image column narrower than 30% of a card with a photo taller than 2x its width.
+
+## 2026-12-15 - release 2.63.0 (phone proportion pass)
+- Scope: all 60 sitemap URLs (29 pages, 19 posts, 12 categories) at 360 and 393px, phone user agent, lazy images forced to load.
+- Checks (prop.py): tall photo strip (height > 2x width and width < 50% of screen); heavy crop (object-fit cover where displayed shape differs from the file by more than about 2.2x); distorted image; image taller than 1.35 screens; squeezed headline (narrower than 55% of the screen and 4+ lines); narrow paragraph (narrower than 45% of the screen and 6+ lines).
+- Results before: 3 flags per width, all on the homepage programme cards (square photo shown as a 336 x 90px strip, plus a ~150px empty gap above "Learn more"). Everything else passed.
+- /stories/ reviewed by eye as requested: no broken proportions, but the lead headline ran 4-5 lines and "Also new" headlines were cut after 2 lines; restyled to match the homepage Stories block.
+- After deploy: 0 flags and 0 errors at both widths. Programme card photo about 336 x 210px; /stories/ "Also new" rows 88px photo + 3-line headline.
+- Before/after screenshots: Library, projects/smile-community-centre ("Homepage programme card on phone before and after", "Stories page on phone before and after", "Stories page on phone live 2.63.0").

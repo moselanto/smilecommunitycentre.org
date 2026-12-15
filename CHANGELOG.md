@@ -2,6 +2,18 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.63.0 - 2026-12-15
+
+Phone proportion pass across all 60 sitemap URLs at 360 and 393px (requested by Moses after the 2.62.1 homepage Stories fix). Details: docs/MOBILE-QA.md.
+
+- New automated proportion check (prop.py): tall photo strips (image taller than 2x its width and under half the screen wide), heavily cropped photos (displayed shape far from the original), distorted images, images taller than 1.35 screens, headlines under 55% of the screen width wrapping to 4+ lines, and paragraphs under 45% of the screen width running 6+ lines.
+- Found: homepage programme cards (Education, Feeding, Health and the others). The square photo was squeezed to a 336 x 90px strip and a ~150px empty gap sat between "Support ..." and "Learn more". Cause: the card had a fixed height and the button block was set to grow (flex 1 1 100%), so the photo block (absolutely positioned image, no minimum height) shrank. Fix: photo block never shrinks; on phones the photo is 16:10 (about 336 x 210), the card height follows its content and "Learn more" sits right under the button.
+- /stories/ lead story and "Also new" list matched to the homepage Stories block: smaller lead headline (1.35rem, 3-4 lines instead of 4-5), 3-line excerpt, smaller chips and date; "Also new" rows use an 88px square photo (76px below 360px), topic as a chip and the full headline up to 3 lines instead of being cut after 2 lines with "...".
+- No other page had a proportion problem at either width (blog posts, categories, guides, programme pages, donate, contact, careers and the rest all passed).
+- Desktop unchanged (programme cards measured identical at 1440px before and after).
+- Re-audit after deploy: 60/60 URLs at 360 and 393px, 0 flags, 0 errors.
+- Rollback: re-upload 2.62.1.
+
 ## 2.62.1 - 2026-12-15
 
 Homepage "Stories" block on phones (reported by Moses with phone screenshots).
