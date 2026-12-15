@@ -2,6 +2,19 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.62.0 - 2026-12-15
+
+Desktop and laptop QA of all 60 sitemap URLs at 1280, 1440 and 1920px (headless Chromium, desktop user agent). Details: docs/DESKTOP-QA.md.
+
+- Balanced reading sections: 23 single-column text sections (about 715-770px of text) sat against the left of a 1220px container, leaving the right third empty. Their content column is now centred at 800px (text stays left-aligned). Pages: Child Care and Shelter, Gallery (4 sections), Sports, Health and Wellbeing, Education, Feeding, Our Programmes, Our Goals (4), Privacy Policy, Careers. Targeted by measured Elementor section IDs, so cards and grids are untouched. Desktop only (>=1025px).
+- Line length: knowledge-centre guides, the Christmas page and the FAQ page read at 860px (~100 characters per line); now 760px (~75). Careers FAQ was 1150px wide; now 820px, centred.
+- Drop cap now opt-in: inc/content-fixes.php adds class "smile-dropcap" on single posts only, to the first of the first three paragraphs that starts with a letter and has 120+ characters. Removes the giant "(" on "(5 minutes read)" / "(3 Minutes Read)" lines, the drop cap on "Featured Photo :" captions and on the Privacy Policy.
+- Post featured images were stretched from 800px to 1136px (soft). They now show at their own size up to 840px, centred over the 840px text column, with rounded corners.
+- Category pages with one or two stories centre the cards instead of leaving them at the left; three or more keep three columns.
+- Donate notes (Paystack line, calculator note) 13px instead of 12.2-12.5px; Copy buttons at least 36px tall on every screen.
+- Re-audit after release: 0 horizontal scroll, 0 overflowing or clipped elements, 0 stretched post images, 0 lopsided reading sections, drop cap only on real opening paragraphs (15 posts). Phones and tablets unchanged apart from the drop cap, post image and note-size fixes.
+- Rollback: re-upload 2.61.0.
+
 ## 2.61.0 - 2026-12-15
 
 Footer redesign (owner review on a phone: "more professional, international and well balanced"). Details: docs/MOBILE-QA.md.

@@ -499,3 +499,40 @@ function smile_since2009_fix_2562() {
 	update_option( 'smile_since2009_fix_log', array( 'time' => time(), 'log' => $log ), false );
 }
 add_action( 'admin_init', 'smile_since2009_fix_2562', 47 );
+
+
+/**
+ * 2.62.0: drop cap only where it reads well.
+ * Desktop QA (15 Dec 2026) found the big first letter on "(5 minutes read)" lines, on "Featured Photo :" captions
+ * and on the Privacy Policy. The drop cap is now opt-in: on single posts only, the first of the first three
+ * paragraphs that starts with a letter and has at least 120 characters gets class "smile-dropcap".
+ */
+function smile_mark_dropcap_paragraph( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || false !== strpos( $content, 'smile-dropcap' ) ) {
+		return $content;
+	}
+	if ( ! preg_match_all( '#<p(\s[^>]*)?>(.*?)</p>#is', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $content;
+	}
+	$checked = 0;
+	foreach ( $m[0] as $i => $whole ) {
+		if ( ++$checked > 3 ) {
+			break;
+		}
+		$text = trim( html_entity_decode( wp_strip_all_tags( $m[2][ $i ][0] ), ENT_QUOTES, 'UTF-8' ) );
+		if ( mb_strlen( $text ) < 120 || ! preg_match( '/^\p{L}/u', $text ) ) {
+			continue;
+		}
+		$attrs = isset( $m[1][ $i ][0] ) ? $m[1][ $i ][0] : '';
+		if ( preg_match( '/\sclass\s*=\s*"([^"]*)"/i', $attrs ) ) {
+			$new_attrs = preg_replace( '/\sclass\s*=\s*"([^"]*)"/i', ' class="$1 smile-dropcap"', $attrs, 1 );
+		} else {
+			$new_attrs = $attrs . ' class="smile-dropcap"';
+		}
+		$new_open = '<p' . $new_attrs . '>';
+		$old_open_len = strlen( '<p' . $attrs . '>' );
+		return substr_replace( $content, $new_open, $whole[1], $old_open_len );
+	}
+	return $content;
+}
+add_filter( 'the_content', 'smile_mark_dropcap_paragraph', 30 );
