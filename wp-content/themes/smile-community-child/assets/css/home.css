@@ -2318,3 +2318,30 @@ button.smile-copy.smile-copy { min-height: 36px; padding-block: .4rem; }
   .smile-lead__list > li { grid-template-columns: 76px minmax(0, 1fr) !important; gap: .75rem !important; }
   .smile-lead__thumb, .smile-lead__thumb img { width: 76px !important; height: 76px !important; }
 }
+
+
+/* 2.64.0 - tablet proportion pass (768-1024px) */
+/* Two-column sections whose columns wrapped (50% + gap > 100%) and sat stacked in the left half */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .smile-sec--message > .elementor-container, .smile-sec--visit > .elementor-container,
+  .smile-sec--use > .elementor-container, .smile-sec--apply > .elementor-container,
+  .elementor-element-s5b03aa > .elementor-container, .elementor-element-3945336 > .elementor-container,
+  .elementor-element-a3304d8 > .elementor-container { flex-wrap: wrap !important; row-gap: 2rem; }
+  .smile-sec--message > .elementor-container > .elementor-column, .smile-sec--visit > .elementor-container > .elementor-column,
+  .smile-sec--use > .elementor-container > .elementor-column, .smile-sec--apply > .elementor-container > .elementor-column,
+  .elementor-element-s5b03aa > .elementor-container > .elementor-column, .elementor-element-3945336 > .elementor-container > .elementor-column,
+  .elementor-element-a3304d8 > .elementor-container > .elementor-column { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; }
+  .smile-sec--message > .elementor-container > .elementor-column > .elementor-widget-wrap, .smile-sec--visit > .elementor-container > .elementor-column > .elementor-widget-wrap,
+  .smile-sec--use > .elementor-container > .elementor-column > .elementor-widget-wrap, .smile-sec--apply > .elementor-container > .elementor-column > .elementor-widget-wrap,
+  .elementor-element-s5b03aa > .elementor-container > .elementor-column > .elementor-widget-wrap, .elementor-element-3945336 > .elementor-container > .elementor-column > .elementor-widget-wrap,
+  .elementor-element-a3304d8 > .elementor-container > .elementor-column > .elementor-widget-wrap { max-width: 680px; margin-inline: auto; width: 100%; }
+  /* Stories / category pages: support card next to a story card */
+  .smile-support-card { justify-content: center !important; gap: 1.25rem !important; }
+  .smile-support-card__title { font-size: 1.4rem !important; line-height: 1.25 !important; }
+}
+/* Founder card on About us: photo sat alone on the left with an empty right side */
+@media (min-width: 601px) and (max-width: 800px) {
+  .smile-founder { grid-template-columns: 240px minmax(0, 1fr) !important; align-items: center; }
+  .smile-founder__photo { max-width: 240px !important; width: 100%; }
+  .smile-founder blockquote { font-size: 1.4rem !important; }
+}

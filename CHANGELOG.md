@@ -2,6 +2,18 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.64.0 - 2026-12-15
+
+Tablet proportion pass across all 60 sitemap URLs at 768 and 820px (requested by Moses). Details: docs/TABLET-QA.md.
+
+- Found 7 two-column sections where the columns wrapped onto separate rows but stayed half width, so each sat in the left half of the screen with the right half empty (forms squeezed to about 300px with cut-off dropdowns): Donate "How your gift is used" + "Tell us about your gift", Volunteer (two sections incl. the application form), Contact us (three sections incl. "Send a message"), Safeguarding ("How to raise a concern" + removal request form). Cause: 50% columns plus a 1.5-3rem gap add up to more than 100%. Fix (768-1024px only): those columns take the full width, content centred at 680px. Knock-on fixes: Safeguarding steps were 115-144px wide (26 lines each) and are now about 200px; Volunteer "where you stay" facts and Donate "how your gift is used" items went from 154-174px to 320px.
+- About us founder card: between 601 and 800px the photo sat alone on the left with an empty right side above the quote. Now photo (240px) and quote side by side.
+- Stories and category pages: the dark "Every story here starts with a child..." card had a 4-line, 27px headline with large empty gaps. Smaller headline (1.4rem) and content centred in the card.
+- Left as is: Partner with us cards (3 across, 6-line text at 161-178px, readable); Feeding programme portrait photo shown as a landscape crop (subject stays in frame); card_gap flags on programme cards, contact cards and the M-Pesa card (false positives: the gap holds a link or is designed spacing).
+- Phones and desktop unchanged. Re-audit after deploy: 0 stacked half-width sections, 0 squeezed headlines at 768/820; phone check at 360/393 matches the accepted baseline.
+- Tools: docs/tools/prop.py now checks stacked half-width columns and empty gaps in cards, and uses a tablet user agent at 700px and wider. Added docs/tools/setup-sandbox.sh, compare.py, prop-baseline.json and urls_all.txt for the automated phone check routine.
+- Rollback: re-upload 2.63.0.
+
 ## 2.63.0 - 2026-12-15
 
 Phone proportion pass across all 60 sitemap URLs at 360 and 393px (requested by Moses after the 2.62.1 homepage Stories fix). Details: docs/MOBILE-QA.md.

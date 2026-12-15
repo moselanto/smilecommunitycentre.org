@@ -1,0 +1,14 @@
+{
+ "note": "Flags reviewed by eye on 2026-12-15 after theme 2.64.0 and accepted as fine (programme-card \"Learn more\" link, contact cards, M-Pesa card, founder card spacing are false positives of the card_gap check). New flags not in this list are reported.",
+ "theme_version": "2.64.0",
+ "accepted": [
+  "360|/about-us/|card_gap|figure.smile-founder < div.elementor-shortcode < div.elementor-element-d2e5081 < div.elementor-element-populated < div.elementor-element-538cbbb",
+  "360|/contact-us/|card_gap|li.smile-hub__card < ul.smile-hub__grid < div.smile-hub < div.elementor-shortcode < div.elementor-element-32135b3",
+  "360|/donate/|card_gap|div.smile-pay.smile-pay--mpesa < div.elementor-shortcode < div.elementor-element-edfadd2 < div.elementor-element-populated < div.elementor-element-98c19df",
+  "360|/our-programmes/|card_gap|a.smile-prog < div.smile-progs < div.elementor-shortcode < div.elementor-element-253357a < div.elementor-element-populated",
+  "393|/about-us/|card_gap|figure.smile-founder < div.elementor-shortcode < div.elementor-element-d2e5081 < div.elementor-element-populated < div.elementor-element-538cbbb",
+  "393|/contact-us/|card_gap|li.smile-hub__card < ul.smile-hub__grid < div.smile-hub < div.elementor-shortcode < div.elementor-element-32135b3",
+  "393|/donate/|card_gap|div.smile-pay.smile-pay--mpesa < div.elementor-shortcode < div.elementor-element-edfadd2 < div.elementor-element-populated < div.elementor-element-98c19df",
+  "393|/our-programmes/|card_gap|a.smile-prog < div.smile-progs < div.elementor-shortcode < div.elementor-element-253357a < div.elementor-element-populated"
+ ]
+}
