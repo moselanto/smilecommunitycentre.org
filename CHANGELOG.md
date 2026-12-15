@@ -2,6 +2,15 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.62.1 - 2026-12-15
+
+Homepage "Stories" block on phones (reported by Moses with phone screenshots).
+
+- The lead story card kept a 96px image column on phones, so the photo became a tall thin strip (96 x 573px at 360px wide) and the headline was squeezed into about 190px. It now stacks: full-width 16:10 photo on top, then topic, headline (1.3rem), a 3-line excerpt and the date.
+- The three smaller story cards had a 120px photo and a 16.8px headline wrapping to 5 lines in a 148px column. They are now compact rows: 88px square photo (76px under 360px), 1rem headline capped at 3 lines, smaller topic chip and date. Card height 173-195px -> 141px; lead card 575px -> 471px.
+- Phones only (767px and below). Tablet and desktop unchanged.
+- Verified live at 360 and 393px. Rollback: re-upload 2.62.0.
+
 ## 2.62.0 - 2026-12-15
 
 Desktop and laptop QA of all 60 sitemap URLs at 1280, 1440 and 1920px (headless Chromium, desktop user agent). Details: docs/DESKTOP-QA.md.

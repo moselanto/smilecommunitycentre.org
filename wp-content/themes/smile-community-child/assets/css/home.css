@@ -2251,3 +2251,29 @@ a.smile-footer__ci:hover > span { color: var(--smile-sun); }
 /* (6) Readability: small notes and story meta below 12.5px go to 13px; Copy buttons 36px tall on every screen. */
 .smile-give__small, .smile-calc__note, .smile-story__meta { font-size: .8125rem !important; }
 button.smile-copy.smile-copy { min-height: 36px; padding-block: .4rem; }
+
+
+/* 2.62.1 - homepage "Stories" magazine block on phones */
+@media (max-width: 767px) {
+  .smile-mag { display: flex !important; flex-direction: column; gap: 14px; }
+  .smile-mag > .smile-mag__item--lead { display: flex !important; flex-direction: column; grid-template-columns: none !important; padding: 0 !important; align-items: stretch; border-radius: 20px; }
+  .smile-mag > .smile-mag__item--lead .smile-mag__media { flex: 0 0 auto; width: 100%; border-radius: 0; }
+  .smile-mag > .smile-mag__item--lead .smile-mag__media img,
+  .smile-mag > .smile-mag__item--lead .smile-mag__media .smile-card__placeholder { width: 100%; height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 10; object-fit: cover; }
+  .smile-mag > .smile-mag__item--lead .smile-mag__body { padding: 1.1rem 1.2rem 1.3rem; gap: .55rem; }
+  .smile-mag > .smile-mag__item--lead .smile-mag__title { font-size: 1.3rem; line-height: 1.25; }
+  .smile-mag > .smile-mag__item--lead .smile-mag__excerpt { font-size: .95rem; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) { display: grid !important; grid-template-columns: 88px minmax(0, 1fr) !important; gap: .9rem; padding: .7rem !important; align-items: center; border-radius: 18px; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__media { border-radius: 12px; align-self: center; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__media img,
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__media .smile-card__placeholder { width: 88px; height: 88px !important; aspect-ratio: 1; object-fit: cover; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__body { gap: .3rem; min-width: 0; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__cat { font-size: .66rem; padding: .25em .65em; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__title { font-size: 1rem; line-height: 1.3; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__title a { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3 !important; overflow: hidden !important; }
+  .smile-mag .smile-mag__meta { font-size: .78rem; }
+}
+@media (max-width: 359px) {
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) { grid-template-columns: 76px minmax(0, 1fr) !important; gap: .75rem; }
+  .smile-mag > .smile-mag__item:not(.smile-mag__item--lead) .smile-mag__media img { width: 76px; height: 76px !important; }
+}

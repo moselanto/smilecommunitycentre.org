@@ -28,3 +28,9 @@ Record of the mobile reviews and fixes, newest first.
 
 ### Not changed
 - No page text, Elementor data or plugin settings were changed; CSS plus the footer template only.
+
+## 2026-12-15 - release 2.62.1 (homepage Stories block)
+- Reported by Moses from his phone: the homepage "Stories" section looked cramped.
+- Cause: the 480px rule `.smile-mag__item { grid-template-columns: 96px 1fr }` also applied to the lead card, turning its photo into a tall strip; small cards used a 120px photo, leaving the headline about 148px wide.
+- Fix: below 768px the lead card stacks (photo on top, 16:10), small cards use an 88px thumbnail with a 3-line headline clamp. Measured after deploy at 360px: lead 308 x 471 (photo 306 x 192), small cards 308 x 141.
+- Why the earlier mobile audit missed it: nothing overflowed or was clipped, so the automated checks passed; this was a proportion problem. Added to the visual checklist: image column narrower than 30% of a card with a photo taller than 2x its width.
