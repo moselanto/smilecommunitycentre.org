@@ -2,6 +2,41 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.61.0 - 2026-12-15
+
+Footer redesign (owner review on a phone: "more professional, international and well balanced"). Details: docs/MOBILE-QA.md.
+
+- Phones (<=767px): centred brand block (logo 60px, tagline, full-width Donate button up to 320px), Explore and Our Programmes side by side in two columns, Contact in a soft card with icons (location, postal address, phone, email), centred social icons (46px), centred bottom bar with "All rights reserved." and Privacy Policy / Safeguarding / FAQ separated by dots. At <=380px the column headings stay on one line so both lists start level.
+- Tablets (768-1024px): brand band (logo, tagline, Donate) above three equal columns (Explore, Our Programmes, Contact) instead of an uneven 2 x 2 grid.
+- Desktop (>=1025px): same 4 columns, tidier type, sun-yellow hover on links and social icons, dot-separated legal links.
+- Phone number shown in international format (+254 722 412 676) in template-parts/site-footer.php; the tel: link is unchanged and the number still comes from Smile settings.
+- Homepage programme cards on phones: removed the tall empty gap between the main button and "Learn more".
+- Verified live at 320, 393, 820 and 1280px: no horizontal scroll.
+- Rollback: re-upload 2.60.1.
+
+## 2.60.1 - 2026-12-15
+
+Full mobile QA of all 60 sitemap URLs (29 pages, 19 posts, 12 categories) at 320, 360, 393, 414 and 768px with headless Chromium. Details: docs/MOBILE-QA.md.
+
+- Fixed: buttons and headings pushed out of view on phones. Card and section widget wraps were flex columns with `flex-wrap: wrap` and a fixed height, and stacked buttons had `flex: 1 1 100%` (100% of the height in a column), so each button started a new column off-screen. Affected: homepage programme cards (buttons invisible), "Ways to help" cards (yellow sliver at the right edge), the homepage closing band ("Help make everyday care possible" heading and buttons off-screen) and the inner-page band "Help a child stay safe, fed and in school" on About, Founder, Programmes, Child Care, Impact and Get Involved.
+- Donate calculator: the amount picker was 341px inside a 271px card at 320px. Tick lists (Donate "Where your gift goes") were 320px wide inside a 271px column.
+- Long pasted URLs in blog posts now wrap; Donate "Copy" buttons are 40px tall; programme card buttons are full width with 44-48px tap targets.
+- Section headings slightly smaller at <=360px; accented heading lines may wrap instead of clipping.
+- Re-audit after release: 0 pages with horizontal scroll, 0 off-screen or overflowing elements at any width.
+- Rollback: re-upload 2.60.0.
+
+## 2.60.0 - 2026-12-15
+
+Homepage on phones, balanced (owner review with phone screenshots).
+
+- Removed the 72px right-hand "WhatsApp safe" gap (--smile-wa-safe, added in 2.56.1-2.56.3) from text, tick lists and buttons, so every section uses a symmetric full-width column; the floating WhatsApp button simply floats over content.
+- Four pillars card (A safe home, Daily meals, Schooling, Healthcare): one clean list on phones, icon on the left, title and line beside it, hairline dividers, no empty cells.
+- Eyebrow labels: the short rule and the label sit on one axis; wrapped labels stay indented.
+- Founder heading on two lines ("A mission that began with" / "opening her own home.") with the yellow swash only under the words.
+- Lead text 17px and body 16px; all buttons full width, 52px.
+- Intro quick links (About our home in Kayole, Ways to give, Volunteer or visit, Questions and answers) as a tidy 2 x 2 grid of equal pills.
+- Rollback: re-upload 2.59.0.
+
 ## 2.59.0 (Smile Community Core 1.7.1) - 2026-12-14
 
 Content and crawl fixes from the Bing SEO / AEO / GEO audit of 14 Dec 2026. Details: docs/BING-AND-AI-CRAWLING.md. Copy uses only facts already published on the site; no gated facts (Tools > Smile facts) are used.
