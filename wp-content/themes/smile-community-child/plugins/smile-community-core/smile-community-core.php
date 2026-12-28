@@ -3,7 +3,7 @@
  * Plugin Name:       Smile Community Core
  * Plugin URI:        https://smilecommunitycentre.org/
  * Description:       Site functionality for Smile Community Centre Children's Home: editable contact and donation details, M-Pesa donation blocks, secure enquiry forms with a private inbox, redirects from old URLs, photo metadata stripping, and a one-click staging site builder for the Elementor pages.
- * Version:           1.7.1
+ * Version:           1.8.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Smile Community Centre
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SMILE_CORE_VERSION', '1.7.1' );
+define( 'SMILE_CORE_VERSION', '1.8.0' );
 define( 'SMILE_CORE_FILE', __FILE__ );
 define( 'SMILE_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMILE_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -23,6 +23,7 @@ define( 'SMILE_CORE_CAP', 'smile_manage_inquiries' );
 
 require_once SMILE_CORE_DIR . 'includes/settings.php';
 require_once SMILE_CORE_DIR . 'includes/inquiries.php';
+require_once SMILE_CORE_DIR . 'includes/spam-guard.php';
 require_once SMILE_CORE_DIR . 'includes/forms.php';
 require_once SMILE_CORE_DIR . 'includes/shortcodes.php';
 require_once SMILE_CORE_DIR . 'includes/redirects.php';

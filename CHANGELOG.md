@@ -2,6 +2,19 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.65.0 / Core 1.8.0 - 2026-12-28
+
+Enquiry form spam fix (reported with screenshots of fake "Visit request from patricia Hall / john Lee / carol / anthony / edward / michael" emails, several per evening). Details and tuning: docs/SPAM-PROTECTION.md.
+
+- Why the old protection let them through: the forms already had a nonce, a honeypot, a 3-second signed fill time and per-IP rate limits. These bots load the page, keep the nonce, wait, leave the honeypot empty and rotate IPs, so every layer passed. The messages themselves are obvious spam: share.google short links, HTML-escaped text ("&lt;", "It&#039;s"), "prize" / "your account" / "top priority" wording, fake +1 numbers and random group sizes.
+- New `includes/spam-guard.php` (Core): content scoring (links where none are needed, link shorteners, HTML/entity junk, scam and marketing phrases, links or digits in the name, disposable email domains, mostly Cyrillic/CJK text, no real key/click/touch in the browser, senders staff marked as spam), duplicate suppression (same email + form + message within 24 h), and optional Cloudflare Turnstile (keys in wp-config.php only, invisible for most visitors, script loaded only on pages with a form).
+- Spam is never thrown away and never emailed: it is kept under Enquiries > Spam (status "Spam", score and reasons on the enquiry screen) and the sender sees the normal thank-you, so bots learn nothing. "Not spam" moves it to the inbox and sends the normal email; "Mark as spam" also remembers the sender. Held spam is deleted after 30 days. The Spam view shows a 30-day summary of everything blocked per layer.
+- Stricter fields: Number of visitors is now a whole number from 1 to 200 (bigger groups asked to call); Preferred date must be from today to 18 months ahead; phone numbers need 7-15 digits. Minimum fill time 3 -> 5 seconds (filter `smile_form_min_seconds`).
+- Dashboard "new enquiries" count excludes spam. Notification email unchanged for genuine messages (refactored into `smile_core_notify_inquiry()`).
+- Tested: `php -l` (PHP 8.5) on all changed Core files; scoring run against the two reported spam messages (scores 14-19, held) and genuine visit requests (0-4, delivered). Threshold is 5.
+- No theme CSS/JS change (the browser-interaction check is a small inline script printed with the form). Build the zip with `bash scripts/build-theme-zip.sh` before deploying.
+- Rollback: re-upload 2.64.0 (held spam stays as private enquiries with a `_smile_spam` flag; harmless).
+
 ## 2.64.0 - 2026-12-15
 
 Tablet proportion pass across all 60 sitemap URLs at 768 and 820px (requested by Moses). Details: docs/TABLET-QA.md.
