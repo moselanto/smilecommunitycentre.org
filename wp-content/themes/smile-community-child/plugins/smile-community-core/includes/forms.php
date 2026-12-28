@@ -4,6 +4,8 @@
  *
  * Security: nonce, honeypot, signed minimum fill time, per-IP rate limit,
  * server-side validation and sanitisation, PRG redirect, honest status messages.
+ * Spam scoring, duplicate suppression, the browser-interaction check and the
+ * optional Cloudflare Turnstile check live in spam-guard.php.
  *
  * @package SmileCore
  */
@@ -27,7 +29,7 @@ function smile_core_form_fields( $type ) {
 				'name'       => $name,
 				'email'      => $email,
 				'phone'      => array( __( 'Phone or WhatsApp', 'smile-core' ), 'tel', true ),
-				'group_size' => array( __( 'Number of visitors', 'smile-core' ), 'text', true ),
+				'group_size' => array( __( 'Number of visitors', 'smile-core' ), 'number', true ),
 				'date'       => array( __( 'Preferred date', 'smile-core' ), 'date', false ),
 				'message'    => array( __( 'Purpose of your visit and anything you plan to bring', 'smile-core' ), 'textarea', true ),
 			);
@@ -183,6 +185,9 @@ function smile_core_form_shortcode( $atts ) {
 	if ( 'expired' === $status ) {
 		$out .= '<div class="smile-form__status smile-form__status--error" role="alert" tabindex="-1"><p>' . esc_html__( 'The form expired before it was sent. Please check your details and send it again.', 'smile-core' ) . '</p></div>';
 	}
+	if ( 'check' === $status ) {
+		$out .= '<div class="smile-form__status smile-form__status--error" role="alert" tabindex="-1"><p>' . esc_html__( 'We could not confirm the security check. Please wait for it to finish (or tick the box if one appears) and send the form again.', 'smile-core' ) . '</p></div>';
+	}
 	if ( 'invalid' === $status && ! empty( $state['errors'] ) ) {
 		$out .= '<div class="smile-form__status smile-form__status--error" role="alert" tabindex="-1"><p><strong>' . esc_html__( 'Please correct the following:', 'smile-core' ) . '</strong></p><ul>';
 		foreach ( $state['errors'] as $key => $msg ) {
@@ -196,7 +201,8 @@ function smile_core_form_shortcode( $atts ) {
 	$out .= '<input type="hidden" name="smile_type" value="' . esc_attr( $type ) . '" />';
 	$out .= '<input type="hidden" name="smile_return" value="' . esc_url( get_permalink() ? get_permalink() : home_url( '/' ) ) . '" />';
 	$t    = time();
-	$out .= '<input type="hidden" name="smile_ts" value="' . esc_attr( $t . '.' . hash_hmac( 'sha256', $t . $type, wp_salt( 'nonce' ) ) ) . '" />';
+	$ts_f = $t . '.' . hash_hmac( 'sha256', $t . $type, wp_salt( 'nonce' ) );
+	$out .= '<input type="hidden" name="smile_ts" value="' . esc_attr( $ts_f ) . '" />';
 	$out .= wp_nonce_field( 'smile_form_' . $type, 'smile_nonce', false, false );
 	$out .= '<div class="smile-form__hp" aria-hidden="true"><label for="' . esc_attr( $uid ) . '-website">Website</label><input type="text" id="' . esc_attr( $uid ) . '-website" name="smile_website" tabindex="-1" autocomplete="off" /></div>';
 
@@ -227,7 +233,13 @@ function smile_core_form_shortcode( $atts ) {
 				}
 				$out .= '</select>';
 			} else {
-				$out .= '<input type="' . esc_attr( $ftype ) . '" id="' . esc_attr( $id ) . '" name="smile_f[' . esc_attr( $key ) . ']" value="' . esc_attr( $val ) . '" maxlength="200"' . $ac . $req . $aria . ' />';
+				$extra = '';
+				if ( 'number' === $ftype ) {
+					$extra = ' min="1" max="' . esc_attr( smile_core_max_group_size() ) . '" step="1" inputmode="numeric"';
+				} elseif ( 'date' === $ftype ) {
+					$extra = ' min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '" max="' . esc_attr( wp_date( 'Y-m-d', time() + 18 * MONTH_IN_SECONDS ) ) . '"';
+				}
+				$out .= '<input type="' . esc_attr( $ftype ) . '" id="' . esc_attr( $id ) . '" name="smile_f[' . esc_attr( $key ) . ']" value="' . esc_attr( $val ) . '" maxlength="200"' . $extra . $ac . $req . $aria . ' />';
 			}
 		}
 		if ( $err ) {
@@ -245,6 +257,9 @@ function smile_core_form_shortcode( $atts ) {
 		$out .= ' ' . esc_html__( 'Please do not include sensitive personal details about children in this form.', 'smile-core' );
 	}
 	$out .= '</p>';
+
+	$out  .= smile_core_turnstile_widget( $type );
+	$out  .= smile_core_spam_js_field( $ts_f, $uid );
 
 	$label = $atts['button'] ? $atts['button'] : ( 'volunteer' === $type ? __( 'Send application', 'smile-core' ) : __( 'Send message', 'smile-core' ) );
 	$out  .= '<div><button type="submit" class="smile-btn smile-btn--teal">' . esc_html( $label ) . '</button></div>';
@@ -271,6 +286,60 @@ function smile_core_form_redirect( $return, $type, $status, $token = '' ) {
 }
 
 /**
+ * Largest group the visit form accepts (bigger groups are asked to call).
+ *
+ * @return int
+ */
+function smile_core_max_group_size() {
+	return max( 1, (int) apply_filters( 'smile_visit_max_group', 200 ) );
+}
+
+/**
+ * Email the notification for a stored enquiry and record whether it went out.
+ * Used for new messages and when staff release a held message with "Not spam".
+ *
+ * @param int $post_id Enquiry ID.
+ * @return bool Sent.
+ */
+function smile_core_notify_inquiry( $post_id ) {
+	$types  = smile_core_form_types();
+	$type   = (string) get_post_meta( $post_id, '_smile_type', true );
+	$fields = get_post_meta( $post_id, '_smile_fields', true );
+	$fields = is_array( $fields ) ? $fields : array();
+	$email  = (string) get_post_meta( $post_id, '_smile_email', true );
+	$name   = (string) get_post_meta( $post_id, '_smile_name', true );
+	if ( '' === $name && $fields ) {
+		$name = (string) reset( $fields );
+	}
+	$label = isset( $types[ $type ] ) ? $types[ $type ] : $type;
+
+	$to = smile_core_get( 'notify_email' );
+	if ( 'removal' === $type && smile_core_get( 'safeguarding_email' ) ) {
+		$to = smile_core_get( 'safeguarding_email' );
+	}
+	$to   = array_filter( array_map( 'trim', explode( ',', $to ) ), 'is_email' );
+	$sent = false;
+	if ( $to ) {
+		$body = sprintf( "New %s from the website.\n\n", $label );
+		foreach ( $fields as $field_label => $v ) {
+			$body .= $field_label . ":\n" . $v . "\n\n";
+		}
+		$body .= 'View in WordPress: ' . admin_url( 'post.php?post=' . $post_id . '&action=edit' ) . "\n";
+		// Header-safe name: no line breaks, angle brackets, commas, semicolons or quotes
+		// (prevents email header injection through the Reply-To line).
+		$safe_name = trim( preg_replace( '/[\r\n<>,;"]+/', ' ', $name ) );
+		$headers   = array( 'Content-Type: text/plain; charset=UTF-8' );
+		if ( is_email( $email ) ) {
+			$headers[] = 'Reply-To: ' . $safe_name . ' <' . $email . '>';
+		}
+		/* translators: 1: form type 2: name */
+		$sent = wp_mail( $to, sprintf( __( '[Smile website] %1$s from %2$s', 'smile-core' ), $label, $safe_name ), $body, $headers );
+	}
+	update_post_meta( $post_id, '_smile_mail_sent', $sent ? '1' : '0' );
+	return (bool) $sent;
+}
+
+/**
  * Handle a submission.
  */
 function smile_core_form_submit() {
@@ -287,16 +356,18 @@ function smile_core_form_submit() {
 
 	// Honeypot: pretend success, store nothing.
 	if ( ! empty( $_POST['smile_website'] ) ) {
+		smile_core_spam_count( 'honeypot' );
 		smile_core_form_redirect( $return, $type, 'ok' );
 	}
 
 	// Nonce.
 	$nonce = isset( $_POST['smile_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['smile_nonce'] ) ) : '';
 	if ( ! wp_verify_nonce( $nonce, 'smile_form_' . $type ) ) {
+		smile_core_spam_count( 'expired' );
 		smile_core_form_redirect( $return, $type, 'expired' );
 	}
 
-	// Signed timestamp: at least 3 seconds, at most 1 day.
+	// Signed timestamp: at least 5 seconds (filter smile_form_min_seconds), at most 1 day.
 	$ts_raw = isset( $_POST['smile_ts'] ) ? sanitize_text_field( wp_unslash( $_POST['smile_ts'] ) ) : '';
 	$parts  = explode( '.', $ts_raw, 2 );
 	$ts     = isset( $parts[0] ) ? absint( $parts[0] ) : 0;
@@ -304,7 +375,8 @@ function smile_core_form_submit() {
 	if ( ! $ts || ! hash_equals( hash_hmac( 'sha256', $ts . $type, wp_salt( 'nonce' ) ), $sig ) || ( time() - $ts ) > DAY_IN_SECONDS ) {
 		smile_core_form_redirect( $return, $type, 'expired' );
 	}
-	if ( ( time() - $ts ) < 3 ) {
+	if ( ( time() - $ts ) < (int) apply_filters( 'smile_form_min_seconds', 5 ) ) {
+		smile_core_spam_count( 'too_fast' );
 		smile_core_form_redirect( $return, $type, 'ok' ); // Bot speed: silently drop.
 	}
 
@@ -355,10 +427,24 @@ function smile_core_form_submit() {
 				}
 				break;
 			case 'tel':
-				$val = preg_replace( '/[^0-9+()\s-]/', '', sanitize_text_field( $raw ) );
+				$val    = preg_replace( '/[^0-9+()\s-]/', '', sanitize_text_field( $raw ) );
+				$digits = strlen( preg_replace( '/\D/', '', $val ) );
+				if ( '' !== $val && ( $digits < 7 || $digits > 15 ) ) {
+					$errors[ $key ] = __( 'Enter a phone number with 7 to 15 digits, for example +254 712 345 678.', 'smile-core' );
+				}
+				break;
+			case 'number':
+				$val = trim( sanitize_text_field( $raw ) );
+				if ( '' !== $val && ( ! ctype_digit( $val ) || (int) $val < 1 || (int) $val > smile_core_max_group_size() ) ) {
+					/* translators: %d maximum */
+					$errors[ $key ] = sprintf( __( 'Enter a whole number from 1 to %d. For bigger groups, please call us.', 'smile-core' ), smile_core_max_group_size() );
+				}
 				break;
 			case 'date':
 				$val = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) ? $raw : '';
+				if ( '' !== $val && ( $val < wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ) || $val > wp_date( 'Y-m-d', time() + 18 * MONTH_IN_SECONDS ) ) ) {
+					$errors[ $key ] = __( 'Choose a date from today up to 18 months ahead.', 'smile-core' );
+				}
 				break;
 			default:
 				$val = mb_substr( sanitize_text_field( $raw ), 0, 200 );
@@ -377,7 +463,32 @@ function smile_core_form_submit() {
 		smile_core_form_redirect( $return, $type, 'invalid', $token );
 	}
 
-	set_transient( $rl_key, $count + 1, HOUR_IN_SECONDS );
+	// Cloudflare Turnstile (only when keys are set in wp-config.php). If Cloudflare
+	// cannot be reached the message is not lost: it goes through the scoring below
+	// with extra weight instead.
+	$turnstile = smile_core_turnstile_verify( $type );
+	if ( 'fail' === $turnstile ) {
+		smile_core_spam_count( 'turnstile' );
+		$token = strtolower( wp_generate_password( 20, false, false ) );
+		set_transient( 'smile_form_' . $token, array( 'values' => $values, 'errors' => array() ), 15 * MINUTE_IN_SECONDS );
+		smile_core_form_redirect( $return, $type, 'check', $token );
+	}
+
+	// Spam scoring and duplicate check (see spam-guard.php).
+	$spam = smile_core_spam_score( $type, $values, array( 'js' => smile_core_spam_js_ok( $ts_raw ) ) );
+	if ( 'unavailable' === $turnstile ) {
+		$spam['score']    += 2;
+		$spam['reasons'][] = 'security check service unavailable';
+	}
+	if ( smile_core_spam_is_duplicate( $type, $values ) ) {
+		$spam['score']    += smile_core_spam_threshold();
+		$spam['reasons'][] = 'duplicate of a message sent in the last 24 hours';
+	}
+	$is_spam = $spam['score'] >= smile_core_spam_threshold();
+
+	if ( ! $is_spam ) {
+		set_transient( $rl_key, $count + 1, HOUR_IN_SECONDS );
+	}
 
 	// Store.
 	$fields = array();
@@ -403,33 +514,22 @@ function smile_core_form_submit() {
 	update_post_meta( $post_id, '_smile_type', $type );
 	update_post_meta( $post_id, '_smile_fields', $fields );
 	update_post_meta( $post_id, '_smile_email', strtolower( $values['email'] ) );
+	update_post_meta( $post_id, '_smile_name', $values['name'] );
 	update_post_meta( $post_id, '_smile_handled', '0' );
+	update_post_meta( $post_id, '_smile_spam_score', (int) $spam['score'] );
+	update_post_meta( $post_id, '_smile_spam_reasons', $spam['reasons'] );
 	wp_set_object_terms( $post_id, $type, 'smile_inquiry_type' );
 
+	// Spam is kept privately for review, never emailed; the sender sees the normal thank-you.
+	if ( $is_spam ) {
+		update_post_meta( $post_id, '_smile_spam', '1' );
+		update_post_meta( $post_id, '_smile_mail_sent', '0' );
+		smile_core_spam_count( in_array( 'duplicate of a message sent in the last 24 hours', $spam['reasons'], true ) ? 'duplicate' : 'scored' );
+		smile_core_form_redirect( $return, $type, 'ok' );
+	}
+
 	// Notify.
-	$to = smile_core_get( 'notify_email' );
-	if ( 'removal' === $type && smile_core_get( 'safeguarding_email' ) ) {
-		$to = smile_core_get( 'safeguarding_email' );
-	}
-	$to   = array_filter( array_map( 'trim', explode( ',', $to ) ), 'is_email' );
-	$sent = false;
-	if ( $to ) {
-		$body = sprintf( "New %s from the website.\n\n", $types[ $type ] );
-		foreach ( $fields as $label => $v ) {
-			$body .= $label . ":\n" . $v . "\n\n";
-		}
-		$body   .= "View in WordPress: " . admin_url( 'post.php?post=' . $post_id . '&action=edit' ) . "\n";
-		// Header-safe name: no line breaks, angle brackets, commas, semicolons or quotes
-		// (prevents email header injection through the Reply-To line).
-		$safe_name = trim( preg_replace( '/[\r\n<>,;"]+/', ' ', $values['name'] ) );
-		$headers   = array( 'Content-Type: text/plain; charset=UTF-8' );
-		if ( is_email( $values['email'] ) ) {
-			$headers[] = 'Reply-To: ' . $safe_name . ' <' . $values['email'] . '>';
-		}
-		/* translators: 1: form type 2: name */
-		$sent = wp_mail( $to, sprintf( __( '[Smile website] %1$s from %2$s', 'smile-core' ), $types[ $type ], $safe_name ), $body, $headers );
-	}
-	update_post_meta( $post_id, '_smile_mail_sent', $sent ? '1' : '0' );
+	$sent = smile_core_notify_inquiry( $post_id );
 
 	smile_core_form_redirect( $return, $type, $sent ? 'ok' : 'saved' );
 }

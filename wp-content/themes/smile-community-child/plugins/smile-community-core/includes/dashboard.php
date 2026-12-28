@@ -28,8 +28,10 @@ function smile_core_render_dashboard() {
 			array(
 				'post_type'      => 'smile_inquiry',
 				'post_status'    => 'private',
-				'meta_key'       => '_smile_handled', // phpcs:ignore WordPress.DB.SlowDBQuery
-				'meta_value'     => '0', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					array( 'key' => '_smile_handled', 'value' => '0' ),
+					array( 'key' => '_smile_spam', 'compare' => 'NOT EXISTS' ),
+				),
 				'fields'         => 'ids',
 				'posts_per_page' => 1,
 			)

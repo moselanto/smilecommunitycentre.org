@@ -106,7 +106,22 @@ function smile_core_render_inquiry_metabox( $post ) {
 	$types  = smile_core_form_types();
 	echo '<p><strong>' . esc_html__( 'Form:', 'smile-core' ) . '</strong> ' . esc_html( isset( $types[ $type ] ) ? $types[ $type ] : $type ) . '</p>';
 	echo '<p><strong>' . esc_html__( 'Received:', 'smile-core' ) . '</strong> ' . esc_html( get_the_date( 'j F Y, H:i', $post ) ) . '</p>';
-	echo '<p><strong>' . esc_html__( 'Email notification:', 'smile-core' ) . '</strong> ' . ( '1' === $mail ? esc_html__( 'sent', 'smile-core' ) : '<span style="color:#b32d2e">' . esc_html__( 'NOT sent - check email delivery settings', 'smile-core' ) . '</span>' ) . '</p>';
+	$spam = '1' === get_post_meta( $post->ID, '_smile_spam', true );
+	if ( $spam ) {
+		echo '<p><strong>' . esc_html__( 'Email notification:', 'smile-core' ) . '</strong> ' . esc_html__( 'not sent (held as spam)', 'smile-core' ) . '</p>';
+	} else {
+		echo '<p><strong>' . esc_html__( 'Email notification:', 'smile-core' ) . '</strong> ' . ( '1' === $mail ? esc_html__( 'sent', 'smile-core' ) : '<span style="color:#b32d2e">' . esc_html__( 'NOT sent - check email delivery settings', 'smile-core' ) . '</span>' ) . '</p>';
+	}
+	$score   = get_post_meta( $post->ID, '_smile_spam_score', true );
+	$reasons = get_post_meta( $post->ID, '_smile_spam_reasons', true );
+	if ( '' !== $score ) {
+		echo '<p><strong>' . esc_html__( 'Spam check:', 'smile-core' ) . '</strong> ' . esc_html( sprintf( /* translators: 1: score 2: threshold */ __( 'score %1$d (held at %2$d or more)', 'smile-core' ), (int) $score, smile_core_spam_threshold() ) );
+		if ( is_array( $reasons ) && $reasons ) {
+			echo ' &middot; ' . esc_html( implode( '; ', $reasons ) );
+		}
+		echo '</p>';
+	}
+	echo '<p><a class="button" href="' . esc_url( smile_core_spam_action_url( $post->ID, ! $spam ) ) . '">' . ( $spam ? esc_html__( 'Not spam: move to inbox and email the team', 'smile-core' ) : esc_html__( 'Mark as spam', 'smile-core' ) ) . '</a></p>';
 	if ( is_array( $fields ) ) {
 		echo '<table class="widefat striped"><tbody>';
 		foreach ( $fields as $label => $value ) {
@@ -183,6 +198,10 @@ function smile_core_inquiry_column_values( $col, $post_id ) {
 		$type  = get_post_meta( $post_id, '_smile_type', true );
 		echo esc_html( isset( $types[ $type ] ) ? $types[ $type ] : $type );
 	}
+	if ( 'smile_status' === $col && '1' === get_post_meta( $post_id, '_smile_spam', true ) ) {
+		echo '<span style="color:#b32d2e">' . esc_html__( 'Spam', 'smile-core' ) . '</span>';
+		return;
+	}
 	if ( 'smile_status' === $col ) {
 		echo '1' === get_post_meta( $post_id, '_smile_handled', true ) ? esc_html__( 'Handled', 'smile-core' ) : '<strong>' . esc_html__( 'New', 'smile-core' ) . '</strong>';
 	}
@@ -193,6 +212,25 @@ add_action( 'manage_smile_inquiry_posts_custom_column', 'smile_core_inquiry_colu
  * Daily retention clean-up.
  */
 function smile_core_run_retention() {
+	// Held spam: deleted after 30 days (filter smile_spam_retention_days), whatever the main setting.
+	$spam_days = absint( apply_filters( 'smile_spam_retention_days', 30 ) );
+	if ( $spam_days > 0 ) {
+		$spam = get_posts(
+			array(
+				'post_type'      => 'smile_inquiry',
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => 500,
+				'meta_key'       => '_smile_spam', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => '1', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'date_query'     => array( array( 'before' => gmdate( 'Y-m-d H:i:s', time() - $spam_days * DAY_IN_SECONDS ), 'column' => 'post_date_gmt' ) ),
+			)
+		);
+		foreach ( $spam as $id ) {
+			wp_delete_post( $id, true );
+		}
+	}
+
 	$days = absint( smile_core_get( 'retention_days' ) );
 	if ( $days < 1 ) {
 		return;
@@ -300,3 +338,161 @@ function smile_core_erase_personal_data( $email ) {
 	}
 	return array( 'items_removed' => count( $ids ) > 0, 'items_retained' => false, 'messages' => array(), 'done' => true );
 }
+
+/* -------------------------------------------------------------------------
+ * Spam folder: Inbox / Spam views, row actions, Not spam / Mark as spam
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Signed link that moves an enquiry in or out of Spam.
+ *
+ * @param int  $post_id Enquiry.
+ * @param bool $to_spam True = mark as spam, false = not spam.
+ * @return string
+ */
+function smile_core_spam_action_url( $post_id, $to_spam ) {
+	return wp_nonce_url( admin_url( 'admin-post.php?action=smile_inquiry_spam&post=' . absint( $post_id ) . '&spam=' . ( $to_spam ? '1' : '0' ) ), 'smile_inquiry_spam_' . absint( $post_id ) );
+}
+
+/**
+ * Handle Not spam / Mark as spam.
+ */
+function smile_core_spam_action() {
+	$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+	check_admin_referer( 'smile_inquiry_spam_' . $post_id );
+	if ( ! $post_id || 'smile_inquiry' !== get_post_type( $post_id ) || ! current_user_can( SMILE_CORE_CAP ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'smile-core' ), 403 );
+	}
+	$to_spam = isset( $_GET['spam'] ) && '1' === $_GET['spam'];
+	$email   = (string) get_post_meta( $post_id, '_smile_email', true );
+	$notice  = '';
+	if ( $to_spam ) {
+		update_post_meta( $post_id, '_smile_spam', '1' );
+		smile_core_spam_set_sender( $email, true );
+		$notice = 'spammed';
+	} else {
+		delete_post_meta( $post_id, '_smile_spam' );
+		smile_core_spam_set_sender( $email, false );
+		$notice = 'released';
+		if ( '1' !== get_post_meta( $post_id, '_smile_mail_sent', true ) && function_exists( 'smile_core_notify_inquiry' ) ) {
+			smile_core_notify_inquiry( $post_id );
+		}
+	}
+	wp_safe_redirect( add_query_arg( array( 'post_type' => 'smile_inquiry', 'smile_view' => $to_spam ? 'inbox' : 'spam', 'smile_notice' => $notice ), admin_url( 'edit.php' ) ) );
+	exit;
+}
+add_action( 'admin_post_smile_inquiry_spam', 'smile_core_spam_action' );
+
+/**
+ * Is the enquiries list showing the Spam view?
+ *
+ * @return bool
+ */
+function smile_core_is_spam_view() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+	return isset( $_GET['smile_view'] ) && 'spam' === sanitize_key( wp_unslash( $_GET['smile_view'] ) );
+}
+
+/**
+ * Hide spam from the normal list; show only spam in the Spam view.
+ *
+ * @param WP_Query $query Query.
+ */
+function smile_core_spam_filter_list( $query ) {
+	if ( ! is_admin() || ! $query->is_main_query() || 'smile_inquiry' !== $query->get( 'post_type' ) ) {
+		return;
+	}
+	global $pagenow;
+	if ( 'edit.php' !== $pagenow ) {
+		return;
+	}
+	$meta = (array) $query->get( 'meta_query' );
+	if ( smile_core_is_spam_view() ) {
+		$meta[] = array( 'key' => '_smile_spam', 'value' => '1' );
+	} else {
+		$meta[] = array( 'key' => '_smile_spam', 'compare' => 'NOT EXISTS' );
+	}
+	$query->set( 'meta_query', $meta ); // phpcs:ignore WordPress.DB.SlowDBQuery
+}
+add_action( 'pre_get_posts', 'smile_core_spam_filter_list' );
+
+/**
+ * Inbox / Spam links above the list.
+ *
+ * @param array $views Views.
+ * @return array
+ */
+function smile_core_spam_views( $views ) {
+	$count = function ( $spam ) {
+		$q = new WP_Query(
+			array(
+				'post_type'      => 'smile_inquiry',
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'meta_query'     => array( $spam ? array( 'key' => '_smile_spam', 'value' => '1' ) : array( 'key' => '_smile_spam', 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		return (int) $q->found_posts;
+	};
+	$spam_view = smile_core_is_spam_view();
+	$base      = admin_url( 'edit.php?post_type=smile_inquiry' );
+	return array(
+		'smile_inbox' => '<a href="' . esc_url( $base ) . '"' . ( $spam_view ? '' : ' class="current" aria-current="page"' ) . '>' . esc_html__( 'Inbox', 'smile-core' ) . ' <span class="count">(' . $count( false ) . ')</span></a>',
+		'smile_spam'  => '<a href="' . esc_url( add_query_arg( 'smile_view', 'spam', $base ) ) . '"' . ( $spam_view ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html__( 'Spam', 'smile-core' ) . ' <span class="count">(' . $count( true ) . ')</span></a>',
+	);
+}
+add_filter( 'views_edit-smile_inquiry', 'smile_core_spam_views' );
+
+/**
+ * Row actions: Not spam / Mark as spam.
+ *
+ * @param array   $actions Actions.
+ * @param WP_Post $post    Post.
+ * @return array
+ */
+function smile_core_spam_row_actions( $actions, $post ) {
+	if ( 'smile_inquiry' !== $post->post_type || ! current_user_can( SMILE_CORE_CAP ) ) {
+		return $actions;
+	}
+	$is_spam = '1' === get_post_meta( $post->ID, '_smile_spam', true );
+	$actions['smile_spam'] = '<a href="' . esc_url( smile_core_spam_action_url( $post->ID, ! $is_spam ) ) . '">' . ( $is_spam ? esc_html__( 'Not spam', 'smile-core' ) : esc_html__( 'Mark as spam', 'smile-core' ) ) . '</a>';
+	return $actions;
+}
+add_filter( 'post_row_actions', 'smile_core_spam_row_actions', 10, 2 );
+
+/**
+ * Notices on the list: action done, and 30-day protection summary in the Spam view.
+ */
+function smile_core_spam_notices() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-smile_inquiry' !== $screen->id ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+	$notice = isset( $_GET['smile_notice'] ) ? sanitize_key( wp_unslash( $_GET['smile_notice'] ) ) : '';
+	if ( 'released' === $notice ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Moved to the inbox and emailed to the team.', 'smile-core' ) . '</p></div>';
+	} elseif ( 'spammed' === $notice ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Moved to Spam. Future messages from this email address will be held too.', 'smile-core' ) . '</p></div>';
+	}
+	if ( smile_core_is_spam_view() && function_exists( 'smile_core_spam_totals' ) ) {
+		$t      = smile_core_spam_totals();
+		$labels = array(
+			'scored'    => __( 'held here as spam', 'smile-core' ),
+			'duplicate' => __( 'duplicates held', 'smile-core' ),
+			'honeypot'  => __( 'bots caught by the hidden field', 'smile-core' ),
+			'too_fast'  => __( 'sent too fast to be human', 'smile-core' ),
+			'turnstile' => __( 'failed the Cloudflare check', 'smile-core' ),
+			'expired'   => __( 'expired or forged forms', 'smile-core' ),
+		);
+		$parts = array();
+		foreach ( $labels as $k => $label ) {
+			if ( ! empty( $t[ $k ] ) ) {
+				$parts[] = (int) $t[ $k ] . ' ' . $label;
+			}
+		}
+		echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'Spam protection, last 30 days:', 'smile-core' ) . '</strong> ' . esc_html( $parts ? implode( ', ', $parts ) : __( 'nothing blocked yet', 'smile-core' ) ) . '. ' . esc_html__( 'Messages held here were not emailed. If one is genuine, choose "Not spam". Held spam is deleted after 30 days.', 'smile-core' ) . ( function_exists( 'smile_core_turnstile_enabled' ) && ! smile_core_turnstile_enabled() ? ' ' . esc_html__( 'Cloudflare Turnstile is off (add the keys to wp-config.php to switch it on).', 'smile-core' ) : '' ) . '</p></div>';
+	}
+}
+add_action( 'admin_notices', 'smile_core_spam_notices' );
