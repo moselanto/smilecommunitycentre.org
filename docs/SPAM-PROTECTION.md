@@ -71,3 +71,9 @@ Imunify360 / ModSecurity on the cPanel host can also rate-limit POSTs to `/wp-ad
 - Action for staff: open the 6 old spam messages in the inbox and choose "Mark as spam" (this also blocks the senders).
 - Changes in 1.8.1: phrases from this wave added (won a reward/prize/gift, you have won / been selected, special chance, thrilling news, arranged a goodie, possess access, holding a valuable, automated delivery test); "exciting news" and "goodies" were tried and dropped because a genuine church message ("exciting news ... Christmas goodies") would score 4. Threshold unchanged at 5. Form pages are never page-cached, so the form token is always fresh and genuine visitors never get "form expired".
 - Next check: open Enquiries > Spam once a week in January. Switching on Cloudflare Turnstile (above) is the strongest remaining step.
+
+### 28 Dec 2026, after deploying 1.8.1
+- The 5 share.google visit requests (18:12-19:59 site time) were marked as spam; their senders are now blocked.
+- First automatic catch: "Joseph roberts" visit request at 20:20 site time, score 13 (link where none is needed, link shortener, HTML/escaped code, scam wording, unusually large group). Not emailed.
+- Inbox 18, Spam 6. No genuine message held. The QA probe ("Automated delivery test", 24 Dec) is still in the inbox.
+- Note: enquiry times in the admin appear to be server time (UTC), 3 hours behind Nairobi.
