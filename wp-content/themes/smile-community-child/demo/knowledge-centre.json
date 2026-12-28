@@ -44,7 +44,7 @@
   "feeding_300": {
    "label": "Community feeding reaches \"more than 300 children\"",
    "confirm_with": "Centre management (content-drafts Q7: period and scope)",
-   "text": "<p>When enough food is donated, the community feeding programme reaches more than 300 children in Soweto and Kayole.</p>"
+   "text": "<p>When enough food is donated, a donor-funded feeding day reaches more than 300 children in Soweto and Kayole.</p>"
   },
   "monthly_card_giving": {
    "label": "Monthly card giving (Paystack live keys, KES and USD)",
@@ -94,7 +94,7 @@
    "id": "a3",
    "section": "A",
    "q": "Are there children's homes in Kayole, Nairobi?",
-   "a": "Yes. Smile Community Centre Children's Home is in Mzesa, Soweto, Kayole. It cares for children who live in the home and runs community programmes for families in Soweto and Kayole, including seasonal community feeding and links to schools and health facilities.",
+   "a": "Yes. Smile Community Centre Children's Home is in Mzesa, Soweto, Kayole. It cares for children who live in the home, holds seasonal feeding days for children in Soweto and Kayole when donors fund them, and links children to schools and health facilities. It does not run a daily or walk-in food service.",
    "link": "/childrens-home-in-nairobi/",
    "link_label": "Smile in Kayole",
    "pages": [
@@ -140,7 +140,7 @@
    "id": "a7",
    "section": "A",
    "q": "Does Smile Community Centre support orphaned and vulnerable children?",
-   "a": "Yes. Smile Community Centre supports orphaned and vulnerable children through safe care and shelter, education, daily meals, health and wellbeing and sports. It also supports families in Soweto and Kayole through community feeding and referrals to schools and health facilities.",
+   "a": "Yes. Smile Community Centre supports orphaned and vulnerable children through safe care and shelter, education, daily meals, health and wellbeing and sports. It also holds seasonal feeding days for children in Soweto and Kayole when donors fund them, and refers children to schools and health facilities.",
    "link": "/our-programmes/",
    "link_label": "Our programmes",
    "pages": [
@@ -345,7 +345,7 @@
    "id": "c25",
    "section": "C",
    "q": "Does Smile Community Centre accept food donations?",
-   "a": "Yes. Food is one of the centre's biggest needs: flour, cereals and cooking essentials support daily meals for the children and community feeding days. Please call or WhatsApp {phone} before delivery to confirm which items and quantities are needed and a suitable delivery time.",
+   "a": "Yes. Food is one of the centre's biggest needs: flour, cereals and cooking essentials support daily meals for the children and seasonal feeding days for children. Please call or WhatsApp {phone} before delivery to confirm which items and quantities are needed and a suitable delivery time.",
    "link": "/feeding-programme-for-children-nairobi/",
    "link_label": "Feeding programme",
    "pages": [
@@ -540,14 +540,26 @@
    "id": "e42",
    "section": "E",
    "q": "Does Smile Community Centre provide meals to children?",
-   "a": "Yes. Children in the home receive daily meals. Smile also runs a seasonal community feeding programme in Soweto and Kayole when enough food is donated, mainly reaching women and children who cannot afford a meal.",
+   "a": "Yes. Children in the home receive daily meals. Smile also holds seasonal feeding days for children in Soweto and Kayole, only when donors fund them. It is not a daily, walk-in or on-request food service.",
    "link": "/feeding-programme-for-children-nairobi/",
    "link_label": "Feeding programme",
    "pages": [
     "/feeding-programme-for-children-nairobi/"
    ],
    "gate": "feeding_300",
-   "a_confirmed": "Yes. Children in the home receive daily meals, and the community feeding programme in Soweto and Kayole reaches more than 300 children when enough food is donated."
+   "a_confirmed": "Yes. Children in the home receive daily meals, and seasonal feeding days for children in Soweto and Kayole have reached more than 300 children when donors funded them. It is not a walk-in food service."
+  },
+  {
+   "id": "e42b",
+   "section": "E",
+   "q": "Does Smile Community Centre give food to families or to people who call?",
+   "a": "No. Smile's feeding programme is for children. Children who live in the home get daily meals, and feeding days for children in Soweto and Kayole are seasonal: they happen only when donors fund them. Smile is not a daily, walk-in or on-request food service and cannot give out food to people who call or send a WhatsApp message. If you would like to help, you can fund or organise the next feeding day for the children.",
+   "link": "/feeding-programme-for-children-nairobi/",
+   "link_label": "Feeding programme",
+   "pages": [
+    "/feeding-programme-for-children-nairobi/",
+    "/childrens-home-in-nairobi/"
+   ]
   },
   {
    "id": "e43",
@@ -765,7 +777,7 @@
    "id": "h2",
    "section": "H",
    "q": "Where can I donate food to vulnerable children in Nairobi?",
-   "a": "Smile Community Centre in Kayole accepts food donations such as flour, cereals and cooking essentials for daily meals and community feeding days. Call or WhatsApp {phone} first to confirm what is needed and arrange delivery.",
+   "a": "Smile Community Centre in Kayole accepts food donations such as flour, cereals and cooking essentials for daily meals and seasonal feeding days for children. Call or WhatsApp {phone} first to confirm what is needed and arrange delivery.",
    "link": "/feeding-programme-for-children-nairobi/",
    "link_label": "Food donations",
    "pages": [
@@ -843,7 +855,7 @@
    "id": "h9",
    "section": "H",
    "q": "How do children's homes support vulnerable families in Kenya?",
-   "a": "Beyond residential care, homes like Smile support families through community feeding, food support for widows and single parents, links to schools and health facilities, and safe return of children to capable relatives.",
+   "a": "Beyond residential care, homes like Smile hold seasonal feeding days for children when donors fund them, link children to schools and health facilities, and help children return safely to capable relatives. Smile does not run a regular food distribution for families.",
    "link": "/feeding-programme-for-children-nairobi/",
    "link_label": "Community support",
    "pages": [
@@ -983,7 +995,7 @@
     ],
     [
      "What children receive at Smile",
-     "<ul><li><strong>Care and shelter:</strong> a stable, caring home for children referred through the proper child-protection process (<a href=\"/child-care-and-shelter/\">child care and shelter</a>).</li><li><strong>Education:</strong> every child in care goes to school, with fees, uniforms, books and mentoring (<a href=\"/sponsor-childrens-education-kenya/\">education support</a>).</li><li><strong>Daily meals:</strong> meals every day, plus community feeding days when food is donated (<a href=\"/feeding-programme-for-children-nairobi/\">feeding programme</a>).</li><li><strong>Health and wellbeing:</strong> medical care, counselling and referrals (<a href=\"/child-health-and-wellbeing-kenya/\">health and wellbeing</a>).</li><li><strong>Sports and talent:</strong> football, basketball and play (<a href=\"/sports/\">sports</a>).</li></ul>"
+     "<ul><li><strong>Care and shelter:</strong> a stable, caring home for children referred through the proper child-protection process (<a href=\"/child-care-and-shelter/\">child care and shelter</a>).</li><li><strong>Education:</strong> every child in care goes to school, with fees, uniforms, books and mentoring (<a href=\"/sponsor-childrens-education-kenya/\">education support</a>).</li><li><strong>Daily meals:</strong> meals every day for the children in the home, plus seasonal feeding days for children when donors fund them (<a href=\"/feeding-programme-for-children-nairobi/\">feeding programme</a>).</li><li><strong>Health and wellbeing:</strong> medical care, counselling and referrals (<a href=\"/child-health-and-wellbeing-kenya/\">health and wellbeing</a>).</li><li><strong>Sports and talent:</strong> football, basketball and play (<a href=\"/sports/\">sports</a>).</li></ul>"
     ],
     [
      "Where we are",
@@ -1238,11 +1250,11 @@
    "slug": "feeding-programme-for-children-nairobi",
    "title": "Feeding Programme for Children in Nairobi",
    "seo_title": "Donate Food: Feeding Programme for Children in Nairobi",
-   "seo_desc": "Daily meals at Smile Community Centre and community feeding days in Soweto and Kayole, Nairobi. What food is needed and how to give or run a feeding day.",
+   "seo_desc": "Daily meals at Smile Community Centre and seasonal, donor-funded feeding days for children in Soweto and Kayole, Nairobi. What food is needed and how to give or run a feeding day.",
    "eyebrow": "Feeding programme",
    "h1": "Feeding Programme for Children in Nairobi",
-   "lead": "Daily meals for the children in our home and community feeding in Soweto and Kayole when food is donated.",
-   "answer": "Smile Community Centre feeds the children in its home every day and runs a community feeding programme in Soweto and Kayole, Nairobi, when enough food is donated. You can help by giving money for food and clean water, donating flour, cereals and cooking essentials, or organising a feeding day with your group.",
+   "lead": "Daily meals for the children in our home, and seasonal feeding days for children in Soweto and Kayole when donors make them possible.",
+   "answer": "Smile Community Centre feeds the children in its home every day and holds seasonal feeding days for children in Soweto and Kayole, Nairobi, only when donors fund them; it is not a walk-in food service. You can help by giving money for food and clean water, donating flour, cereals and cooking essentials, or organising a feeding day with your group.",
    "sections": [
     [
      "Why meals matter",
@@ -1250,7 +1262,7 @@
     ],
     [
      "How the community programme works",
-     "<p>The programme runs seasonally with the support of well-wishers and mainly reaches women and children who cannot afford a meal, working alongside other children's homes in Kayole, Donholm and Soweto. When enough food is donated, families come to the centre for a meal and receive cereals or flour to take home. Smile also gives food support to widows and single parents.</p>[smile_kc_fact key=\"feeding_300\"]"
+     "<p>The programme is for children and runs seasonally with the support of well-wishers, working alongside other children's homes in Kayole, Donholm and Soweto. A feeding day happens only when donors give enough food and funds. The centre cannot give out food on request, by phone or by WhatsApp.</p>[smile_kc_fact key=\"feeding_300\"]"
     ],
     [
      "What to give",
@@ -1279,7 +1291,7 @@
     "feeding programme for children nairobi",
     "donate food to children nairobi",
     "feed a child kenya",
-    "community feeding kayole"
+    "children feeding programme kayole"
    ],
    "image": "tables"
   },

@@ -2,6 +2,17 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.65.1 / Core 1.8.1 - 2026-12-28
+
+Spam review after 2.65.0 went live, safer forms, and the feeding programme wording (reported by Peter Wafula on 27 Dec: Meta AI on WhatsApp was telling families in Kayole that Smile gives "community feeding" to families and to call 0722 412 676 for food). Details: docs/SPAM-PROTECTION.md (review log) and docs/FEEDING-PROGRAMME-FACTS.md.
+
+- Spam review (Enquiries, read-only, 28 Dec 23:15 EAT): Spam view empty, "nothing blocked yet" - 2.65.0 went live at about 23:05, after the last spam. Inbox: 23 messages. Five arrived 18:12-19:59 the same evening before the fix (visit requests with share.google links: "won a reward", "valuable prize", "special chance", "goodie on your page", "possess access"); with 1.8.0 they score 9-13 and would be held. One QA probe ("Automated delivery test", gmx.com, 24 Dec). The other 17 are genuine (volunteers, donors, a partner, a talent application) and score 0. No genuine message held. Those 6 old spam messages are still in the inbox for staff to "Mark as spam".
+- Core: added the wording of this spam wave and QA probes to the phrase list (won a reward/prize/gift, you have won / been selected, special chance, thrilling news, arranged a goodie, possess access, holding a valuable, automated delivery test). Tested against all 15 recent inbox messages plus a church-group example: genuine 0, spam 9-13. Threshold stays at 5 (lowering it would hold genuine messages that have no browser interaction).
+- Core: pages that show a form are no longer page-cached (DONOTCACHEPAGE, set early on template_redirect and again when the form renders). A cached page kept an old nonce and signed time, so after 12-24 h genuine visitors would have seen "The form expired" - a silent way to lose real enquiries.
+- Theme: feeding programme facts everywhere - for children, seasonal, only when donors fund a feeding day, not a daily, walk-in or on-request food service, no food given out to callers or by WhatsApp. Removed "families come to our office for a meal and take cereals or flour home", "mainly reaches women and children", "food support for widows and single parents" and "300+ children reached by community feeding". The old sentences live in the database (Elementor), so inc/content-fixes.php replaces them at output time (filter smile_feeding_wording to switch off); demo JSON, registry.php and the PHP sections carry the new wording at source. New FAQ e42b "Does Smile Community Centre give food to families or to people who call?" (FAQ page + FAQPage schema). llms.txt gets an explicit feeding note for AI assistants.
+- Tested: php -l (PHP 8.3) on all changed files; the wording filter on saved copies of /feeding-program/ (11 old phrases -> 0) and /feeding-programme-for-children-nairobi/ (14 -> 0, only an SEO keyword left, since renamed).
+- Rollback: re-upload 2.65.0 and Core 1.8.0.
+
 ## 2.65.0 / Core 1.8.0 - 2026-12-28
 
 Enquiry form spam fix (reported with screenshots of fake "Visit request from patricia Hall / john Lee / carol / anthony / edward / michael" emails, several per evening). Details and tuning: docs/SPAM-PROTECTION.md.

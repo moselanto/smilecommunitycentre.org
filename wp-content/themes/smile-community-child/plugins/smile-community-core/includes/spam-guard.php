@@ -72,6 +72,8 @@ function smile_core_spam_phrases() {
 		'top priority', 'act now', 'limited time', 'click (?:here|the link|below)', 'unsubscribe', '\bviagra\b',
 		'\bcbd\b', '\bdating\b', '\btelegram\b', 'valuable (?:prize|reward|gift)', 'special class', 'new routes',
 		'gift ?card', 'cash ?app', 'make money', 'earn \$', 'work from home', 'save this',
+		// 1.8.1: wording of the share.google visit-form spam seen on 28 Dec 2026, and QA probes.
+		'won an? (?:reward|prize|gift)', 'you(?:.ve| have) (?:won|been selected)', 'special chance', 'thrilling news', 'arranged a goodie', 'possess access', 'holding a valuable', 'automated delivery test',
 	);
 	return (array) apply_filters( 'smile_spam_phrases', $phrases );
 }

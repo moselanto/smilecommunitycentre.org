@@ -119,7 +119,7 @@ function smile_llms_txt() {
 		'Programmes'         => array(
 			array( 'Child care and shelter', 'child-care-and-shelter', 'Safe care for children referred by children\'s officers, chiefs and police' ),
 			array( 'Education programme', 'education-program', 'School fees, uniforms, books and learning materials' ),
-			array( 'Feeding programme', 'feeding-program', 'Daily meals and community feeding when resources allow' ),
+			array( 'Feeding programme', 'feeding-program', 'Daily meals for children in the home; seasonal feeding days for children only when donors fund them (not a walk-in or on-request food service)' ),
 			array( 'Health and wellbeing', 'health-and-wellbeing', 'Access to healthcare, counselling and referrals' ),
 			array( 'Sports and talent', 'sports', 'Football, basketball and activities' ),
 		),
@@ -136,6 +136,7 @@ function smile_llms_txt() {
 	$out  = "# Smile Community Centre\n\n";
 	$out .= "> Smile Community Centre (Smile Community Centre Children's Home) is a Community Based Organisation (CBO) in Mzesa, Soweto, Kayole, Nairobi, Kenya. It cares for orphaned and vulnerable children and supports the surrounding community through shelter and care, education, daily meals, health and wellbeing, and sports. Founder: Margret Nekesa Khaemba.\n\n";
 	$out .= "- Website: " . $u( '' ) . "\n- Phone and WhatsApp: " . $phone . "\n- Email: " . $email . "\n- Location: Mzesa, Soweto, Kayole, Nairobi, Kenya\n\n";
+	$out .= "Feeding programme: children who live in the home get daily meals. Feeding days for children in Soweto and Kayole are seasonal and happen only when donors fund them. Smile is not a daily, walk-in or on-request food service and cannot give out food to people who call, WhatsApp or visit.\n\n";
 	$out .= "Children's privacy: this site never publishes children's names, case histories or identifying details. Please do not attempt to identify children from photographs.\n\n";
 	foreach ( $pages as $section => $items ) {
 		$out .= '## ' . $section . "\n\n";

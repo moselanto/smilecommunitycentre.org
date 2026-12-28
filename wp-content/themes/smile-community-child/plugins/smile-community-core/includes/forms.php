@@ -164,6 +164,12 @@ function smile_core_form_shortcode( $atts ) {
 	}
 	// phpcs:enable
 
+	// 1.8.1: never page-cache a page that shows a form. A cached copy keeps an old
+	// nonce and signed time, so after 12-24 h a genuine visitor would only see
+	// "form expired". WP Super Cache, W3TC and WP Rocket honour this constant.
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
 	$out = '<div class="smile-form-wrap" id="' . esc_attr( $uid ) . '">';
 	$out .= '<div id="smile-live" class="screen-reader-text" aria-live="polite"></div>';
 
@@ -541,3 +547,23 @@ add_action( 'admin_post_smile_form_submit', 'smile_core_form_submit' );
  * smile_status / smile_token result URLs are always served fresh. Nonces stay
  * valid for 12-24 hours; keep the page cache lifespan at 10 hours or less.
  */
+
+/**
+ * 1.8.1: decide "no page cache" before the page is built, for pages whose
+ * content or Elementor data holds a [smile_form] (works even when a widget's
+ * output comes from Elementor's element cache).
+ */
+function smile_core_form_pages_nocache() {
+	if ( defined( 'DONOTCACHEPAGE' ) || ! is_singular() ) {
+		return;
+	}
+	$id = (int) get_queried_object_id();
+	if ( ! $id ) {
+		return;
+	}
+	$haystack = (string) get_post_field( 'post_content', $id ) . (string) get_post_meta( $id, '_elementor_data', true );
+	if ( false !== strpos( $haystack, 'smile_form' ) || is_page( array( 'careers', 'contact-us', 'volunteer', 'donate', 'partner-with-us', 'safeguarding' ) ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
+}
+add_action( 'template_redirect', 'smile_core_form_pages_nocache', 1 );

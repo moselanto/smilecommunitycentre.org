@@ -536,3 +536,101 @@ function smile_mark_dropcap_paragraph( $content ) {
 	return $content;
 }
 add_filter( 'the_content', 'smile_mark_dropcap_paragraph', 30 );
+
+
+/* -------------------------------------------------------------------------
+ * 2.65.1: feeding programme wording (reported by Peter Wafula, 27 Dec 2026).
+ * AI assistants (Meta AI on WhatsApp) were telling families that Smile runs
+ * "community feeding" for families and to call or WhatsApp the centre for
+ * food. The facts: the feeding programme is for children, it is seasonal and
+ * a feeding day only happens when donors fund it; there is no daily, walk-in
+ * or on-request food service. The old sentences live in the database
+ * (Elementor data written by the setup wizard), so they are replaced at
+ * output time on every page; nothing in the database is changed and the
+ * filter can be switched off with add_filter( 'smile_feeding_wording', '__return_false' ).
+ * demo/*.json, inc/elementor/registry.php and the PHP sections carry the same
+ * new wording at source.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Old sentence => new sentence.
+ *
+ * @return array
+ */
+function smile_feeding_2651_pairs() {
+	return array(
+		'Support nutritious daily meals for children in our home and community feeding when resources allow.' => 'Support nutritious daily meals for children in our home and seasonal feeding days for children when donors make them possible.',
+		'through counselling, health referrals and community feeding.' => 'through counselling and health referrals, with seasonal feeding days for children when donors make them possible.',
+		'and community outreach support widows, single parents and neighbours in need.' => 'reaches children on seasonal, donor-funded feeding days, and community outreach supports widows, single parents and neighbours in need.',
+		'Through community feeding and outreach we also support women, children, widows and single parents in the surrounding neighbourhood who struggle to afford food or clothing.' => 'Through seasonal feeding days for children and community outreach, we also reach children and families in the surrounding neighbourhood when donors make it possible.',
+		'Daily meals at home and a seasonal community feeding programme.' => 'Daily meals at home and seasonal feeding days for children.',
+		'Food support for widows and single parents, and donated clothes for neighbours in need.' => 'Donated clothes for widows, single parents and neighbours in need, when items are given.',
+		'We feed the children in our home every day and run a community feeding programme in Soweto and Kayole.' => 'We feed the children in our home every day, and hold seasonal feeding days for children in Soweto and Kayole when donors make them possible.',
+		'It mainly reaches women and children who cannot afford a meal, and it involves other children’s homes in Kayole, Donholm and Soweto.' => 'It is for children, and it involves other children’s homes in Kayole, Donholm and Soweto.',
+		'When enough food is donated, families come to our office for a meal and receive cereals or flour to take home.' => 'A feeding day happens only when donors give enough food and funds. It is not a daily, walk-in or on-request food service, and we are not able to give out food to callers or by WhatsApp.',
+		'Outside it, a seasonal community feeding programme reaches women and children in Soweto and Kayole who cannot afford a meal, working alongside other children’s homes in Kayole, Donholm and Soweto.' => 'Outside it, seasonal feeding days reach children in Soweto and Kayole, working alongside other children’s homes in Kayole, Donholm and Soweto.',
+		'When well-wishers donate enough food, families come to our office for a meal and take cereals or flour home.' => 'Feeding days happen only when well-wishers donate enough food and funds; there is no daily or walk-in food service at our office.',
+		'Photographs from community feeding days are in our' => 'Photographs from children’s feeding days are in our',
+		'The seasonal community feeding programme mainly reaches women and children in Soweto and Kayole who cannot afford a meal, and it involves other children’s homes in Kayole, Donholm and Soweto.' => 'The seasonal community feeding programme is for children in Soweto and Kayole, and it involves other children’s homes in Kayole, Donholm and Soweto.',
+		'Families receive a meal and, when food allows, cereals or flour to take home.' => 'It runs only on feeding days that donors fund; it is not a walk-in or on-request food service.',
+		'Children reached by community feeding' => 'Children reached on feeding days',
+		'children reached by community feeding' => 'children reached on seasonal feeding days',
+		'It cares for children who live in the home and runs community programmes for families in Soweto and Kayole, including seasonal community feeding and links to schools and health facilities.' => 'It cares for children who live in the home, holds seasonal feeding days for children in Soweto and Kayole when donors fund them, and links children to schools and health facilities. It does not run a daily or walk-in food service.',
+		'It also supports families in Soweto and Kayole through community feeding and referrals to schools and health facilities.' => 'It also holds seasonal feeding days for children in Soweto and Kayole when donors fund them, and refers children to schools and health facilities.',
+		'support daily meals for the children and community feeding days.' => 'support daily meals for the children and seasonal feeding days for children.',
+		'Smile also runs a seasonal community feeding programme in Soweto and Kayole when enough food is donated, mainly reaching women and children who cannot afford a meal.' => 'Smile also holds seasonal feeding days for children in Soweto and Kayole, only when donors fund them. It is not a daily, walk-in or on-request food service.',
+		'cooking essentials for daily meals and community feeding days.' => 'cooking essentials for daily meals and seasonal feeding days for children.',
+		'Beyond residential care, homes like Smile support families through community feeding, food support for widows and single parents, links to schools and health facilities, and safe return of children to capable relatives.' => 'Beyond residential care, homes like Smile hold seasonal feeding days for children when donors fund them, link children to schools and health facilities, and help children return safely to capable relatives. Smile does not run a regular food distribution for families.',
+		'meals every day, plus community feeding days when food is donated (' => 'meals every day for the children in the home, plus seasonal feeding days for children when donors fund them (',
+		'Daily meals at Smile Community Centre and community feeding days in Soweto and Kayole, Nairobi.' => 'Daily meals at Smile Community Centre and seasonal, donor-funded feeding days for children in Soweto and Kayole, Nairobi.',
+		'Daily meals for the children in our home and community feeding in Soweto and Kayole when food is donated.' => 'Daily meals for the children in our home, and seasonal feeding days for children in Soweto and Kayole when donors make them possible.',
+		'Smile Community Centre feeds the children in its home every day and runs a community feeding programme in Soweto and Kayole, Nairobi, when enough food is donated.' => 'Smile Community Centre feeds the children in its home every day and holds seasonal feeding days for children in Soweto and Kayole, Nairobi, only when donors fund them; it is not a walk-in food service.',
+		'The programme runs seasonally with the support of well-wishers and mainly reaches women and children who cannot afford a meal, working alongside other children\'s homes in Kayole, Donholm and Soweto.' => 'The programme is for children and runs seasonally with the support of well-wishers, working alongside other children\'s homes in Kayole, Donholm and Soweto.',
+		'When enough food is donated, families come to the centre for a meal and receive cereals or flour to take home.' => 'A feeding day happens only when donors give enough food and funds. The centre cannot give out food on request, by phone or by WhatsApp.',
+		' Smile also gives food support to widows and single parents.' => '',
+		'Daily meals at home, and community feeding for more than 300 children.' => 'Daily meals at home, and seasonal feeding days for children when donors make them possible.',
+		'Food support for widows, single parents and neighbouring families.' => 'Outreach to widows, single parents and neighbouring families.',
+		'and the community feeding programme in Soweto and Kayole reaches more than 300 children when enough food is donated.' => 'and seasonal feeding days for children in Soweto and Kayole have reached more than 300 children when donors funded them. It is not a walk-in food service.',
+		'the community feeding programme reaches more than 300' => 'a donor-funded feeding day reaches more than 300',
+		'Feeding, education and health support where the need is greatest.' => 'Seasonal feeding days for children, education and health support, as donors allow.',
+		'community feeding days, outreach to widows and single parents' => 'seasonal feeding days for children, outreach to widows and single parents',
+		'see how community feeding works on our' => 'see how our seasonal feeding days for children work on our',
+		'supports widows and single parents in the neighbourhood through community feeding and outreach.' => 'reaches children in the neighbourhood through seasonal feeding days and supports widows and single parents through outreach.',
+		'such as food for a community feeding day' => 'such as food for a children’s feeding day',
+		'Daily meals and community feeding when resources allow' => 'Daily meals for children in the home; seasonal feeding days for children only when donors fund them (not a walk-in or on-request food service)',
+	);
+}
+
+/**
+ * Replace the old feeding wording in rendered HTML (straight, curly and
+ * entity-encoded apostrophes).
+ *
+ * @param string $html Rendered HTML.
+ * @return string
+ */
+function smile_feeding_2651_filter( $html ) {
+	static $map = null;
+	if ( ! is_string( $html ) || '' === $html || false === stripos( $html, 'feed' ) && false === stripos( $html, 'widows' ) && false === stripos( $html, 'famil' ) ) {
+		return $html;
+	}
+	if ( ! apply_filters( 'smile_feeding_wording', true ) ) {
+		return $html;
+	}
+	if ( null === $map ) {
+		$map = array();
+		foreach ( smile_feeding_2651_pairs() as $old => $new ) {
+			$map[ $old ] = $new;
+			foreach ( array( '&#8217;', '&rsquo;', '\'', '&#039;' ) as $apos ) {
+				$map[ str_replace( '’', $apos, $old ) ] = str_replace( '’', $apos, $new );
+			}
+			foreach ( array( '&#039;', '&#39;', '&#x27;', '&#8217;', '’' ) as $apos ) {
+				$map[ str_replace( '\'', $apos, $old ) ] = str_replace( '\'', $apos, $new );
+			}
+		}
+	}
+	return strtr( $html, $map );
+}
+add_filter( 'elementor/widget/render_content', 'smile_feeding_2651_filter', 40 );
+add_filter( 'elementor/frontend/the_content', 'smile_feeding_2651_filter', 40 );
+add_filter( 'the_content', 'smile_feeding_2651_filter', 40 );
+add_filter( 'the_excerpt', 'smile_feeding_2651_filter', 40 );

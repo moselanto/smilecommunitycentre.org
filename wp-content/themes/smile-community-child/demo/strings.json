@@ -1008,7 +1008,7 @@
 "section": "smile_programmes"
 },
 {
-"text": "Daily meals at home, and community feeding for more than 300 children.",
+"text": "Daily meals at home, and seasonal feeding days for children when donors make them possible.",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_programmes"
@@ -1056,7 +1056,7 @@
 "section": "smile_programmes"
 },
 {
-"text": "Food support for widows, single parents and neighbouring families.",
+"text": "Outreach to widows, single parents and neighbouring families.",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_programmes"
@@ -1188,7 +1188,7 @@
 "section": "smile_journey"
 },
 {
-"text": "300+ children reached by community feeding, and former residents studying at university.",
+"text": "300+ children reached on seasonal feeding days, and former residents studying at university.",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_journey"
@@ -1698,7 +1698,7 @@
 "section": "smile_programme_data"
 },
 {
-"text": "300+ children reached by community feeding",
+"text": "300+ children reached on seasonal feeding days",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_programme_data"
@@ -2214,7 +2214,7 @@
 "section": "smile_stats"
 },
 {
-"text": "Children reached by community feeding",
+"text": "Children reached on feeding days",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_stats"
@@ -2604,7 +2604,7 @@
 "section": "smile_use"
 },
 {
-"text": "Feeding, education and health support where the need is greatest.",
+"text": "Seasonal feeding days for children, education and health support, as donors allow.",
 "domain": "smile-community",
 "file": "inc/home-sections.php",
 "section": "smile_use"

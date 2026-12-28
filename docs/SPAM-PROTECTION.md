@@ -62,3 +62,12 @@ Never commit the keys. Remove the two lines to switch it off.
 ## Server-side (optional, host level)
 
 Imunify360 / ModSecurity on the cPanel host can also rate-limit POSTs to `/wp-admin/admin-post.php`. Not needed for this fix.
+
+## Review log
+
+### 28 Dec 2026, after 2.65.0 went live (Core 1.8.1)
+- Spam view: empty, 30-day summary "nothing blocked yet" (the fix went live at about 23:05 EAT, after the last spam).
+- Inbox: 23 messages. 5 spam visit requests from 18:12-19:59 the same evening (share.google links, prize wording) arrived before the fix; with 1.8.0 they score 9-13 and would be held. 1 QA probe ("Automated delivery test", 24 Dec). 17 genuine, all score 0. No genuine message held.
+- Action for staff: open the 6 old spam messages in the inbox and choose "Mark as spam" (this also blocks the senders).
+- Changes in 1.8.1: phrases from this wave added (won a reward/prize/gift, you have won / been selected, special chance, thrilling news, arranged a goodie, possess access, holding a valuable, automated delivery test); "exciting news" and "goodies" were tried and dropped because a genuine church message ("exciting news ... Christmas goodies") would score 4. Threshold unchanged at 5. Form pages are never page-cached, so the form token is always fresh and genuine visitors never get "form expired".
+- Next check: open Enquiries > Spam once a week in January. Switching on Cloudflare Turnstile (above) is the strongest remaining step.

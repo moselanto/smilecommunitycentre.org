@@ -342,7 +342,7 @@ return array(
 			array(
 				'k' => 'dec1fcb2afe08cc9',
 				'd' => 'smile-community',
-				't' => '300+ children reached by community feeding, and former residents studying at university.',
+				't' => '300+ children reached on seasonal feeding days, and former residents studying at university.',
 			),
 		),
 		'images' => array(),
@@ -1914,7 +1914,7 @@ return array(
 			array(
 				'k' => 'f7d9169e84b36964',
 				'd' => 'smile-community',
-				't' => 'Feeding, education and health support where the need is greatest.',
+				't' => 'Seasonal feeding days for children, education and health support, as donors allow.',
 			),
 			array(
 				'k' => 'd4994328b60800de',
@@ -3456,7 +3456,7 @@ return array(
 			array(
 				'k' => '44a69f7f7a10ceb9',
 				'd' => 'smile-community',
-				't' => '300+ children reached by community feeding',
+				't' => '300+ children reached on seasonal feeding days',
 			),
 			array(
 				'k' => 'af07a39b2c4434ff',
@@ -3812,7 +3812,7 @@ return array(
 			array(
 				'k' => '44a69f7f7a10ceb9',
 				'd' => 'smile-community',
-				't' => '300+ children reached by community feeding',
+				't' => '300+ children reached on seasonal feeding days',
 			),
 			array(
 				'k' => 'af07a39b2c4434ff',
@@ -4525,7 +4525,7 @@ return array(
 			array(
 				'k' => '8d95e95aabcc43a7',
 				'd' => 'smile-community',
-				't' => 'Daily meals at home, and community feeding for more than 300 children.',
+				't' => 'Daily meals at home, and seasonal feeding days for children when donors make them possible.',
 			),
 			array(
 				'k' => '0a847f74a548fc52',
@@ -4565,7 +4565,7 @@ return array(
 			array(
 				'k' => '05f30244fcd9dd0c',
 				'd' => 'smile-community',
-				't' => 'Food support for widows, single parents and neighbouring families.',
+				't' => 'Outreach to widows, single parents and neighbouring families.',
 			),
 			array(
 				'k' => 'd247125acac7388b',
@@ -4682,7 +4682,7 @@ return array(
 			array(
 				'k' => '44a69f7f7a10ceb9',
 				'd' => 'smile-community',
-				't' => '300+ children reached by community feeding',
+				't' => '300+ children reached on seasonal feeding days',
 			),
 			array(
 				'k' => 'af07a39b2c4434ff',
@@ -5003,7 +5003,7 @@ return array(
 			array(
 				'k' => 'd31e8c2722ebb1c0',
 				'd' => 'smile-community',
-				't' => 'Children reached by community feeding',
+				't' => 'Children reached on feeding days',
 			),
 			array(
 				'k' => '3b664cd1a5a644cc',

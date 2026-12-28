@@ -62,11 +62,11 @@ add_shortcode(
 	function () {
 		$items = array(
 			array( 'schoolkids', 'book', __( 'Education', 'smile-community' ), __( 'Every child in our care goes to school, with fees, uniforms, books and mentoring.', 'smile-community' ), '/education-program/' ),
-			array( 'feeding1', 'bowl', __( 'Feeding programme', 'smile-community' ), __( 'Daily meals at home, and community feeding for more than 300 children.', 'smile-community' ), '/feeding-program/' ),
+			array( 'feeding1', 'bowl', __( 'Feeding programme', 'smile-community' ), __( 'Daily meals at home, and seasonal feeding days for children when donors make them possible.', 'smile-community' ), '/feeding-program/' ),
 			array( 'staff-serving', 'home', __( 'Shelter and child care', 'smile-community' ), __( 'A safe, stable home for children referred by police and children’s officers.', 'smile-community' ), '/child-care-and-shelter/' ),
 			array( 'doctors', 'health', __( 'Health and wellbeing', 'smile-community' ), __( 'Medical care, counselling and support for children affected by HIV/AIDS.', 'smile-community' ), '/health-and-wellbeing/' ),
 			array( 'football', 'ball', __( 'Sports and talent', 'smile-community' ), __( 'Football, basketball and play at Jacaranda Grounds to build confidence.', 'smile-community' ), '/sports/' ),
-			array( 'founder-serving', 'hands', __( 'Community outreach', 'smile-community' ), __( 'Food support for widows, single parents and neighbouring families.', 'smile-community' ), '/partner-with-us/' ),
+			array( 'founder-serving', 'hands', __( 'Community outreach', 'smile-community' ), __( 'Outreach to widows, single parents and neighbouring families.', 'smile-community' ), '/partner-with-us/' ),
 		);
 		$out = '<div class="smile-progs">';
 		foreach ( $items as $i => $it ) {
@@ -108,7 +108,7 @@ add_shortcode(
 			array( __( 'Early years', 'smile-community' ), __( 'An iron-sheet home', 'smile-community' ), __( 'Children live in a rented iron-sheet room near Sabasaba and study at night by kerosene lamp.', 'smile-community' ) ),
 			array( '2016', __( 'Registered as a CBO', 'smile-community' ), __( 'Smile becomes a Community Based Organisation supporting orphaned and vulnerable children.', 'smile-community' ) ),
 			array( __( 'Moving on', 'smile-community' ), __( 'From flood to safety', 'smile-community' ), __( 'A reclaimed site at Steppa Stage floods. With well-wishers and Thrive Kenya, the home moves to Mzesa, Soweto.', 'smile-community' ) ),
-			array( __( 'Today', 'smile-community' ), __( 'Growing futures', 'smile-community' ), __( '300+ children reached by community feeding, and former residents studying at university.', 'smile-community' ) ),
+			array( __( 'Today', 'smile-community' ), __( 'Growing futures', 'smile-community' ), __( '300+ children reached on seasonal feeding days, and former residents studying at university.', 'smile-community' ) ),
 		);
 		$out = '<ol class="smile-journey">';
 		foreach ( $items as $i => $it ) {
@@ -318,7 +318,7 @@ function smile_programme_data() {
 			),
 		),
 		'feeding'   => array(
-			'glance' => array( array( 'bowl', __( 'Daily meals for every child at home', 'smile-community' ) ), array( 'users', __( '300+ children reached by community feeding', 'smile-community' ) ), array( 'home', __( 'Run with homes in Kayole, Donholm and Soweto', 'smile-community' ) ) ),
+			'glance' => array( array( 'bowl', __( 'Daily meals for every child at home', 'smile-community' ) ), array( 'users', __( '300+ children reached on seasonal feeding days', 'smile-community' ) ), array( 'home', __( 'Run with homes in Kayole, Donholm and Soweto', 'smile-community' ) ) ),
 			'quote'  => array( 'mealtime', __( 'No child should learn or grow on an empty stomach.', 'smile-community' ), __( 'Smile Community Centre', 'smile-community' ) ),
 			'help'   => array(
 				array( 'bowl', __( 'Give for meals and water', 'smile-community' ), __( 'About KES 2,500 fills both of our water tanks.', 'smile-community' ), __( 'Give now', 'smile-community' ), 'donate' ),
@@ -537,7 +537,7 @@ add_shortcode(
 		$items = array(
 			array( __( '2009', 'smile-community' ), '', __( 'Smile begins as a registered self-help group', 'smile-community' ) ),
 			array( __( '2016', 'smile-community' ), '', __( 'Registered as a Community Based Organisation', 'smile-community' ) ),
-			array( __( '300', 'smile-community' ), '+', __( 'Children reached by community feeding', 'smile-community' ) ),
+			array( __( '300', 'smile-community' ), '+', __( 'Children reached on feeding days', 'smile-community' ) ),
 			array( __( '4', 'smile-community' ), '', __( 'Homes, from Margret’s house to Mzesa', 'smile-community' ) ),
 		);
 		$out = '<ul class="smile-stats">';
@@ -711,7 +711,7 @@ add_shortcode(
 	function () {
 		$items = array(
 			array( 'home', __( 'Daily care', 'smile-community' ), __( 'Meals, shelter, water and care for the children in our home.', 'smile-community' ) ),
-			array( 'users', __( 'Community programmes', 'smile-community' ), __( 'Feeding, education and health support where the need is greatest.', 'smile-community' ) ),
+			array( 'users', __( 'Community programmes', 'smile-community' ), __( 'Seasonal feeding days for children, education and health support, as donors allow.', 'smile-community' ) ),
 			array( 'book', __( 'Your choice', 'smile-community' ), __( 'Ask us to direct your gift to an area such as education or meals.', 'smile-community' ) ),
 			array( 'gift', __( 'Donated goods', 'smile-community' ), __( 'Never sold. Extra clothes go to families in need during outreach.', 'smile-community' ) ),
 		);
