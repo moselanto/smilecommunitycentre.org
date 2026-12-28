@@ -597,6 +597,7 @@ function smile_feeding_2651_pairs() {
 		'see how community feeding works on our' => 'see how our seasonal feeding days for children work on our',
 		'supports widows and single parents in the neighbourhood through community feeding and outreach.' => 'reaches children in the neighbourhood through seasonal feeding days and supports widows and single parents through outreach.',
 		'such as food for a community feeding day' => 'such as food for a children’s feeding day',
+		'We also organise feeding support for vulnerable children and community members in Soweto, Kayole and nearby areas when donations make it possible.' => 'We also hold seasonal feeding days for vulnerable children in Soweto, Kayole and nearby areas, only when donors make them possible. This is not a walk-in or on-request food service.',
 		'Daily meals and community feeding when resources allow' => 'Daily meals for children in the home; seasonal feeding days for children only when donors fund them (not a walk-in or on-request food service)',
 	);
 }

@@ -2,6 +2,14 @@
 
 All notable changes to the Smile Community Centre theme (`smile-community-child`) and the bundled Smile Community Core plugin. Newest first.
 
+## 2.65.2 - 2026-12-28
+
+Homepage leftover from the feeding programme wording fix (found when verifying 2.65.1, approved by Moses).
+
+- Homepage Feeding Program block: "We also organise feeding support for vulnerable children and community members in Soweto, Kayole and nearby areas when donations make it possible." -> "We also hold seasonal feeding days for vulnerable children in Soweto, Kayole and nearby areas, only when donors make them possible. This is not a walk-in or on-request food service." The sentence lives in the database (Elementor), so it is added to `smile_feeding_2651_pairs()` in inc/content-fixes.php (output-time replacement) and changed at source in demo/pages.json.
+- Tested: php -l (PHP 8.3); the filter on the homepage HTML snippet gives the new sentence. No CSS, JS or Core change (Core stays 1.8.1).
+- Rollback: re-upload 2.65.1.
+
 ## 2.65.1 / Core 1.8.1 - 2026-12-28
 
 Spam review after 2.65.0 went live, safer forms, and the feeding programme wording (reported by Peter Wafula on 27 Dec: Meta AI on WhatsApp was telling families in Kayole that Smile gives "community feeding" to families and to call 0722 412 676 for food). Details: docs/SPAM-PROTECTION.md (review log) and docs/FEEDING-PROGRAMME-FACTS.md.

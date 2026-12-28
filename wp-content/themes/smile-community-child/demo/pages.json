@@ -796,7 +796,7 @@
         "id": "1f359cb",
         "elType": "widget",
         "settings": {
-         "editor": "<p class=\"smile-lead\">Our children need nutritious meals every day.</p><p>We also organise feeding support for vulnerable children and community members in Soweto, Kayole and nearby areas when donations make it possible.</p>"
+         "editor": "<p class=\"smile-lead\">Our children need nutritious meals every day.</p><p>We also hold seasonal feeding days for vulnerable children in Soweto, Kayole and nearby areas, only when donors make them possible. This is not a walk-in or on-request food service.</p>"
         },
         "elements": [],
         "widgetType": "text-editor"

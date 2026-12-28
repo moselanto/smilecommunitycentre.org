@@ -9,12 +9,15 @@ Source: Peter Wafula (WhatsApp to Moses, 27 Dec 2026): "Looks like the AI is mis
 - Donors, churches, companies and groups can fund or organise the next feeding day.
 
 ## Do not say
-- "families come to our office for a meal", "take cereals or flour home", "food support for widows and single parents", "mainly reaches women and children", "community feeding" without "seasonal" and "for children".
+- "families come to our office for a meal", "take cereals or flour home", "food support for widows and single parents", "mainly reaches women and children", "feeding support for ... community members", "community feeding" without "seasonal" and "for children".
 
 ## Where it is set (2.65.1)
 - Live pages: inc/content-fixes.php `smile_feeding_2651_pairs()` replaces the old database sentences at output time (all pages, Elementor and classic content). Filter `smile_feeding_wording` (return false) switches it off.
 - Source: demo/pages.json, demo/strings.json, demo/knowledge-centre.json (incl. new FAQ e42b), inc/elementor/registry.php, inc/home-sections.php, inc/category-intros.php.
 - AI files: llms.txt has a "Feeding programme" note (inc/ai-discovery.php).
+
+## 2.65.2
+- Homepage Feeding Program block: "feeding support for vulnerable children and community members" replaced with "seasonal feeding days for vulnerable children ... only when donors make them possible. This is not a walk-in or on-request food service."
 
 ## Outside the website (not controlled by the theme)
 - AI assistants refresh slowly; answers can stay wrong for weeks. Meta AI also reads the Google Business Profile and Facebook/Instagram pages: their descriptions should carry the same wording (needs access to those accounts).
